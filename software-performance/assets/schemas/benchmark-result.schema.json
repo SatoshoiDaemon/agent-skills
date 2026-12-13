@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/software-performance/benchmark-result.schema.json",
+  "title": "Perfkit command benchmark result",
+  "type": "object",
+  "required": ["schema_version", "kind", "command_argv", "runs_requested", "runs_succeeded", "runs_failed", "samples_seconds", "environment"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "kind": {"const": "command-benchmark"},
+    "started_at_utc": {"type": "string", "format": "date-time"},
+    "command_argv": {"type": "array", "items": {"type": "string"}},
+    "warmup_requested": {"type": "integer", "minimum": 0},
+    "runs_requested": {"type": "integer", "minimum": 1},
+    "runs_succeeded": {"type": "integer", "minimum": 0},
+    "runs_failed": {"type": "integer", "minimum": 0},
+    "warmup_failures": {"type": "integer", "minimum": 0},
+    "samples_seconds": {"type": "array", "items": {"type": "number", "minimum": 0}},
+    "failures": {"type": "array", "items": {"type": "string"}},
+    "environment": {"type": "object"},
+    "summary": {"type": "object"}
+  },
+  "additionalProperties": true
+}

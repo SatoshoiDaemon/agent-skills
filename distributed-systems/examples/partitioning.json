@@ -1,0 +1,14 @@
+{
+  "old_shards": 4,
+  "new_shards": 5,
+  "keys": [
+    {"key": "tenant-a", "weight": 1000},
+    {"key": "tenant-b", "weight": 240},
+    {"key": "tenant-c", "weight": 180},
+    {"key": "tenant-d", "weight": 110},
+    {"key": "tenant-e", "weight": 80},
+    {"key": "tenant-f", "weight": 60},
+    {"key": "tenant-g", "weight": 40},
+    {"key": "tenant-h", "weight": 20}
+  ]
+}

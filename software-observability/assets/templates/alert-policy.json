@@ -1,0 +1,14 @@
+{
+  "series": [
+    {"timestamp": "2026-01-01T00:00:00Z", "value": 0.0}
+  ],
+  "policy": {
+    "mode": "threshold",
+    "operator": "gt",
+    "threshold": 0.01,
+    "resolve_threshold": 0.005,
+    "window_points": 3,
+    "min_points": 2,
+    "missing_policy": "preserve"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/documentation-expert/tool-report.schema.json",
+  "title": "Documentation tool report envelope",
+  "type": "object",
+  "required": ["tool", "schema_version", "findings", "summary"],
+  "properties": {
+    "tool": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "root": { "type": "string" },
+    "findings": { "type": "array", "items": { "type": "object" } },
+    "summary": { "type": "object" },
+    "categories": { "type": "object" },
+    "sources": { "type": "array" },
+    "nodes": { "type": "array" },
+    "edges": { "type": "array" },
+    "confirmed_impacts": { "type": "array" },
+    "possible_impacts": { "type": "array" },
+    "reviewed_not_affected": { "type": "array" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,18 @@
+{
+  "components": [
+    {"name": "api", "critical_invariants": ["A confirmed command has a durable result"], "dependencies": ["database", "broker"]},
+    {"name": "database", "critical_invariants": ["Committed payment state is durable"], "dependencies": ["storage"]},
+    {"name": "broker", "critical_invariants": ["Accepted events remain replayable"], "dependencies": ["disk", "replica quorum"]},
+    {"name": "payment-provider", "critical_invariants": ["One provider capture per idempotency key"], "dependencies": ["external network"]}
+  ],
+  "failures": [
+    {"mode": "process crash", "component": "api", "symptom": "worker exits after provider success and before local record"},
+    {"mode": "storage outage", "component": "database", "symptom": "commit latency exceeds deadline"},
+    {"mode": "network partition", "component": "broker", "symptom": "producer cannot reach a quorum"},
+    {"mode": "ambiguous timeout", "component": "payment-provider", "symptom": "request times out after remote side effect"}
+  ],
+  "responses": [
+    {"component": "api", "mode": "process crash", "impact": "request outcome may be unknown", "detection": "reconcile provider status by stable key", "recovery": "retry/query with same provider idempotency key", "guarantee": "no duplicate capture if provider key contract holds", "evidence": "crash test after external success"},
+    {"component": "database", "mode": "storage outage", "impact": "writes reject or exceed deadline", "detection": "commit latency and failed transaction alerts", "recovery": "restore storage and retry idempotent transaction", "guarantee": "no acknowledged commit loss within configured durability domain", "evidence": "restore and crash tests"}
+  ]
+}

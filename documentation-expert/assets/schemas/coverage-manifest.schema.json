@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/documentation-expert/coverage-manifest.schema.json",
+  "title": "Documentation coverage manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "surfaces"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "importance", "documents"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "importance": { "enum": ["critical", "high", "medium", "low"] },
+          "source": { "type": "string" },
+          "audience": { "type": "string" },
+          "task": { "type": "string" },
+          "documents": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

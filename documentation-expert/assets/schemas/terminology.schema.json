@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/documentation-expert/terminology.schema.json",
+  "title": "Documentation terminology glossary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "terms"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["canonical", "aliases", "deprecated", "acronym", "case_sensitive", "notes"],
+        "properties": {
+          "canonical": { "type": "string", "minLength": 1 },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "deprecated": { "type": "array", "items": { "type": "string" } },
+          "acronym": { "type": ["string", "null"] },
+          "case_sensitive": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

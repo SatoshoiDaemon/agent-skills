@@ -1,0 +1,7 @@
+{
+  "spans": [
+    {"trace_id":"trace-1","span_id":"api","name":"POST /checkout","service":"web","start_time":1765627200.0,"end_time":1765627200.4,"status":"ok"},
+    {"trace_id":"trace-1","span_id":"inventory","parent_span_id":"api","name":"reserve inventory","service":"inventory","start_time":1765627200.05,"end_time":1765627200.18,"status":"ok"},
+    {"trace_id":"trace-1","span_id":"charge","parent_span_id":"api","name":"charge payment","service":"payments","start_time":1765627200.2,"end_time":1765627200.36,"status":"error"}
+  ]
+}

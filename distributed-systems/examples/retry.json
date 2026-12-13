@@ -1,0 +1,12 @@
+{
+  "seed": 23,
+  "requests": 50,
+  "initial_rate_per_second": 25,
+  "outage_duration": 4,
+  "max_attempts": 5,
+  "base_delay": 0.5,
+  "max_delay": 4,
+  "jitter": "full",
+  "retry_budget_fraction": 2,
+  "bucket_seconds": 1
+}

@@ -1,6 +1,6 @@
 interface:
   display_name: "Documentation expert"
   short_description: "Audit, create, update, and maintain project documentation"
-  default_prompt: "Use Documentation expert to audit, update, create, or passively maintain technical documentation."
+  default_prompt: "Use $documentation-expert to audit, create, update, organize, or verify docs; record decisions passively while active."
 policy:
   allow_implicit_invocation: false

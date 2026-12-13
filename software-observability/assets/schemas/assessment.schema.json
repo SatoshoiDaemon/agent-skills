@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observability assessment input",
+  "type": "object",
+  "properties": {
+    "system": {
+      "type": "object",
+      "properties": {
+        "architecture": {"type": "string"},
+        "criticality": {"type": "string"},
+        "scale": {"type": "string"},
+        "resource_limits": {"type": "object"},
+        "operational_capacity": {"type": "string"},
+        "existing_signals": {"type": "object"},
+        "questions": {"type": "array", "items": {"oneOf": [{"type": "string"}, {"type": "object"}]}},
+        "unknowns": {"type": "array", "items": {"type": "string"}},
+        "alternatives_considered": {"type": "array"},
+        "cost_inputs_needed": {"type": "array"},
+        "validation_criteria": {"type": "array"}
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Suggested operational log record",
+  "type": "object",
+  "required": ["timestamp", "level", "event"],
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "level": {"type": "string", "enum": ["trace", "debug", "info", "warn", "error", "fatal"]},
+    "event": {"type": "string", "minLength": 1},
+    "service": {"type": "string"},
+    "operation": {"type": "string"},
+    "duration_ms": {"type": "number", "minimum": 0},
+    "request_id": {"type": "string"},
+    "correlation_id": {"type": "string"},
+    "trace_id": {"type": "string"},
+    "error_type": {"type": "string"}
+  },
+  "additionalProperties": true
+}

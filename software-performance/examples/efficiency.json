@@ -1,0 +1,8 @@
+{
+  "operations": 500000,
+  "wall_seconds": 42.5,
+  "cpu_seconds": 31.2,
+  "peak_memory_bytes": 268435456,
+  "cpu_hour_price": 0.0416,
+  "currency": "USD"
+}

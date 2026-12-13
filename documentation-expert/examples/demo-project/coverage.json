@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "surfaces": [
+    {
+      "id": "createAccount",
+      "kind": "api_operation",
+      "importance": "high",
+      "source": "contracts/openapi.json",
+      "audience": "API consumer",
+      "task": "Create an account",
+      "documents": ["docs/api.md"]
+    },
+    {
+      "id": "paymentRetryGuarantee",
+      "kind": "invariant",
+      "importance": "critical",
+      "source": "contracts/payments.json",
+      "audience": "Payment integrator",
+      "task": "Retry a payment request safely",
+      "documents": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "repository_revision": "HEAD",
+  "claims": [
+    {
+      "id": "account-create-auth",
+      "statement": "Creating an account requires the accounts:create permission.",
+      "classification": "implemented",
+      "status": "verified",
+      "refs": [
+        {
+          "path": "src/accounts/routes.ts",
+          "kind": "implementation",
+          "symbol": "createAccount"
+        },
+        {
+          "path": "tests/accounts/authorization.test.ts",
+          "kind": "test",
+          "symbol": "rejects callers without accounts:create"
+        }
+      ]
+    },
+    {
+      "id": "account-audit-retention",
+      "statement": "Audit events are retained for 90 days.",
+      "classification": "documented",
+      "status": "unverified",
+      "refs": []
+    }
+  ]
+}

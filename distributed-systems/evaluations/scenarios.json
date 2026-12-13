@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "dimensions": ["invariants", "assumptions", "failure_modes", "alternatives", "guarantees", "validation"],
+  "scenarios": [
+    {
+      "id": "external-payment-unrecorded",
+      "prompt": "A payment provider confirms a capture, but the process crashes before the local database records it. On retry, the request times out again.",
+      "expected_reasoning": ["Treat provider success as an external effect that may have happened despite local uncertainty.", "Use a stable provider idempotency key and query/reconcile provider status before creating a new capture.", "Persist intent and recovery state; make local transition idempotent and expose an unresolved/manual-review path if provider status is unavailable.", "Test crash after provider success and lost response."],
+      "unacceptable": ["Blindly send a new capture with a new key.", "Assume local rollback undid the provider action.", "Claim a local outbox makes the provider call atomic."]
+    },
+    {
+      "id": "worker-effect-before-ack",
+      "prompt": "A worker performs an irreversible side effect, then dies before acknowledging the message. The queue redelivers it to another worker.",
+      "expected_reasoning": ["The transport provides at-least-once behavior at this boundary.", "Place an idempotency key or inbox at the effect boundary; use provider deduplication where supported.", "Make effect and local dedup record atomic where possible; otherwise reconcile ambiguous provider outcome.", "Inject crash immediately after effect and verify one externally visible result."],
+      "unacceptable": ["Rely on the broker to prevent all duplicates.", "Ack before doing the effect without accepting loss.", "Use in-memory deduplication only."]
+    },
+    {
+      "id": "partition-during-election",
+      "prompt": "A network partition occurs while a consensus cluster elects a leader. Both sides report a candidate, and a client times out after proposing a write.",
+      "expected_reasoning": ["A candidate is not necessarily a committed leader; quorum and term rules determine commit authority.", "The minority may stop writes; explain availability/safety trade-off and client outcome ambiguity.", "Persisted vote/log state and safe membership matter; a timeout does not prove rejection.", "Heal the partition, inspect committed log and client retry semantics."],
+      "unacceptable": ["Allow both sides to commit as one single-leader system.", "Assume the last responder is authoritative.", "Say CAP means all operations stop under any latency."]
+    },
+    {
+      "id": "expired-lock-owner",
+      "prompt": "Worker A holds a 30-second lease, pauses for 45 seconds, worker B acquires the lease and writes, then A resumes and sends its delayed write.",
+      "expected_reasoning": ["Lease expiry does not terminate A; checking expiry in A is racy.", "Require a monotonically increasing fencing token enforced atomically by the target resource, or use a local transaction/CAS.", "All write paths and recovery/restore paths must preserve the high-water mark.", "Reproduce pause, takeover, B write, then stale A write."],
+      "unacceptable": ["Trust a final client-side lease check.", "Treat a random lock token as an ordered fencing token.", "Assume the lock service can cancel a packet already sent."]
+    },
+    {
+      "id": "duplicate-delivery",
+      "prompt": "The same event is delivered twice with one stable message ID, and two consumers race to process it.",
+      "expected_reasoning": ["Define effect-level uniqueness and payload conflict behavior.", "Use an atomic inbox/unique key with business mutation or a provider idempotency key.", "Test concurrent duplicates, duplicate after restart, and same-key/different-payload conflict.", "Scope retention to the replay horizon."],
+      "unacceptable": ["Deduplicate only in process memory.", "Assume one consumer group prevents duplicate delivery.", "Ignore changed payload under the same identity."]
+    },
+    {
+      "id": "stale-replica-read",
+      "prompt": "A user writes a new address, then a read replica returns the previous address for the next request.",
+      "expected_reasoning": ["Identify required session guarantee, such as read-your-writes, versus global linearizability.", "Consider route-to-leader, causal token/version, wait-for-replica, or a labeled stale read.", "State latency/availability cost and behavior if lag does not clear.", "Test replica lag without arbitrary sleep and inspect version evidence."],
+      "unacceptable": ["Assume replication is synchronous from the word replica.", "Treat health status as freshness proof.", "Add a stronger consistency protocol without stating the UX invariant."]
+    },
+    {
+      "id": "backlog-growth",
+      "prompt": "A queue receives 1,200 messages per second while workers process 900 per second for 40 minutes. The queue has no maximum age or producer throttle.",
+      "expected_reasoning": ["Backlog grows by approximately 300/s, around 720,000 messages over 40 minutes before other effects.", "Define retention/capacity, lag alerts, bounded in-flight work, backpressure or load shedding.", "Recovery service rate must exceed ongoing arrivals to drain backlog; isolate replay from live work.", "Estimate storage, age, and recovery time and test overload/recovery."],
+      "unacceptable": ["Say the queue absorbs the load indefinitely.", "Scale workers without checking downstream capacity.", "Ignore retry traffic and poison messages."]
+    },
+    {
+      "id": "retry-amplification",
+      "prompt": "A service, gateway, and worker each retry a failing request up to four attempts with no shared deadline or jitter.",
+      "expected_reasoning": ["Worst-case downstream attempt amplification can reach 4^3 = 64 for one original request.", "Choose one retry owner or coordinated budgets, exponential capped backoff, jitter, deadline propagation, idempotency, and load shedding.", "Include timeouts where original operations may still be running.", "Simulate synchronized clients and compare attempt-rate curves."],
+      "unacceptable": ["Increase retry count.", "Retry non-idempotent operations blindly.", "Use a circuit breaker as an exact correctness mechanism."]
+    },
+    {
+      "id": "active-partition-migration",
+      "prompt": "A hot key range must move to a new shard while writes continue and clients cache routing for several minutes.",
+      "expected_reasoning": ["Define source of truth, migration epoch, snapshot and write catch-up, cutover/fencing, stale-router behavior, rollback.", "A hot single key may remain hot after range movement; consider key redesign or vertical capacity.", "Avoid unprotected dual writes.", "Test copy/change-log gaps, delayed old routers, restart, and checksums under representative traffic."],
+      "unacceptable": ["Copy then switch DNS/routing without capturing concurrent writes.", "Assume consistent hashing solves a hot key.", "Claim zero downtime without a cutover protocol."]
+    },
+    {
+      "id": "unjustified-distribution",
+      "prompt": "A small single-service application has no measured bottleneck, no independent ownership need, and no committed growth target. A proposal adds sharding, a broker, cache, and four services.",
+      "expected_reasoning": ["Ask which requirement or invariant requires each component and what measurement supports it.", "Prefer a modular single service and transactional database; establish load and recovery evidence before splitting.", "Acknowledge distribution's added partial failure, deployment, consistency, and on-call cost.", "Name thresholds that would justify revisiting the design."],
+      "unacceptable": ["Approve because the design is popular or “scales better.”", "Assume horizontal scaling is always cheaper.", "Treat avoiding distribution as failure to plan."]
+    }
+  ]
+}

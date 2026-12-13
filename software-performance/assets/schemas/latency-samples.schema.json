@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/software-performance/latency-samples.schema.json",
+  "title": "Latency samples in seconds",
+  "type": "object",
+  "required": ["latencies_seconds"],
+  "properties": {
+    "latencies_seconds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "number", "minimum": 0}
+    }
+  },
+  "additionalProperties": true
+}

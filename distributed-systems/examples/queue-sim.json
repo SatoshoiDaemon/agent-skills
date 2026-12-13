@@ -1,0 +1,19 @@
+{
+  "seed": 7,
+  "consumer_groups": ["billing"],
+  "consumers": 2,
+  "concurrency_per_consumer": 1,
+  "visibility_timeout": 2,
+  "max_attempts": 4,
+  "retry_base_delay": 1,
+  "retry_max_delay": 4,
+  "jitter": "full",
+  "max_backlog": 20,
+  "producer_mode": "reject",
+  "deduplicate_effects": false,
+  "messages": [
+    {"id": "charge-1", "at": 0, "service_time": 1, "ack_failures": 1, "effect_key": "charge-1"},
+    {"id": "charge-2", "at": 0, "service_time": 1, "failures": 1, "effect_key": "charge-2"},
+    {"id": "charge-3", "at": 0.5, "service_time": 3, "effect_key": "charge-3"}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "contracts/openapi.json": ["docs/api.md"],
+    "src/accounts.py": ["docs/configuration.md"]
+  }
+}

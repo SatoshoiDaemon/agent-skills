@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "repository_revision": "WORKTREE",
+  "claims": [
+    {
+      "id": "region-default",
+      "statement": "The fixture uses local when ACCOUNT_REGION is unset.",
+      "classification": "implemented",
+      "status": "verified",
+      "refs": [
+        {
+          "path": "src/accounts.py",
+          "kind": "implementation",
+          "symbol": "create_account"
+        }
+      ]
+    }
+  ]
+}

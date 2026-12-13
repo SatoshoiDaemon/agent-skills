@@ -1,0 +1,21 @@
+{
+  "initial": {"stock": 2, "reserved": 0, "capacity": 2},
+  "transitions": [
+    {
+      "name": "reserve-one",
+      "when": {"gt": ["$stock", 0]},
+      "add": {"stock": -1, "reserved": 1}
+    },
+    {
+      "name": "release-one",
+      "when": {"gt": ["$reserved", 0]},
+      "add": {"stock": 1, "reserved": -1}
+    }
+  ],
+  "invariants": [
+    {"name": "stock-nonnegative", "holds": {"ge": ["$stock", 0]}},
+    {"name": "reservation-capacity", "holds": {"le": [{"add": ["$stock", "$reserved"]}, "$capacity"]}}
+  ],
+  "max_states": 100,
+  "max_depth": 20
+}

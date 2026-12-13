@@ -1,0 +1,11 @@
+{
+  "arrival_rate_per_second": 200,
+  "concurrency": 80,
+  "mean_service_time_seconds": 0.3,
+  "backlog_messages": 5000,
+  "outage_duration_seconds": 20,
+  "recovery_capacity_per_second": 360,
+  "target_utilization": 0.7,
+  "max_backlog_messages": 20000,
+  "bytes_per_message": 2048
+}

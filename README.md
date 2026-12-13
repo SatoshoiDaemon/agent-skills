@@ -18,7 +18,8 @@ As skills deste repositório têm origens e termos documentados. Estas têm prov
 | [api-security-practices](api-security-practices/SKILL.md) | Práticas de segurança, versionamento e contratos para APIs. |
 | [best-practices-rls](best-practices-rls/SKILL.md) | Políticas de Row-Level Security no PostgreSQL e isolamento de dados. |
 | [database-performance](database-performance/SKILL.md) | Projeto, diagnóstico e otimização de bancos SQL, especialmente PostgreSQL. |
-| [documentation-expert](documentation-expert/SKILL.md) | Criar, revisar e organizar documentação de software. |
+| [distributed-systems](distributed-systems/SKILL.md) | Projeto, diagnóstico e validação de sistemas distribuídos, com fundamentos, ferramentas locais e avaliação de falhas. |
+| [documentation-expert](documentation-expert/SKILL.md) | Auditar, criar, validar e manter documentação técnica de software. |
 | [domain-boundaries](domain-boundaries/SKILL.md) | Mapear e preservar limites entre domínios e camadas do sistema. |
 | [iconography-design](iconography-design/SKILL.md) | Criar sistemas iconográficos, símbolos para jogos, ícones e emojis com foco em semântica e reconhecimento. |
 | [modern-web-development](modern-web-development/SKILL.md) | Desenvolvimento, revisão e modernização de aplicações web. |
@@ -27,6 +28,8 @@ As skills deste repositório têm origens e termos documentados. Estas têm prov
 | [pragmatic-engineering](pragmatic-engineering/SKILL.md) | Decisões de engenharia guiadas por evidências e requisitos reais. |
 | [prisma-best-practices](prisma-best-practices/SKILL.md) | Projeto, auditoria e manutenção segura de bancos com Prisma e PostgreSQL. |
 | [security-audit](security-audit/SKILL.md) | Revisão defensiva de código em busca de vulnerabilidades — criada pela Cloudflare. |
+| [software-performance](software-performance/SKILL.md) | Investigar, medir, explicar e otimizar desempenho de software com evidências. |
+| [software-observability](software-observability/SKILL.md) | Projetar, avaliar e usar observabilidade proporcional para diagnosticar comportamento, falhas e confiabilidade de software. |
 | [squarecloud-operations](squarecloud-operations/SKILL.md) | Operação, implantação e diagnóstico de recursos na Square Cloud. |
 | [technical-seo](technical-seo/SKILL.md) | Auditoria e implementação de SEO técnico — adaptação de um plugin existente. |
 | [testing-and-quality](testing-and-quality/SKILL.md) | Estratégia, implementação e análise de testes e critérios de qualidade. |

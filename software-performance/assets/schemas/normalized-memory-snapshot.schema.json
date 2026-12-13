@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/software-performance/normalized-memory-snapshot.schema.json",
+  "title": "Normalized object census for memory comparison",
+  "type": "object",
+  "required": ["objects"],
+  "properties": {
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "count", "bytes"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "count": {"type": "number", "minimum": 0},
+          "bytes": {"type": "number", "minimum": 0}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

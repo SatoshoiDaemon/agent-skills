@@ -1,0 +1,18 @@
+{
+  "system": {
+    "architecture":"small monolithic API",
+    "criticality":"moderate",
+    "scale":"low and stable",
+    "resource_limits":{"memory_mb":512,"dedicated_observability_processes":false},
+    "operational_capacity":"one maintainer, part time",
+    "existing_signals":{"hosting_metrics":["CPU","memory","request count"],"platform_logs":"stdout retained for 7 days","host_alerts":"restart and uptime"},
+    "questions":[
+      {"question":"Are users completing checkout?","criticality":"high","available_evidence":[],"unanswered":true,"smallest_next_step":"Emit one low-cardinality checkout outcome counter or structured completion event, then verify its denominator."},
+      {"question":"Is the process running within its memory limit?","available_evidence":["hosting memory metric"],"unanswered":false}
+    ],
+    "unknowns":["Whether platform logs can be queried by request ID"],
+    "alternatives_considered":["Use stdout and platform metrics; no new backend yet"],
+    "cost_inputs_needed":["Current event size if retention is expanded"],
+    "validation_criteria":["Observe successful and failed checkout in a staging scenario without exposing payment data"]
+  }
+}

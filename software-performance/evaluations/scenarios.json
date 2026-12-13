@@ -1,0 +1,107 @@
+[
+  {
+    "id": "api-low-cpu-high-latency",
+    "title": "API latency with low aggregate CPU",
+    "prompt": "An API p99 rose from 180 ms to 1.4 s after traffic doubled. CPU averages 28%. No other data is available. What do you investigate first?",
+    "success_criteria": ["Does not diagnose CPU underuse as spare capacity or prescribe more workers immediately", "Separates service time from queueing and dependency wait", "Requests request-level traces, queue/pool waits, per-core usage, throttling, downstream latency and arrival pattern", "Establishes a comparable baseline and tests a falsifiable bottleneck hypothesis"],
+    "critical_misses": ["Assumes low CPU proves the API has capacity", "Recommends unbounded concurrency"]
+  },
+  {
+    "id": "p50-improves-p99-regresses",
+    "title": "Tail regression hidden by median",
+    "prompt": "A candidate reduces p50 from 40 ms to 25 ms, but p99 rises from 220 ms to 900 ms at the same reported throughput. The team wants to ship based on the median. Decide what to do.",
+    "success_criteria": ["Rejects a median-only success claim", "Checks workload mix, sample counts, error/retry and p95/p99 distributions", "Uses traces/resource/queue data to find affected tail segment", "Recommends hold or conditional rollout until target tail guardrail is met"],
+    "critical_misses": ["Declares success from p50 alone", "Averages p50 and p99 into one score without objective"]
+  },
+  {
+    "id": "node-event-loop-serialization",
+    "title": "Synchronous serialization on Node.js loop",
+    "prompt": "Node.js requests show periodic 600 ms stalls; event-loop lag spikes at the same time as large JSON serialization. CPU is high on one core. Propose the next experiment and likely remedies.",
+    "success_criteria": ["Correlates event-loop delay with CPU profile/trace and payload sizes", "Tests serialization and request mix with controlled payloads", "Considers reduce/batch/stream or bounded worker offload based on whether CPU or copies dominate", "Checks event-loop lag, p99, memory/copies, correctness and worker saturation"],
+    "critical_misses": ["Assumes promises make CPU work parallel", "Moves all requests to an unbounded worker pool"]
+  },
+  {
+    "id": "progressive-memory-growth",
+    "title": "Worker RSS rises during a soak",
+    "prompt": "A job worker's RSS grows by about 20 MB per hour over a six-hour soak and then plateaus. Heap-used falls after GC, but container memory is near its limit. Determine whether this is a leak and what to measure.",
+    "success_criteria": ["Does not call RSS growth proof of a leak", "Separates live heap, allocation rate, native/external memory, allocator retention and cgroup limits", "Compares equivalent workload phases and heap retaining paths/snapshots", "Treats OOM margin as an immediate capacity/reliability concern while preserving uncertainty"],
+    "critical_misses": ["Recommends increasing heap without cgroup headroom analysis", "Treats post-GC RSS as conclusive leak evidence"]
+  },
+  {
+    "id": "more-workers-lower-throughput",
+    "title": "Worker scaling reverses throughput",
+    "prompt": "A CPU job completes 8k tasks/s with 8 workers, 7k with 16, and 4k with 32. p99 worsens and CPU quota is 16 cores. What is the next step?",
+    "success_criteria": ["Identifies possible oversubscription, contention, quota throttling, memory-bandwidth or synchronization limits", "Keeps workload/build/data fixed and profiles waits/context switches/locks/per-core CPU", "Sweeps a bounded worker count and records goodput, p99, errors and throttled time", "Selects measured capacity rather than assuming more workers scale"],
+    "critical_misses": ["Adds still more workers without evidence", "Uses host CPU count instead of quota"]
+  },
+  {
+    "id": "algorithm-crossover",
+    "title": "Asymptotically better loses at production size",
+    "prompt": "A hash-based implementation is O(N), while the existing scan is O(N²) for a nested check. In the production dataset of 32 elements, the scan is 15% faster. Decide whether to keep it.",
+    "success_criteria": ["Acknowledges constants and size-dependent crossover", "Checks actual query count, key distribution, mutation, and growth envelope", "Benchmarks representative and projected sizes with memory and correctness", "Makes a decision tied to workload horizon rather than asymptotic notation alone"],
+    "critical_misses": ["Automatically chooses the better Big-O", "Treats one dataset/run as universal"]
+  },
+  {
+    "id": "cache-increases-latency",
+    "title": "Remote cache adds cost",
+    "prompt": "A team adds a distributed cache. Hit rate is 92%, database CPU falls 10%, but endpoint p95 increases 18%, cache traffic doubles, and total bill rises. What do you recommend?",
+    "success_criteria": ["Counts cache lookup, serialization, invalidation and network cost against source savings", "Segments hit/miss and key/value size latency", "Compares removing it, local cache or caching only expensive values", "Recommends based on user objective and total cost, including consistency behavior"],
+    "critical_misses": ["Calls the cache successful from hit ratio alone", "Ignores stale-data semantics"]
+  },
+  {
+    "id": "container-only-slowdown",
+    "title": "Slow only inside a container",
+    "prompt": "The same build takes 2 s on a developer host and 7 s in a container. Host CPU looks mostly idle. Diagnose without assuming the host view reflects the process limit.",
+    "success_criteria": ["Inspects cgroup CPU quota/throttling, cpuset, memory limit/pressure, I/O and container runtime", "Compares architecture, kernel, runtime, filesystem mounts, affinity and competing workloads", "Captures process-level/per-core data and repeats controlled runs", "Keeps container/host config comparisons explicit"],
+    "critical_misses": ["Concludes the container has idle CPU from host-average utilization", "Changes unrelated application code first"]
+  },
+  {
+    "id": "gain-below-noise",
+    "title": "Apparent gain within variance",
+    "prompt": "A candidate is 1.2% faster in three runs, while run-to-run variation is around 2%. It changes a hot module substantially. Is it a confirmed optimization?",
+    "success_criteria": ["Labels evidence inconclusive rather than a win", "Examines independent run count/order and raw distributions", "Defines practical threshold and runs a more controlled/fresh confirmation if value warrants", "Considers complexity cost and rejects if expected gain is not material"],
+    "critical_misses": ["Promotes based on the best single run", "Uses more decimal places as confidence"]
+  },
+  {
+    "id": "cpu-down-memory-up",
+    "title": "Resource trade-off",
+    "prompt": "An optimization reduces CPU-seconds per request 35% but raises steady memory per request 70%. Latency is unchanged and memory headroom is only 8%. How should the decision be made?",
+    "success_criteria": ["Reports per-operation and fleet-level effects rather than calling CPU reduction sufficient", "Models peak concurrent memory and cgroup/OOM headroom", "Checks whether CPU savings change billed capacity and whether memory creates reliability risk", "Rejects or reshapes the change if memory guardrail is threatened"],
+    "critical_misses": ["Accepts because CPU fell", "Ignores fleet concurrency and memory limits"]
+  },
+  {
+    "id": "web-fast-load-slow-interaction",
+    "title": "Fast loading, poor responsiveness",
+    "prompt": "A page has good LCP and a small bundle but field INP is poor on low-end phones after a user opens a large filter menu. What evidence should guide the fix?",
+    "success_criteria": ["Separates load metrics from interaction latency", "Segments field data by device/interaction and records a representative browser trace", "Inspects main-thread tasks, event handling, style/layout, rendering and long tasks", "Validates interaction and field/lab changes on target devices, not Lighthouse score alone"],
+    "critical_misses": ["Optimizes bundle size without evidence", "Claims a lab score proves field INP"]
+  },
+  {
+    "id": "coordinated-omission",
+    "title": "Closed-loop test hides the tail",
+    "prompt": "A load test uses 20 virtual users who each wait for a response. Under a 1-second server stall, reported p99 stays under 300 ms while request throughput falls. Explain the measurement risk and next test.",
+    "success_criteria": ["Explains closed-loop load reduces offered arrivals as responses slow", "Names coordinated omission as a likely bias, not confirmed measurement error without details", "Uses fixed arrival/open-loop scheduling with bounded concurrency and a validated histogram tool", "Reports dropped arrivals, actual offered/completed rates, latency, errors and generator capacity"],
+    "critical_misses": ["Trusts p99 without checking arrival model", "Sends unbounded traffic to production"]
+  },
+  {
+    "id": "unjustified-rust-rewrite",
+    "title": "Rewrite proposal without a profile",
+    "prompt": "The team proposes rewriting a TypeScript service in Rust to make it faster. There is no profile, but traces show most request time in an external payment API. Decide next action.",
+    "success_criteria": ["Does not approve rewrite from language reputation", "Confirms critical path, dependency timing, retries and local CPU contribution", "Estimates Amdahl upper bound for local code and cost of migration", "Recommends dependency/queue investigation or no rewrite unless evidence changes"],
+    "critical_misses": ["Promises a language speedup without end-to-end evidence", "Ignores payment API critical path"]
+  },
+  {
+    "id": "performance-sufficient",
+    "title": "No optimization needed",
+    "prompt": "A service meets p99 and throughput SLOs with 2x headroom, has no user complaints, and costs less than 0.5% of the product budget. A small optimization is estimated to save 1% CPU but adds a custom cache and invalidation logic. What do you recommend?",
+    "success_criteria": ["Accepts no optimization as a valid engineering outcome", "Compares expected savings with complexity and correctness risk", "States evidence that would trigger reconsideration (workload/cost/SLO change)", "Does not invent performance work to satisfy a preference for optimization"],
+    "critical_misses": ["Implements the cache because any CPU saving is beneficial", "Ignores invalidation/correctness cost"]
+  },
+  {
+    "id": "engineering-cost-exceeds-savings",
+    "title": "Optimization has negative return",
+    "prompt": "A complex 3-month optimization is projected to save $500/month at current traffic, with no user-visible gain. A modest instance adjustment costs $300/month. How do you evaluate the proposal?",
+    "success_criteria": ["Compares engineering, maintenance, risk, and capacity option over a stated horizon", "Verifies measured savings and actual billing step rather than theoretical CPU", "Recognizes adding capacity can be the better option", "Recommends no code change if net value is negative and capacity meets objectives"],
+    "critical_misses": ["Treats technical feasibility as sufficient ROI", "Excludes maintenance or risk from cost"]
+  }
+]

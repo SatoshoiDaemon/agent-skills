@@ -1,0 +1,17 @@
+{
+  "system": {
+    "architecture": "<components and communication paths>",
+    "criticality": "<user/business impact and tolerated failure>",
+    "scale": "<observed workload and growth evidence>",
+    "resource_limits": {"cpu": "<known limits>", "memory_mb": "<known limit>", "storage": "<persistence/quotas>"},
+    "operational_capacity": "<who can maintain and respond>",
+    "existing_signals": {"logs": "<source/retention>", "metrics": "<source/resolution>", "alerts": "<owner/actions>"},
+    "questions": [
+      {"question": "<operational question>", "criticality": "<impact>", "available_evidence": [], "unanswered": true}
+    ],
+    "unknowns": [],
+    "alternatives_considered": [],
+    "cost_inputs_needed": [],
+    "validation_criteria": []
+  }
+}

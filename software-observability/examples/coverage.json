@@ -1,0 +1,9 @@
+{
+  "operations": [
+    {"name":"checkout","criticality":"high","signals":{"outcome":"structured event","failure":"error class","correlation":"request_id"}},
+    {"name":"nightly reconciliation","criticality":"high","signals":{"progress":"last successful run"}}
+  ],
+  "dependencies": [
+    {"name":"payment provider","criticality":"high","signals":{"latency_or_timeout":"client timeout metric","failure":"status class"}}
+  ]
+}

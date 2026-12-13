@@ -1,0 +1,7 @@
+{
+  "target": 0.999,
+  "total_events": 100000,
+  "bad_events": 32,
+  "observed_duration_seconds": 86400,
+  "target_period_seconds": 2592000
+}

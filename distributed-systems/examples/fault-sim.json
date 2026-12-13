@@ -1,0 +1,25 @@
+{
+  "seed": 17,
+  "duration": 12,
+  "base_delay": 1,
+  "messages": [
+    {"id": "m-1", "src": "api", "dst": "worker", "at": 0, "payload": {"order": 1}},
+    {"id": "m-2", "src": "api", "dst": "worker", "at": 1, "payload": {"order": 2}},
+    {"id": "m-3", "src": "api", "dst": "worker", "at": 3, "payload": {"order": 3}},
+    {"id": "m-4", "src": "api", "dst": "worker", "at": 6, "payload": {"order": 4}}
+  ],
+  "partitions": [
+    {"start": 2, "end": 5, "groups": [["api"], ["worker"]], "mode": "defer"}
+  ],
+  "process_failures": [
+    {"node": "worker", "start": 7, "end": 9, "mode": "crash-recovery", "recovery_mode": "defer"}
+  ],
+  "links": {
+    "api->worker": {
+      "duplicate_probability": 0.2,
+      "max_delay": 1,
+      "reorder_probability": 1,
+      "reorder_window": 4
+    }
+  }
+}

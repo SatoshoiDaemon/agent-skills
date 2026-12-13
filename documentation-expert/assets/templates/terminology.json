@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "terms": [
+    {
+      "canonical": "workspace",
+      "aliases": ["project space"],
+      "deprecated": ["tenant workspace"],
+      "acronym": null,
+      "case_sensitive": false,
+      "notes": "Use in user-facing docs for the customer's collaboration boundary."
+    },
+    {
+      "canonical": "ADR",
+      "aliases": ["architecture decision record"],
+      "deprecated": [],
+      "acronym": "Architecture Decision Record",
+      "case_sensitive": true,
+      "notes": "Define on first use in a document when the audience may not know it."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "logs": {"events_per_second": 2, "avg_bytes_per_event": 500, "sampling_rate": 1},
+  "traces": {"operations_per_second": 2, "spans_per_operation": 4, "avg_bytes_per_span": 300, "sampling_rate": 0.1},
+  "metrics": {"active_series": 50, "samples_per_series_per_second": 0.2, "avg_bytes_per_sample": 16},
+  "retention_days": 14,
+  "compression_ratio": 0.4,
+  "replication_factor": 1,
+  "prices": {"ingest_per_gb": 0, "storage_per_gb_month": 0}
+}

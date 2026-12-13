@@ -1,0 +1,19 @@
+{
+  "series": [
+    {"timestamp":"2026-12-13T12:00:00Z","value":0.001},
+    {"timestamp":"2026-12-13T12:01:00Z","value":0.02},
+    {"timestamp":"2026-12-13T12:02:00Z","value":0.025},
+    {"timestamp":"2026-12-13T12:03:00Z","value":0.003},
+    {"timestamp":"2026-12-13T12:04:00Z","value":0.001}
+  ],
+  "policy": {
+    "mode":"burn_rate",
+    "slo_target":0.999,
+    "burn_rate_factor":14.4,
+    "operator":"gt",
+    "window_points":2,
+    "min_points":2,
+    "resolve_threshold":5,
+    "missing_policy":"preserve"
+  }
+}

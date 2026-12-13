@@ -1,0 +1,6 @@
+{
+  "latency": {"p99_seconds": 0.19},
+  "throughput_rps": 125,
+  "error_rate": 0.002,
+  "memory": {"rss_bytes": 402653184}
+}

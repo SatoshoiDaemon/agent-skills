@@ -1,0 +1,15 @@
+{
+  "initial_state": {"captured_cents": 0},
+  "operations": [
+    {"id": "capture-1", "key": "payment-42-capture", "effect": {"type": "add", "field": "captured_cents", "value": 2500}},
+    {"id": "capture-replay", "key": "payment-42-capture", "effect": {"type": "add", "field": "captured_cents", "value": 2500}},
+    {"id": "capture-conflict", "key": "payment-42-capture", "effect": {"type": "add", "field": "captured_cents", "value": 3000}},
+    {"id": "fee", "key": "payment-42-fee", "effect": {"type": "add", "field": "captured_cents", "value": 50}}
+  ],
+  "sequences": [
+    {"name": "replay-and-conflict", "order": ["capture-1", "fee", "capture-replay", "capture-conflict"]},
+    {"name": "reverse-order", "order": ["fee", "capture-1", "capture-replay"]}
+  ],
+  "generate_permutations": true,
+  "max_permutations": 24
+}

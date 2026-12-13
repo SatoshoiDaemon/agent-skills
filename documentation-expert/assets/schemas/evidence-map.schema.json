@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/documentation-expert/evidence-map.schema.json",
+  "title": "Documentation evidence map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository_revision", "claims"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "repository_revision": { "type": ["string", "null"] },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "classification", "status", "refs"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "classification": { "enum": ["implemented", "tested", "documented", "intent", "observed", "hypothesis", "historical"] },
+          "status": { "enum": ["verified", "unverified", "disputed", "historical"] },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "kind"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "kind": { "enum": ["implementation", "test", "contract", "schema", "configuration", "decision", "git", "execution", "documentation", "other"] },
+                "symbol": { "type": "string" },
+                "line_start": { "type": "integer", "minimum": 1 },
+                "line_end": { "type": "integer", "minimum": 1 },
+                "revision": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

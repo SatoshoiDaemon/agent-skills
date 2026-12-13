@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/software-performance/efficiency-input.schema.json",
+  "title": "Perfkit efficiency input",
+  "type": "object",
+  "required": ["operations", "wall_seconds"],
+  "properties": {
+    "operations": {"type": "number", "exclusiveMinimum": 0},
+    "forecast_operations": {"type": "number", "minimum": 0},
+    "wall_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "cpu_seconds": {"type": "number", "minimum": 0},
+    "peak_memory_bytes": {"type": "number", "minimum": 0},
+    "memory_bytes_per_operation": {"type": "number", "minimum": 0},
+    "network_bytes": {"type": "number", "minimum": 0},
+    "cpu_hour_price": {"type": "number", "minimum": 0},
+    "egress_price_per_gib": {"type": "number", "minimum": 0},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+  },
+  "allOf": [
+    {"if": {"anyOf": [{"required": ["cpu_hour_price"]}, {"required": ["egress_price_per_gib"]}]}, "then": {"required": ["currency"]}},
+    {"if": {"required": ["cpu_hour_price"]}, "then": {"required": ["cpu_seconds"]}},
+    {"if": {"required": ["egress_price_per_gib"]}, "then": {"required": ["network_bytes"]}}
+  ],
+  "additionalProperties": false
+}

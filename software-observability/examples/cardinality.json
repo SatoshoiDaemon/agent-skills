@@ -1,0 +1,12 @@
+{
+  "dimensions": [
+    {"name": "route", "values": ["GET /items", "POST /items"], "potential_values": 40},
+    {"name": "status_class", "values": ["2xx", "4xx", "5xx"], "potential_values": 5},
+    {"name": "user_id", "distinct_observed": 500, "potential_values": 1000000, "unbounded": true}
+  ],
+  "records": [
+    {"route":"GET /items","status_class":"2xx","user_id":"u1"},
+    {"route":"POST /items","status_class":"5xx","user_id":"u2"},
+    {"route":"GET /items","status_class":"2xx","user_id":"u3"}
+  ]
+}

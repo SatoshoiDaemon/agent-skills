@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/software-performance/performance-budget-input.schema.json",
+  "title": "Perfkit performance budget rules",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "minProperties": 1,
+    "properties": {
+      "min": {"type": "number"},
+      "max": {"type": "number"}
+    },
+    "additionalProperties": false,
+    "anyOf": [{"required": ["min"]}, {"required": ["max"]}]
+  }
+}
