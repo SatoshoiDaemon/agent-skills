@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "family": "Field Notes · Functional",
+  "description": "Twelve everyday controls in one compact, rounded outline grammar.",
+  "members": [
+    "home.svg",
+    "search.svg",
+    "filter.svg",
+    "inbox.svg",
+    "bookmark.svg",
+    "edit.svg",
+    "attach.svg",
+    "download.svg",
+    "upload.svg",
+    "share.svg",
+    "help.svg",
+    "close.svg"
+  ],
+  "constraints": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "palette": [],
+    "strokeWidths": [
+      1.8
+    ]
+  },
+  "grammar": {
+    "unit": 2,
+    "silhouette": "Compact single-weight outline forms with a 1.8-unit round stroke.",
+    "perspective": "flat orthographic pictograms",
+    "detailDensity": "One clear action or object per symbol; no decoration.",
+    "lighting": "none",
+    "opticalExceptions": [
+      "Curves and open forms are optically centered within the 24-unit viewBox."
+    ]
+  },
+  "variation": {
+    "mayChange": [
+      "main metaphor and internal geometry"
+    ],
+    "mustRemain": [
+      "viewBox",
+      "stroke token",
+      "rounded caps and joins",
+      "compact recognition cue"
+    ]
+  }
+}

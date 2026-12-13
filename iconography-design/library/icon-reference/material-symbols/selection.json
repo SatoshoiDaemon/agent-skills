@@ -1,0 +1,1384 @@
+{
+  "upstreamCommit": "10ecc1479061",
+  "selectedConcepts": [
+    "accessibility",
+    "account_circle",
+    "add",
+    "arrow_back",
+    "arrow_downward",
+    "arrow_forward",
+    "arrow_upward",
+    "bolt",
+    "calendar_month",
+    "camera",
+    "cancel",
+    "check",
+    "check_circle",
+    "close",
+    "cloud",
+    "content_copy",
+    "dark_mode",
+    "delete",
+    "download",
+    "edit",
+    "error",
+    "face",
+    "favorite",
+    "file_copy",
+    "filter_list",
+    "flash_on",
+    "folder",
+    "gamepad",
+    "health_and_safety",
+    "heart_broken",
+    "help",
+    "history",
+    "home",
+    "image",
+    "info",
+    "keyboard",
+    "light_mode",
+    "lightbulb",
+    "local_fire_department",
+    "lock",
+    "mail",
+    "menu",
+    "menu_open",
+    "mic",
+    "more_horiz",
+    "more_vert",
+    "notifications",
+    "open_in_new",
+    "palette",
+    "pause",
+    "pause_circle",
+    "person",
+    "play_arrow",
+    "play_circle",
+    "redo",
+    "refresh",
+    "remove",
+    "report",
+    "save",
+    "schedule",
+    "search",
+    "send",
+    "sentiment_dissatisfied",
+    "sentiment_neutral",
+    "sentiment_satisfied",
+    "sentiment_very_dissatisfied",
+    "sentiment_very_satisfied",
+    "settings",
+    "share",
+    "shield",
+    "skip_next",
+    "sports_esports",
+    "star",
+    "stars",
+    "stop",
+    "sync",
+    "thumb_down",
+    "thumb_up",
+    "tune",
+    "undo",
+    "upload",
+    "visibility",
+    "visibility_off",
+    "volume_off",
+    "volume_up",
+    "warning"
+  ],
+  "variants": "outlined, rounded and sharp at 24px; fills/variable axes not bundled",
+  "assets": [
+    {
+      "name": "home",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/home.svg"
+    },
+    {
+      "name": "home",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/home.svg"
+    },
+    {
+      "name": "home",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/home.svg"
+    },
+    {
+      "name": "search",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/search.svg"
+    },
+    {
+      "name": "search",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/search.svg"
+    },
+    {
+      "name": "search",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/search.svg"
+    },
+    {
+      "name": "settings",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/settings.svg"
+    },
+    {
+      "name": "settings",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/settings.svg"
+    },
+    {
+      "name": "settings",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/settings.svg"
+    },
+    {
+      "name": "close",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/close.svg"
+    },
+    {
+      "name": "close",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/close.svg"
+    },
+    {
+      "name": "close",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/close.svg"
+    },
+    {
+      "name": "add",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/add.svg"
+    },
+    {
+      "name": "add",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/add.svg"
+    },
+    {
+      "name": "add",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/add.svg"
+    },
+    {
+      "name": "remove",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/remove.svg"
+    },
+    {
+      "name": "remove",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/remove.svg"
+    },
+    {
+      "name": "remove",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/remove.svg"
+    },
+    {
+      "name": "menu",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/menu.svg"
+    },
+    {
+      "name": "menu",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/menu.svg"
+    },
+    {
+      "name": "menu",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/menu.svg"
+    },
+    {
+      "name": "arrow_back",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/arrow_back.svg"
+    },
+    {
+      "name": "arrow_back",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/arrow_back.svg"
+    },
+    {
+      "name": "arrow_back",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/arrow_back.svg"
+    },
+    {
+      "name": "arrow_forward",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/arrow_forward.svg"
+    },
+    {
+      "name": "arrow_forward",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/arrow_forward.svg"
+    },
+    {
+      "name": "arrow_forward",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/arrow_forward.svg"
+    },
+    {
+      "name": "save",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/save.svg"
+    },
+    {
+      "name": "save",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/save.svg"
+    },
+    {
+      "name": "save",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/save.svg"
+    },
+    {
+      "name": "edit",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/edit.svg"
+    },
+    {
+      "name": "edit",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/edit.svg"
+    },
+    {
+      "name": "edit",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/edit.svg"
+    },
+    {
+      "name": "delete",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/delete.svg"
+    },
+    {
+      "name": "delete",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/delete.svg"
+    },
+    {
+      "name": "delete",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/delete.svg"
+    },
+    {
+      "name": "download",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/download.svg"
+    },
+    {
+      "name": "download",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/download.svg"
+    },
+    {
+      "name": "download",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/download.svg"
+    },
+    {
+      "name": "upload",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/upload.svg"
+    },
+    {
+      "name": "upload",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/upload.svg"
+    },
+    {
+      "name": "upload",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/upload.svg"
+    },
+    {
+      "name": "share",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/share.svg"
+    },
+    {
+      "name": "share",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/share.svg"
+    },
+    {
+      "name": "share",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/share.svg"
+    },
+    {
+      "name": "favorite",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/favorite.svg"
+    },
+    {
+      "name": "favorite",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/favorite.svg"
+    },
+    {
+      "name": "favorite",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/favorite.svg"
+    },
+    {
+      "name": "warning",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/warning.svg"
+    },
+    {
+      "name": "warning",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/warning.svg"
+    },
+    {
+      "name": "warning",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/warning.svg"
+    },
+    {
+      "name": "check",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/check.svg"
+    },
+    {
+      "name": "check",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/check.svg"
+    },
+    {
+      "name": "check",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/check.svg"
+    },
+    {
+      "name": "info",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/info.svg"
+    },
+    {
+      "name": "info",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/info.svg"
+    },
+    {
+      "name": "info",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/info.svg"
+    },
+    {
+      "name": "help",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/help.svg"
+    },
+    {
+      "name": "help",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/help.svg"
+    },
+    {
+      "name": "help",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/help.svg"
+    },
+    {
+      "name": "visibility",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/visibility.svg"
+    },
+    {
+      "name": "visibility",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/visibility.svg"
+    },
+    {
+      "name": "visibility",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/visibility.svg"
+    },
+    {
+      "name": "visibility_off",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/visibility_off.svg"
+    },
+    {
+      "name": "visibility_off",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/visibility_off.svg"
+    },
+    {
+      "name": "visibility_off",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/visibility_off.svg"
+    },
+    {
+      "name": "notifications",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/notifications.svg"
+    },
+    {
+      "name": "notifications",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/notifications.svg"
+    },
+    {
+      "name": "notifications",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/notifications.svg"
+    },
+    {
+      "name": "person",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/person.svg"
+    },
+    {
+      "name": "person",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/person.svg"
+    },
+    {
+      "name": "person",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/person.svg"
+    },
+    {
+      "name": "lock",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/lock.svg"
+    },
+    {
+      "name": "lock",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/lock.svg"
+    },
+    {
+      "name": "lock",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/lock.svg"
+    },
+    {
+      "name": "mail",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/mail.svg"
+    },
+    {
+      "name": "mail",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/mail.svg"
+    },
+    {
+      "name": "mail",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/mail.svg"
+    },
+    {
+      "name": "send",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/send.svg"
+    },
+    {
+      "name": "send",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/send.svg"
+    },
+    {
+      "name": "send",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/send.svg"
+    },
+    {
+      "name": "filter_list",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/filter_list.svg"
+    },
+    {
+      "name": "filter_list",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/filter_list.svg"
+    },
+    {
+      "name": "filter_list",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/filter_list.svg"
+    },
+    {
+      "name": "calendar_month",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/calendar_month.svg"
+    },
+    {
+      "name": "calendar_month",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/calendar_month.svg"
+    },
+    {
+      "name": "calendar_month",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/calendar_month.svg"
+    },
+    {
+      "name": "schedule",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/schedule.svg"
+    },
+    {
+      "name": "schedule",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/schedule.svg"
+    },
+    {
+      "name": "schedule",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/schedule.svg"
+    },
+    {
+      "name": "play_arrow",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/play_arrow.svg"
+    },
+    {
+      "name": "play_arrow",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/play_arrow.svg"
+    },
+    {
+      "name": "play_arrow",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/play_arrow.svg"
+    },
+    {
+      "name": "pause",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/pause.svg"
+    },
+    {
+      "name": "pause",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/pause.svg"
+    },
+    {
+      "name": "pause",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/pause.svg"
+    },
+    {
+      "name": "stop",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/stop.svg"
+    },
+    {
+      "name": "stop",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/stop.svg"
+    },
+    {
+      "name": "stop",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/stop.svg"
+    },
+    {
+      "name": "skip_next",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/skip_next.svg"
+    },
+    {
+      "name": "skip_next",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/skip_next.svg"
+    },
+    {
+      "name": "skip_next",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/skip_next.svg"
+    },
+    {
+      "name": "volume_up",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/volume_up.svg"
+    },
+    {
+      "name": "volume_up",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/volume_up.svg"
+    },
+    {
+      "name": "volume_up",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/volume_up.svg"
+    },
+    {
+      "name": "mic",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/mic.svg"
+    },
+    {
+      "name": "mic",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/mic.svg"
+    },
+    {
+      "name": "mic",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/mic.svg"
+    },
+    {
+      "name": "camera",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/camera.svg"
+    },
+    {
+      "name": "camera",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/camera.svg"
+    },
+    {
+      "name": "camera",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/camera.svg"
+    },
+    {
+      "name": "image",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/image.svg"
+    },
+    {
+      "name": "image",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/image.svg"
+    },
+    {
+      "name": "image",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/image.svg"
+    },
+    {
+      "name": "folder",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/folder.svg"
+    },
+    {
+      "name": "folder",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/folder.svg"
+    },
+    {
+      "name": "folder",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/folder.svg"
+    },
+    {
+      "name": "file_copy",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/file_copy.svg"
+    },
+    {
+      "name": "file_copy",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/file_copy.svg"
+    },
+    {
+      "name": "file_copy",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/file_copy.svg"
+    },
+    {
+      "name": "content_copy",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/content_copy.svg"
+    },
+    {
+      "name": "content_copy",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/content_copy.svg"
+    },
+    {
+      "name": "content_copy",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/content_copy.svg"
+    },
+    {
+      "name": "undo",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/undo.svg"
+    },
+    {
+      "name": "undo",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/undo.svg"
+    },
+    {
+      "name": "undo",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/undo.svg"
+    },
+    {
+      "name": "redo",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/redo.svg"
+    },
+    {
+      "name": "redo",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/redo.svg"
+    },
+    {
+      "name": "redo",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/redo.svg"
+    },
+    {
+      "name": "history",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/history.svg"
+    },
+    {
+      "name": "history",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/history.svg"
+    },
+    {
+      "name": "history",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/history.svg"
+    },
+    {
+      "name": "light_mode",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/light_mode.svg"
+    },
+    {
+      "name": "light_mode",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/light_mode.svg"
+    },
+    {
+      "name": "light_mode",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/light_mode.svg"
+    },
+    {
+      "name": "dark_mode",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/dark_mode.svg"
+    },
+    {
+      "name": "dark_mode",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/dark_mode.svg"
+    },
+    {
+      "name": "dark_mode",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/dark_mode.svg"
+    },
+    {
+      "name": "thumb_up",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/thumb_up.svg"
+    },
+    {
+      "name": "thumb_up",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/thumb_up.svg"
+    },
+    {
+      "name": "thumb_up",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/thumb_up.svg"
+    },
+    {
+      "name": "thumb_down",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/thumb_down.svg"
+    },
+    {
+      "name": "thumb_down",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/thumb_down.svg"
+    },
+    {
+      "name": "thumb_down",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/thumb_down.svg"
+    },
+    {
+      "name": "sentiment_satisfied",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/sentiment_satisfied.svg"
+    },
+    {
+      "name": "sentiment_satisfied",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/sentiment_satisfied.svg"
+    },
+    {
+      "name": "sentiment_satisfied",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/sentiment_satisfied.svg"
+    },
+    {
+      "name": "sentiment_very_satisfied",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/sentiment_very_satisfied.svg"
+    },
+    {
+      "name": "sentiment_very_satisfied",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/sentiment_very_satisfied.svg"
+    },
+    {
+      "name": "sentiment_very_satisfied",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/sentiment_very_satisfied.svg"
+    },
+    {
+      "name": "sentiment_dissatisfied",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/sentiment_dissatisfied.svg"
+    },
+    {
+      "name": "sentiment_dissatisfied",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/sentiment_dissatisfied.svg"
+    },
+    {
+      "name": "sentiment_dissatisfied",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/sentiment_dissatisfied.svg"
+    },
+    {
+      "name": "sentiment_very_dissatisfied",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/sentiment_very_dissatisfied.svg"
+    },
+    {
+      "name": "sentiment_very_dissatisfied",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/sentiment_very_dissatisfied.svg"
+    },
+    {
+      "name": "sentiment_very_dissatisfied",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/sentiment_very_dissatisfied.svg"
+    },
+    {
+      "name": "account_circle",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/account_circle.svg"
+    },
+    {
+      "name": "account_circle",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/account_circle.svg"
+    },
+    {
+      "name": "account_circle",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/account_circle.svg"
+    },
+    {
+      "name": "cloud",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/cloud.svg"
+    },
+    {
+      "name": "cloud",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/cloud.svg"
+    },
+    {
+      "name": "cloud",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/cloud.svg"
+    },
+    {
+      "name": "shield",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/shield.svg"
+    },
+    {
+      "name": "shield",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/shield.svg"
+    },
+    {
+      "name": "shield",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/shield.svg"
+    },
+    {
+      "name": "bolt",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/bolt.svg"
+    },
+    {
+      "name": "bolt",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/bolt.svg"
+    },
+    {
+      "name": "bolt",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/bolt.svg"
+    },
+    {
+      "name": "sports_esports",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/sports_esports.svg"
+    },
+    {
+      "name": "sports_esports",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/sports_esports.svg"
+    },
+    {
+      "name": "sports_esports",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/sports_esports.svg"
+    },
+    {
+      "name": "health_and_safety",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/health_and_safety.svg"
+    },
+    {
+      "name": "health_and_safety",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/health_and_safety.svg"
+    },
+    {
+      "name": "health_and_safety",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/health_and_safety.svg"
+    },
+    {
+      "name": "stars",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/stars.svg"
+    },
+    {
+      "name": "stars",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/stars.svg"
+    },
+    {
+      "name": "stars",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/stars.svg"
+    },
+    {
+      "name": "palette",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/palette.svg"
+    },
+    {
+      "name": "palette",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/palette.svg"
+    },
+    {
+      "name": "palette",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/palette.svg"
+    },
+    {
+      "name": "error",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/error.svg"
+    },
+    {
+      "name": "error",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/error.svg"
+    },
+    {
+      "name": "error",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/error.svg"
+    },
+    {
+      "name": "check_circle",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/check_circle.svg"
+    },
+    {
+      "name": "check_circle",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/check_circle.svg"
+    },
+    {
+      "name": "check_circle",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/check_circle.svg"
+    },
+    {
+      "name": "cancel",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/cancel.svg"
+    },
+    {
+      "name": "cancel",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/cancel.svg"
+    },
+    {
+      "name": "cancel",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/cancel.svg"
+    },
+    {
+      "name": "report",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/report.svg"
+    },
+    {
+      "name": "report",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/report.svg"
+    },
+    {
+      "name": "report",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/report.svg"
+    },
+    {
+      "name": "lightbulb",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/lightbulb.svg"
+    },
+    {
+      "name": "lightbulb",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/lightbulb.svg"
+    },
+    {
+      "name": "lightbulb",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/lightbulb.svg"
+    },
+    {
+      "name": "accessibility",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/accessibility.svg"
+    },
+    {
+      "name": "accessibility",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/accessibility.svg"
+    },
+    {
+      "name": "accessibility",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/accessibility.svg"
+    },
+    {
+      "name": "local_fire_department",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/local_fire_department.svg"
+    },
+    {
+      "name": "local_fire_department",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/local_fire_department.svg"
+    },
+    {
+      "name": "local_fire_department",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/local_fire_department.svg"
+    },
+    {
+      "name": "flash_on",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/flash_on.svg"
+    },
+    {
+      "name": "flash_on",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/flash_on.svg"
+    },
+    {
+      "name": "flash_on",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/flash_on.svg"
+    },
+    {
+      "name": "arrow_upward",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/arrow_upward.svg"
+    },
+    {
+      "name": "arrow_upward",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/arrow_upward.svg"
+    },
+    {
+      "name": "arrow_upward",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/arrow_upward.svg"
+    },
+    {
+      "name": "arrow_downward",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/arrow_downward.svg"
+    },
+    {
+      "name": "arrow_downward",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/arrow_downward.svg"
+    },
+    {
+      "name": "arrow_downward",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/arrow_downward.svg"
+    },
+    {
+      "name": "more_horiz",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/more_horiz.svg"
+    },
+    {
+      "name": "more_horiz",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/more_horiz.svg"
+    },
+    {
+      "name": "more_horiz",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/more_horiz.svg"
+    },
+    {
+      "name": "more_vert",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/more_vert.svg"
+    },
+    {
+      "name": "more_vert",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/more_vert.svg"
+    },
+    {
+      "name": "more_vert",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/more_vert.svg"
+    },
+    {
+      "name": "open_in_new",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/open_in_new.svg"
+    },
+    {
+      "name": "open_in_new",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/open_in_new.svg"
+    },
+    {
+      "name": "open_in_new",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/open_in_new.svg"
+    },
+    {
+      "name": "refresh",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/refresh.svg"
+    },
+    {
+      "name": "refresh",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/refresh.svg"
+    },
+    {
+      "name": "refresh",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/refresh.svg"
+    },
+    {
+      "name": "sync",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/sync.svg"
+    },
+    {
+      "name": "sync",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/sync.svg"
+    },
+    {
+      "name": "sync",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/sync.svg"
+    },
+    {
+      "name": "tune",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/tune.svg"
+    },
+    {
+      "name": "tune",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/tune.svg"
+    },
+    {
+      "name": "tune",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/tune.svg"
+    },
+    {
+      "name": "volume_off",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/volume_off.svg"
+    },
+    {
+      "name": "volume_off",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/volume_off.svg"
+    },
+    {
+      "name": "volume_off",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/volume_off.svg"
+    },
+    {
+      "name": "play_circle",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/play_circle.svg"
+    },
+    {
+      "name": "play_circle",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/play_circle.svg"
+    },
+    {
+      "name": "play_circle",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/play_circle.svg"
+    },
+    {
+      "name": "pause_circle",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/pause_circle.svg"
+    },
+    {
+      "name": "pause_circle",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/pause_circle.svg"
+    },
+    {
+      "name": "pause_circle",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/pause_circle.svg"
+    },
+    {
+      "name": "keyboard",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/keyboard.svg"
+    },
+    {
+      "name": "keyboard",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/keyboard.svg"
+    },
+    {
+      "name": "keyboard",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/keyboard.svg"
+    },
+    {
+      "name": "gamepad",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/gamepad.svg"
+    },
+    {
+      "name": "gamepad",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/gamepad.svg"
+    },
+    {
+      "name": "gamepad",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/gamepad.svg"
+    },
+    {
+      "name": "face",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/face.svg"
+    },
+    {
+      "name": "face",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/face.svg"
+    },
+    {
+      "name": "face",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/face.svg"
+    },
+    {
+      "name": "sentiment_neutral",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/sentiment_neutral.svg"
+    },
+    {
+      "name": "sentiment_neutral",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/sentiment_neutral.svg"
+    },
+    {
+      "name": "sentiment_neutral",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/sentiment_neutral.svg"
+    },
+    {
+      "name": "heart_broken",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/heart_broken.svg"
+    },
+    {
+      "name": "heart_broken",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/heart_broken.svg"
+    },
+    {
+      "name": "heart_broken",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/heart_broken.svg"
+    },
+    {
+      "name": "star",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/star.svg"
+    },
+    {
+      "name": "star",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/star.svg"
+    },
+    {
+      "name": "star",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/star.svg"
+    },
+    {
+      "name": "menu_open",
+      "style": "outlined",
+      "path": "icon-reference/material-symbols/outlined/menu_open.svg"
+    },
+    {
+      "name": "menu_open",
+      "style": "rounded",
+      "path": "icon-reference/material-symbols/rounded/menu_open.svg"
+    },
+    {
+      "name": "menu_open",
+      "style": "sharp",
+      "path": "icon-reference/material-symbols/sharp/menu_open.svg"
+    }
+  ]
+}

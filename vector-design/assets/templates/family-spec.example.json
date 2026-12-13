@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "family": "Example family",
+  "description": "A compact grammar that another designer can extend without guessing.",
+  "members": ["member-a.svg", "member-b.svg"],
+  "constraints": {
+    "viewBox": [0, 0, 256, 256],
+    "palette": ["#17243A", "#E8D6AB", "#677891", "#C47B50"],
+    "strokeWidths": [3, 8]
+  },
+  "grammar": {
+    "unit": 4,
+    "preferredAnglesDeg": [0, 45, 90],
+    "silhouette": "Describe the shared contour and any allowed variations.",
+    "perspective": "flat",
+    "detailDensity": "Describe where detail is concentrated.",
+    "lighting": "none; flat fills",
+    "opticalExceptions": ["Record intentional optical offsets or exceptions here."]
+  },
+  "variation": {
+    "mayChange": ["central motif", "one tier accent"],
+    "mustRemain": ["outer silhouette", "inner border", "baseline alignment"]
+  }
+}

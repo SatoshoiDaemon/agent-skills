@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Shadow Step</title>
+  
+  <g fill="none" stroke="#28233A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#555A9B" d="M8 46c8-3 12-9 16-21 2-7 6-11 12-12-1 8 4 13 13 16l8 3-5 9H28l-5 11H9l4-9-5 3Z"/><path d="M16 20 9 13m13 1-1-9m30 11 6-7" stroke="#A9A9E5" stroke-width="3" stroke-linecap="round"/><path d="M16 46h34" stroke="#28233A" stroke-width="3" stroke-linecap="round"/></g>
+</svg>

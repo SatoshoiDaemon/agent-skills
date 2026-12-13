@@ -4,10 +4,12 @@ Minha coleção pessoal de skills para agentes de IA. As pastas reúnem instruç
 
 ## Autoria e uso
 
-Todas as demais skills deste repositório foram criadas por mim e estão disponíveis para livre uso. Há duas exceções de autoria:
+As skills deste repositório têm origens e termos documentados. Estas têm proveniência de terceiros ou conteúdo com licença distinta:
 
 - **`technical-seo`** é uma adaptação baseada no plugin [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) e não foi criada por mim. Os detalhes de origem e licença estão em [`technical-seo/NOTICE.md`](technical-seo/NOTICE.md) e [`technical-seo/LICENSE`](technical-seo/LICENSE).
 - **`security-audit`** foi criada pela [Cloudflare](https://github.com/cloudflare/security-audit-skill). Consulte o repositório original para os créditos e termos correspondentes.
+- **`vector-design`** combina conteúdo original com código adaptado de [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) e preserva um acervo local de estudo com 1.432 logos. Os SVGs não estão sob MIT; veja [`vector-design/SOURCES.md`](vector-design/SOURCES.md) e o aviso upstream na própria skill.
+- **`iconography-design`** é uma skill independente para semântica, sistemas de ícones, símbolos de jogos e emojis. Inclui acervos locais com licenças individuais, ferramentas adaptadas de `vector-design` e três famílias originais. Consulte [`iconography-design/SOURCES.md`](iconography-design/SOURCES.md) antes de reutilizar materiais de referência.
 
 ## Skills incluídas
 
@@ -18,6 +20,7 @@ Todas as demais skills deste repositório foram criadas por mim e estão dispon�
 | [database-performance](database-performance/SKILL.md) | Projeto, diagnóstico e otimização de bancos SQL, especialmente PostgreSQL. |
 | [documentation-expert](documentation-expert/SKILL.md) | Criar, revisar e organizar documentação de software. |
 | [domain-boundaries](domain-boundaries/SKILL.md) | Mapear e preservar limites entre domínios e camadas do sistema. |
+| [iconography-design](iconography-design/SKILL.md) | Criar sistemas iconográficos, símbolos para jogos, ícones e emojis com foco em semântica e reconhecimento. |
 | [modern-web-development](modern-web-development/SKILL.md) | Desenvolvimento, revisão e modernização de aplicações web. |
 | [modular-and-scalable-infrastructure](modular-and-scalable-infrastructure/SKILL.md) | Orientação para arquitetura modular e infraestrutura simples de evoluir. |
 | [naming-conventions](naming-conventions/SKILL.md) | Consistência na nomenclatura de código, arquivos, APIs e conceitos. |
@@ -27,6 +30,7 @@ Todas as demais skills deste repositório foram criadas por mim e estão dispon�
 | [squarecloud-operations](squarecloud-operations/SKILL.md) | Operação, implantação e diagnóstico de recursos na Square Cloud. |
 | [technical-seo](technical-seo/SKILL.md) | Auditoria e implementação de SEO técnico — adaptação de um plugin existente. |
 | [testing-and-quality](testing-and-quality/SKILL.md) | Estratégia, implementação e análise de testes e critérios de qualidade. |
+| [vector-design](vector-design/SKILL.md) | Design vetorial abrangente, engenharia SVG, famílias de assets e biblioteca local pesquisável de referência. |
 
 ## Plugins e skills recomendados
 

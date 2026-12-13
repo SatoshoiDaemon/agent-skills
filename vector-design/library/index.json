@@ -1,0 +1,224 @@
+{
+  "indexVersion": 1,
+  "verifiedOn": "2026-12-13",
+  "bundledReferenceAssets": true,
+  "logoSvgLicense": "The 1,432 logo SVGs are not covered by MIT; see library/logo-reference/UPSTREAM-TRADEMARKS.md.",
+  "sources": [
+    {
+      "id": "agent-skills-spec",
+      "title": "Agent Skills Specification",
+      "url": "https://agentskills.io/specification",
+      "kind": "format specification",
+      "topics": ["agent-skill", "progressive-disclosure", "validation"],
+      "license": "See site terms; no content copied",
+      "notes": "Defines SKILL.md metadata, optional resources and validation."
+    },
+    {
+      "id": "logo-design-reference-library",
+      "title": "Logo Design Skill — local visual reference library",
+      "url": "https://github.com/kaankiziltug/logo-design-skill/tree/9e92d677c1c4b971c13f492d62d81a3de7d27442/skills/logo-design/assets/library",
+      "kind": "local SVG reference corpus and classified dataset",
+      "topics": ["logos", "identity", "geometry", "negative-space", "color", "typology", "visual-research"],
+      "license": "Logo SVGs are marks of their respective owners and are expressly excluded from MIT; preserve UPSTREAM-TRADEMARKS.md. See SOURCES.md for scope.",
+      "notes": "Local mirror has 1,432 SVGs, catalog.json, classifications.json, stats.json and gallery.html. Search locally with scripts/search_library.py; use for study, not artwork reuse."
+    },
+    {
+      "id": "kenney-input-prompts",
+      "title": "Kenney Input Prompts",
+      "url": "https://kenney.nl/assets/input-prompts",
+      "kind": "game UI vector asset reference",
+      "topics": ["game-assets", "interface-assets", "states", "visual-families", "svg"],
+      "license": "CC0, per the asset page; preserve any included notices and check item-level details before reuse.",
+      "notes": "The asset page lists CC0; Kenney's usage guide states this collection has SVG and PNG files. Reference the set to study platform variants and family consistency; no files are bundled here."
+    },
+    {
+      "id": "game-icons-net",
+      "title": "Game-icons.net",
+      "url": "https://game-icons.net/about.html",
+      "kind": "game imagery reference collection",
+      "topics": ["game-assets", "emblems", "subjects", "silhouette", "color-variants"],
+      "license": "CC BY 3.0 per the site's About page; attribution is required for reuse. Check individual author and current terms.",
+      "notes": "Large SVG collection with tagged subjects including symbols and emblems. Iconography is secondary here; use it only when relevant to a broader asset task. No files are bundled."
+    },
+    {
+      "id": "openclipart",
+      "title": "Openclipart FAQ and SVG collection",
+      "url": "https://openclipart.org/faq",
+      "kind": "vector illustration reference collection",
+      "topics": ["illustration", "clip-art", "silhouette", "visual-metaphor", "svg"],
+      "license": "Openclipart states uploads use CC0; confirm source and any separate trademark/personality restrictions for each item.",
+      "notes": "Useful for studying varied illustration solutions and subject conventions. No files are bundled in this skill."
+    },
+    {
+      "id": "wikimedia-commons-reuse",
+      "title": "Wikimedia Commons — reuse guidance",
+      "url": "https://commons.wikimedia.org/wiki/Commons:Reuse_content_outside_Wikimedia",
+      "kind": "historical and heraldic reference catalog",
+      "topics": ["emblems", "heraldry", "ornament", "historical-reference", "licensing"],
+      "license": "Licenses vary per file; check each file page and applicable attribution/share-alike requirements.",
+      "notes": "Can support historical research. Do not infer the license of an individual asset from the Commons platform; the collection is not bundled."
+    },
+    {
+      "id": "textures-js",
+      "title": "Textures.js — SVG pattern generation",
+      "url": "https://github.com/riccardoscalco/textures",
+      "kind": "pattern-generation tool",
+      "topics": ["patterns", "textures", "repetition", "svg", "generation"],
+      "license": "MIT project license; no code or assets copied. Review generated-output terms for the chosen version if redistributing outputs.",
+      "notes": "Useful for studying procedural SVG pattern construction and repeatable textures."
+    },
+    {
+      "id": "svg-2",
+      "title": "Scalable Vector Graphics (SVG) 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "kind": "W3C technical specification",
+      "topics": ["svg", "paths", "viewbox", "paint", "transforms", "animation", "security"],
+      "license": "W3C document license; no text or diagrams redistributed",
+      "notes": "The October 2026 publication is a Candidate Recommendation snapshot; renderer support still varies."
+    },
+    {
+      "id": "svg-working-group",
+      "title": "W3C SVG Working Group",
+      "url": "https://www.w3.org/Graphics/SVG/",
+      "kind": "standards working group",
+      "topics": ["svg", "standards", "specification"],
+      "license": "See linked document terms",
+      "notes": "Entry point for current SVG standards work."
+    },
+    {
+      "id": "mdn-svg",
+      "title": "MDN SVG Documentation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "kind": "technical reference",
+      "topics": ["svg", "browser", "compatibility", "implementation"],
+      "license": "MDN prose is CC BY-SA; examples may use other terms; no content copied",
+      "notes": "Practical documentation and links to browser behavior."
+    },
+    {
+      "id": "css-color-4",
+      "title": "CSS Color Module Level 4",
+      "url": "https://www.w3.org/TR/css-color-4/",
+      "kind": "W3C technical specification",
+      "topics": ["color", "srgb", "oklab", "oklch", "gamut", "gradients"],
+      "license": "W3C document license; no text copied",
+      "notes": "Defines color spaces and conversions; CSS/SVG implementation support must be checked."
+    },
+    {
+      "id": "wcag-22",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "kind": "W3C Recommendation",
+      "topics": ["accessibility", "contrast", "text", "non-text"],
+      "license": "W3C document use rules; no text copied",
+      "notes": "Use the success criteria and their context, not a generic contrast rule for all ornament."
+    },
+    {
+      "id": "wcag-contrast-text",
+      "title": "Understanding WCAG 1.4.3 Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "kind": "W3C informative guidance",
+      "topics": ["accessibility", "contrast", "logos", "text"],
+      "license": "W3C document use rules; no text copied",
+      "notes": "Explains text contrast, including the logotype exception."
+    },
+    {
+      "id": "wcag-contrast-nontext",
+      "title": "Understanding WCAG 1.4.11 Non-text Contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "kind": "W3C informative guidance",
+      "topics": ["accessibility", "contrast", "controls", "graphics"],
+      "license": "W3C document use rules; no text copied",
+      "notes": "Applies to UI components and graphical objects required to understand content, not every decorative element."
+    },
+    {
+      "id": "wai-images",
+      "title": "WAI Images Tutorial",
+      "url": "https://www.w3.org/WAI/tutorials/images/",
+      "kind": "W3C accessibility tutorial",
+      "topics": ["accessibility", "alternative-text", "decorative", "functional"],
+      "license": "See W3C document terms; no text copied",
+      "notes": "Routes alternative text by image purpose."
+    },
+    {
+      "id": "svg-aam",
+      "title": "SVG Accessibility API Mappings",
+      "url": "https://www.w3.org/TR/svg-aam-1.0/",
+      "kind": "W3C Working Draft",
+      "topics": ["accessibility", "svg", "aria"],
+      "license": "W3C document license; no text copied",
+      "notes": "The 2026 draft explicitly warns that it contains outdated information; do not treat it as implementation-ready guidance."
+    },
+    {
+      "id": "svgo",
+      "title": "SVGO Documentation",
+      "url": "https://svgo.dev/docs/introduction/",
+      "kind": "optimizer documentation",
+      "topics": ["svg", "optimization", "tool"],
+      "license": "SVGO code MIT; documentation/assets CC BY 4.0; no code copied",
+      "notes": "Optional optimizer; compare rendering after optimization."
+    },
+    {
+      "id": "resvg",
+      "title": "resvg SVG Renderer",
+      "url": "https://github.com/linebender/resvg",
+      "kind": "renderer project",
+      "topics": ["svg", "rendering", "tool", "compatibility"],
+      "license": "Dual MIT/Apache-2.0; no code copied",
+      "notes": "Static SVG renderer; consult its current feature support before using as a compatibility oracle."
+    },
+    {
+      "id": "inkscape-cli",
+      "title": "Inkscape Command Line Documentation",
+      "url": "https://wiki.inkscape.org/wiki/Using_the_Command_Line",
+      "kind": "tool documentation",
+      "topics": ["svg", "rendering", "export", "tool"],
+      "license": "See Inkscape documentation terms; no content copied",
+      "notes": "Project documentation for automation and export."
+    },
+    {
+      "id": "arnheim-visual-perception",
+      "title": "Art and Visual Perception, 2nd Edition — Rudolf Arnheim",
+      "url": "https://www.ucpress.edu/book/9780520243835/art-and-visual-perception-second-edition",
+      "kind": "design and perception book",
+      "topics": ["composition", "perception", "balance", "gestalt"],
+      "license": "Copyrighted book; reference only",
+      "notes": "Classic discussion of visual organization and perceptual forces."
+    },
+    {
+      "id": "dondis-visual-literacy",
+      "title": "A Primer of Visual Literacy — Donis A. Dondis",
+      "url": "https://mitpress.mit.edu/9780262540292/a-primer-of-visual-literacy/",
+      "kind": "design education book",
+      "topics": ["visual-literacy", "composition", "communication"],
+      "license": "Copyrighted book; reference only",
+      "notes": "Framework for teaching visual communication."
+    },
+    {
+      "id": "albers-interaction-of-color",
+      "title": "Interaction of Color — Josef Albers",
+      "url": "https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/",
+      "kind": "color education book",
+      "topics": ["color", "perception", "contrast", "context"],
+      "license": "Copyrighted book; reference only",
+      "notes": "Experiential studies of color interaction, temperature and relative appearance."
+    },
+    {
+      "id": "lupton-new-basics",
+      "title": "Graphic Design: The New Basics — Ellen Lupton and Jennifer Cole Phillips",
+      "url": "https://papress.com/products/graphic-design-the-new-basics-3rd-edition",
+      "kind": "graphic design book",
+      "topics": ["composition", "grid", "scale", "rhythm", "graphic-design"],
+      "license": "Copyrighted book; reference only",
+      "notes": "Use the publisher page to confirm current edition and availability."
+    },
+    {
+      "id": "peirce-signs",
+      "title": "Peirce’s Theory of Signs — Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/archives/spr2024/entries/peirce-semiotics/",
+      "kind": "academic reference",
+      "topics": ["semiotics", "icon", "index", "symbol", "meaning"],
+      "license": "Copyrighted reference; link only",
+      "notes": "Scholarly secondary source; sign relations may overlap in a single visual asset."
+    }
+  ]
+}

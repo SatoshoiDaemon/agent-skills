@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "family": "Mythic Grove · Abilities",
+  "description": "Eight readable spell and combat motifs, differentiated by silhouette and internal action cue.",
+  "members": [
+    "ember-strike.svg",
+    "frost-ward.svg",
+    "thorn-bind.svg",
+    "tidal-mend.svg",
+    "shadow-step.svg",
+    "arc-burst.svg",
+    "iron-bulwark.svg",
+    "sun-lance.svg"
+  ],
+  "constraints": {
+    "viewBox": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "palette": [
+      "#F27B4B",
+      "#F5D27C",
+      "#332541",
+      "#BDEAF0",
+      "#397786",
+      "#8BC97A",
+      "#397347",
+      "#6FC2D1",
+      "#F4F3DD",
+      "#555A9B",
+      "#A9A9E5",
+      "#F6D276",
+      "#78C7E4",
+      "#6175B3",
+      "#9BA6B7",
+      "#DCE2E8",
+      "#485364",
+      "#F5C84F",
+      "#B95E47",
+      "#28233A"
+    ],
+    "strokeWidths": [
+      2.4,
+      2.5,
+      2.8,
+      3,
+      3.5,
+      4,
+      4.2
+    ]
+  },
+  "grammar": {
+    "unit": 4,
+    "silhouette": "Open 64-unit symbols with a central motif and a consistent dark contour.",
+    "perspective": "flat, slightly organic fantasy pictograms",
+    "detailDensity": "Two levels: one large motif plus one action or material cue.",
+    "lighting": "flat fills, no gradients",
+    "opticalExceptions": [
+      "Each motif fills a similar visual area; asymmetrical forms are offset by optical balance."
+    ]
+  },
+  "variation": {
+    "mayChange": [
+      "motif silhouette",
+      "accent color",
+      "direction of action"
+    ],
+    "mustRemain": [
+      "64-unit viewBox",
+      "dark contour family",
+      "flat two-level construction"
+    ]
+  }
+}

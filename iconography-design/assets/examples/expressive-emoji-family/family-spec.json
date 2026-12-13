@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "family": "Moss · Reactions",
+  "description": "One sprout-topped character with twelve expressions, using gaze, brows, mouth, and restrained gesture changes.",
+  "members": [
+    "joy.svg",
+    "laugh.svg",
+    "sad.svg",
+    "crying.svg",
+    "anger.svg",
+    "surprise.svg",
+    "worry.svg",
+    "thinking.svg",
+    "wink.svg",
+    "relief.svg",
+    "smug.svg",
+    "heart-eyes.svg"
+  ],
+  "constraints": {
+    "viewBox": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "palette": [
+      "#31554B",
+      "#82B99D",
+      "#A8D8B5",
+      "#D2EEDD",
+      "#F3F8EF",
+      "#F4A99D",
+      "#EF9C7E",
+      "#E97868",
+      "#FFF6E7",
+      "#74B9CF",
+      "#42869A",
+      "#E9A84C",
+      "#E86D78",
+      "#B84E63",
+      "#B2D5C3"
+    ]
+  },
+  "grammar": {
+    "unit": 4,
+    "silhouette": "A soft round face, two leaves, and matching head proportions across reactions.",
+    "perspective": "flat, front-facing character illustration",
+    "detailDensity": "Face carries the emotion; small accents support but do not replace the expression.",
+    "lighting": "one quiet upper-left highlight, no gradient",
+    "opticalExceptions": [
+      "Feature placement moves slightly with the gaze and expression; the head silhouette remains fixed."
+    ]
+  },
+  "variation": {
+    "mayChange": [
+      "brow and eye shape",
+      "gaze direction",
+      "mouth",
+      "small reaction accents"
+    ],
+    "mustRemain": [
+      "head silhouette",
+      "leaf sprout",
+      "outline and feature weight",
+      "character palette"
+    ]
+  }
+}

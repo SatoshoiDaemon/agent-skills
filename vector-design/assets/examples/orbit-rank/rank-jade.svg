@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Jade Orbit rank emblem</title>
+  <desc id="desc">A dark shield with a jade compass diamond encircled by two orbit points and two rank stars.</desc>
+  <path d="M128 16 224 51 214 146Q209 189 128 240 47 189 42 146L32 51Z" fill="#17243A" stroke="#E8D6AB" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M128 35 205 63 198 143Q193 177 128 219 63 177 58 143L51 63Z" fill="none" stroke="#677891" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M72 71 128 92 184 71" fill="none" stroke="#677891" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="128" rx="54" ry="20" fill="none" stroke="#56B8A5" stroke-width="4" transform="rotate(-28 128 128)"/>
+  <path d="M128 101 138 122 161 128 138 134 128 157 118 134 95 128 118 122Z" fill="#56B8A5"/>
+  <path d="M128 110 134 124 148 128 134 132 128 146 122 132 108 128 122 124Z" fill="#E8D6AB"/>
+  <circle cx="128" cy="128" r="4" fill="#17243A"/>
+  <circle cx="80.7" cy="102.6" r="5" fill="#56B8A5"/>
+  <circle cx="175.3" cy="153.4" r="5" fill="#56B8A5"/>
+  <path d="M88 172Q128 192 168 172" fill="none" stroke="#677891" stroke-width="3" stroke-linecap="round"/>
+  <path d="M119 63 124 68 119 73 114 68ZM137 63 142 68 137 73 132 68Z" fill="#56B8A5"/>
+</svg>

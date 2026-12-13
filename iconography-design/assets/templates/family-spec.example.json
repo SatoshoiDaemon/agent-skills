@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "family": "Example icon family",
+  "purpose": "State what the symbols need to communicate and where they appear.",
+  "category": "functional",
+  "canvas": {
+    "viewBox": [0, 0, 24, 24],
+    "nominalSize": 24,
+    "safeArea": "Describe edge clearance and any intentional overshoot."
+  },
+  "grammar": {
+    "grid": {"unit": 1, "use": "A guide, not a mandatory coordinate lock."},
+    "keylines": ["Describe occupied proportions or geometric classes."],
+    "stroke": {"width": 1.8, "cap": "round", "join": "round", "alignment": "center"},
+    "cornerLanguage": "Describe typical radii and where corners stay sharp.",
+    "perspective": "flat",
+    "silhouette": "Describe shared outer shape or the absence of a container.",
+    "negativeSpace": "Describe the minimum meaningful gaps at the target size.",
+    "detailDensity": "Describe where detail may be concentrated.",
+    "palette": {"foreground": "currentColor", "accents": []},
+    "opticalRules": ["Record optical alignment and intentional exceptions."],
+    "motion": "Describe animation readiness only if relevant."
+  },
+  "semantics": {
+    "distinctions": ["List neighboring concepts that must remain visually distinct."],
+    "conventions": ["Record established visual cues to retain."],
+    "colorIsSufficient": false,
+    "accessibleLabels": true
+  },
+  "variation": {
+    "mayChange": ["concept motif", "approved accent"],
+    "mustRemain": ["family stroke", "visual weight", "shared silhouette rule"],
+    "variants": ["outline", "filled"],
+    "scaleVariants": [16, 24, 32],
+    "exceptions": ["State why an exception is needed and where it applies."]
+  },
+  "members": [
+    {"name": "example", "file": "example.svg", "concept": "example concept", "distinguishFrom": ["related concept"], "tags": ["example"]}
+  ],
+  "reviewNotes": ["Record observations that still require visual or user review."]
+}

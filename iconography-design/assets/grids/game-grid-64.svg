@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Optional 64-unit game symbol grid</title>
+  <defs>
+    <pattern id="minor" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#DCE6E0" stroke-width=".12"/></pattern>
+    <pattern id="major" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#A9BDB0" stroke-width=".22"/></pattern>
+  </defs>
+  <rect width="64" height="64" fill="url(#minor)"/><rect width="64" height="64" fill="url(#major)"/>
+  <path d="M32 0V64M0 32H64" stroke="#8BA797" stroke-width=".2" stroke-dasharray="1.2 .8"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#D97961" stroke-width=".3" stroke-dasharray="1.5 1"/>
+</svg>

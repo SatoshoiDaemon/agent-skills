@@ -1,0 +1,24 @@
+{
+  "evaluation": "static SVG safety and structure scan of the preserved upstream logo corpus",
+  "sourceCommit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+  "runDate": "2026-12-13",
+  "tool": "scripts/svg_audit.py",
+  "filesScanned": 1432,
+  "statusCounts": {
+    "ok": 1432,
+    "error": 0
+  },
+  "findingCounts": {
+    "error": 0,
+    "warning": {
+      "approximate-overflow": 66,
+      "image-element": 1,
+      "embedded-data": 1
+    },
+    "info": {
+      "no-accessible-name": 1432
+    }
+  },
+  "interpretation": "Static parser found no XML, script, event-handler, DTD/entity, or external-reference errors in this scan. The 66 approximate-overflow warnings are heuristic bounding-box checks, not confirmed clipping. The one image/data finding is reported for inspection. Missing accessible names are expected for standalone brand artwork; the host must provide semantics or mark it decorative.",
+  "limitations": "This is not a security certification, rights clearance, compatibility test, or visual-quality score. The checks do not model every browser or renderer behavior."
+}

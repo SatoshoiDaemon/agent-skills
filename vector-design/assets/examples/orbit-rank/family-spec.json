@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "family": "Orbit League rank emblems",
+  "description": "Three original, flat vector rank emblems with one shared shield and a growing orbital motif.",
+  "members": ["rank-copper.svg", "rank-jade.svg", "rank-solar.svg"],
+  "constraints": {
+    "viewBox": [0, 0, 256, 256],
+    "palette": ["#17243A", "#E8D6AB", "#677891", "#C47B50", "#56B8A5", "#F2BA4A"],
+    "strokeWidths": [3, 4, 8]
+  },
+  "grammar": {
+    "unit": 4,
+    "preferredAnglesDeg": [0, 45, 90],
+    "silhouette": "One broad shield with a point lower than the visual center; same proportions for all ranks.",
+    "perspective": "flat, no simulated depth",
+    "detailDensity": "Frame details stay quiet; each rank's orbital symbol owns the center.",
+    "lighting": "none; flat fills and strokes",
+    "opticalExceptions": ["The shield's lower tip extends close to the viewBox edge to keep the badge visually full."]
+  },
+  "variation": {
+    "mayChange": ["tier accent", "number and orientation of orbit marks"],
+    "mustRemain": ["shield contour", "double frame", "center position", "flat construction"]
+  }
+}

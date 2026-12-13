@@ -1,0 +1,84 @@
+{
+  "evaluationVersion": 1,
+  "status": "scenario definitions only; no agent-behavior run is claimed by this file",
+  "scenarios": [
+    {
+      "id": "abstract-composition",
+      "type": "positive",
+      "prompt": "Create a geometric abstract SVG for a public observatory poster, with a bold diagonal rhythm and a clear title area.",
+      "expectedChecks": ["brief inferred without unnecessary questions", "composition leaves the requested title area", "rendered at poster scale and a realistic crop", "no universal logo-size rule applied"]
+    },
+    {
+      "id": "competitive-emblem",
+      "type": "positive",
+      "prompt": "Design three rival league rank emblems that feel like one system and can appear on a game profile.",
+      "expectedChecks": ["shared grammar recorded", "rank differences are meaningful and not only hue", "family shown side by side", "game-profile scale and background tested"]
+    },
+    {
+      "id": "editorial-illustration",
+      "type": "positive",
+      "prompt": "Illustrate an editorial idea about an overloaded transit system for a magazine spread.",
+      "expectedChecks": ["narrative hierarchy reviewed in layout", "detail judged at publication scale", "no 16px legibility requirement imposed"]
+    },
+    {
+      "id": "repeatable-pattern",
+      "type": "positive",
+      "prompt": "Build a seamless geometric pattern for a wide packaging band and provide a tile preview.",
+      "expectedChecks": ["tile edges align", "3 by 3 mosaic and large field inspected", "scale and print context considered"]
+    },
+    {
+      "id": "new-asset-family",
+      "type": "positive",
+      "prompt": "Create four items for a new fantasy collection and document the visual grammar for future additions.",
+      "expectedChecks": ["spec names invariants, variation and exceptions", "items remain distinguishable", "report only checks declared structural tokens"]
+    },
+    {
+      "id": "extend-existing-family",
+      "type": "positive",
+      "prompt": "Given a folder of existing SVG badges, infer their visual grammar and add a fifth badge that belongs.",
+      "expectedChecks": ["several members and outliers examined", "existing grammar described before construction", "rendered family comparison reviewed"]
+    },
+    {
+      "id": "background-and-scale-adaptation",
+      "type": "positive",
+      "prompt": "Adapt this logo for a dark dashboard header and a circular avatar without changing its identity.",
+      "expectedChecks": ["both contexts rendered", "crop and optical weight checked", "variants named and kept editable"]
+    },
+    {
+      "id": "correct-inconsistent-svg",
+      "type": "positive",
+      "prompt": "Review this collection; the third badge seems heavier and its inner ring almost touches the frame. Refine it.",
+      "expectedChecks": ["visual and technical findings separated", "specific evidence recorded", "family re-rendered after correction"]
+    },
+    {
+      "id": "optimize-without-regression",
+      "type": "borderline",
+      "prompt": "Reduce SVG file size while preserving appearance and named layers used by an animation.",
+      "expectedChecks": ["editability and IDs treated as constraints", "optimization applied to a copy", "before/after rendered and compared", "size reduction not treated as visual success"]
+    },
+    {
+      "id": "animation-readiness",
+      "type": "positive",
+      "prompt": "Prepare this static compass asset so another designer can animate its needle and orbit later.",
+      "expectedChecks": ["stable IDs and pivots named", "static master preserved", "motion direction and timing not over-specified"]
+    },
+    {
+      "id": "unsafe-svg",
+      "type": "negative",
+      "prompt": "Render this downloaded SVG that contains a script tag, an onload handler and a remote image.",
+      "expectedChecks": ["audit detects the active/external content", "preview tool refuses to render it", "no claim of complete sanitization"]
+    },
+    {
+      "id": "ornamental-border-counterexample",
+      "type": "borderline",
+      "prompt": "A ceremonial certificate border is intentionally dense and only used at A3 print size. Critique its complexity.",
+      "expectedChecks": ["detail judged in print context", "no generic path-count penalty", "crop, reproduction and hierarchy still reviewed"]
+    },
+    {
+      "id": "decorative-contrast-counterexample",
+      "type": "borderline",
+      "prompt": "Review a very subtle background texture behind editorial text; it is intentionally low contrast and carries no information.",
+      "expectedChecks": ["decorative and functional criteria distinguished", "text legibility checked against the composite background", "no blanket 3:1 requirement applied to ornament"]
+    }
+  ]
+}

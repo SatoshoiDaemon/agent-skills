@@ -1,0 +1,424 @@
+{
+  "upstreamCommit": "1ffb34c752ec",
+  "selected": [
+    {
+      "name": "Angry face",
+      "category": "face"
+    },
+    {
+      "name": "Angry face with horns",
+      "category": "face"
+    },
+    {
+      "name": "Anguished face",
+      "category": "face"
+    },
+    {
+      "name": "Anxious face with sweat",
+      "category": "face"
+    },
+    {
+      "name": "Astonished face",
+      "category": "face"
+    },
+    {
+      "name": "Beaming face with smiling eyes",
+      "category": "face"
+    },
+    {
+      "name": "Cold face",
+      "category": "face"
+    },
+    {
+      "name": "Confounded face",
+      "category": "face"
+    },
+    {
+      "name": "Confused face",
+      "category": "face"
+    },
+    {
+      "name": "Crying face",
+      "category": "face"
+    },
+    {
+      "name": "Disappointed face",
+      "category": "face"
+    },
+    {
+      "name": "Downcast face with sweat",
+      "category": "face"
+    },
+    {
+      "name": "Drooling face",
+      "category": "face"
+    },
+    {
+      "name": "Exploding head",
+      "category": "face"
+    },
+    {
+      "name": "Face blowing a kiss",
+      "category": "face"
+    },
+    {
+      "name": "Face holding back tears",
+      "category": "face"
+    },
+    {
+      "name": "Face in clouds",
+      "category": "face"
+    },
+    {
+      "name": "Face savoring food",
+      "category": "face"
+    },
+    {
+      "name": "Face screaming in fear",
+      "category": "face"
+    },
+    {
+      "name": "Face with diagonal mouth",
+      "category": "face"
+    },
+    {
+      "name": "Face with hand over mouth",
+      "category": "face"
+    },
+    {
+      "name": "Face with medical mask",
+      "category": "face"
+    },
+    {
+      "name": "Face with monocle",
+      "category": "face"
+    },
+    {
+      "name": "Face with open mouth",
+      "category": "face"
+    },
+    {
+      "name": "Face with peeking eye",
+      "category": "face"
+    },
+    {
+      "name": "Face with rolling eyes",
+      "category": "face"
+    },
+    {
+      "name": "Face with tears of joy",
+      "category": "face"
+    },
+    {
+      "name": "Face with thermometer",
+      "category": "face"
+    },
+    {
+      "name": "Face with tongue",
+      "category": "face"
+    },
+    {
+      "name": "Flushed face",
+      "category": "face"
+    },
+    {
+      "name": "Frowning face",
+      "category": "face"
+    },
+    {
+      "name": "Grimacing face",
+      "category": "face"
+    },
+    {
+      "name": "Grinning face",
+      "category": "face"
+    },
+    {
+      "name": "Grinning squinting face",
+      "category": "face"
+    },
+    {
+      "name": "Hot face",
+      "category": "face"
+    },
+    {
+      "name": "Hugging face",
+      "category": "face"
+    },
+    {
+      "name": "Kissing face",
+      "category": "face"
+    },
+    {
+      "name": "Loudly crying face",
+      "category": "face"
+    },
+    {
+      "name": "Melting face",
+      "category": "face"
+    },
+    {
+      "name": "Neutral face",
+      "category": "face"
+    },
+    {
+      "name": "Pensive face",
+      "category": "face"
+    },
+    {
+      "name": "Pleading face",
+      "category": "face"
+    },
+    {
+      "name": "Relieved face",
+      "category": "face"
+    },
+    {
+      "name": "Rolling on the floor laughing",
+      "category": "face"
+    },
+    {
+      "name": "Sad but relieved face",
+      "category": "face"
+    },
+    {
+      "name": "Shushing face",
+      "category": "face"
+    },
+    {
+      "name": "Slightly frowning face",
+      "category": "face"
+    },
+    {
+      "name": "Slightly smiling face",
+      "category": "face"
+    },
+    {
+      "name": "Sleepy face",
+      "category": "face"
+    },
+    {
+      "name": "Sleeping face",
+      "category": "face"
+    },
+    {
+      "name": "Smiling face with heart-eyes",
+      "category": "face"
+    },
+    {
+      "name": "Smiling face with hearts",
+      "category": "face"
+    },
+    {
+      "name": "Smiling face with smiling eyes",
+      "category": "face"
+    },
+    {
+      "name": "Smiling face with sunglasses",
+      "category": "face"
+    },
+    {
+      "name": "Smirking face",
+      "category": "face"
+    },
+    {
+      "name": "Star-struck",
+      "category": "face"
+    },
+    {
+      "name": "Thinking face",
+      "category": "face"
+    },
+    {
+      "name": "Tired face",
+      "category": "face"
+    },
+    {
+      "name": "Upside-down face",
+      "category": "face"
+    },
+    {
+      "name": "Weary face",
+      "category": "face"
+    },
+    {
+      "name": "Winking face",
+      "category": "face"
+    },
+    {
+      "name": "Worried face",
+      "category": "face"
+    },
+    {
+      "name": "Zipper-mouth face",
+      "category": "face"
+    },
+    {
+      "name": "Clapping hands",
+      "category": "gesture"
+    },
+    {
+      "name": "Crossed fingers",
+      "category": "gesture"
+    },
+    {
+      "name": "Folded hands",
+      "category": "gesture"
+    },
+    {
+      "name": "Hand with fingers splayed",
+      "category": "gesture"
+    },
+    {
+      "name": "Heart hands",
+      "category": "gesture"
+    },
+    {
+      "name": "Love-you gesture",
+      "category": "gesture"
+    },
+    {
+      "name": "Ok hand",
+      "category": "gesture"
+    },
+    {
+      "name": "Raised hand",
+      "category": "gesture"
+    },
+    {
+      "name": "Thumbs down",
+      "category": "gesture"
+    },
+    {
+      "name": "Thumbs up",
+      "category": "gesture"
+    },
+    {
+      "name": "Victory hand",
+      "category": "gesture"
+    },
+    {
+      "name": "Waving hand",
+      "category": "gesture"
+    },
+    {
+      "name": "Writing hand",
+      "category": "gesture"
+    },
+    {
+      "name": "Handshake",
+      "category": "gesture"
+    },
+    {
+      "name": "Person shrugging",
+      "category": "gesture"
+    },
+    {
+      "name": "Person facepalming",
+      "category": "gesture"
+    },
+    {
+      "name": "Broken heart",
+      "category": "object"
+    },
+    {
+      "name": "Red heart",
+      "category": "object"
+    },
+    {
+      "name": "Fire",
+      "category": "object"
+    },
+    {
+      "name": "Light bulb",
+      "category": "object"
+    },
+    {
+      "name": "Sparkles",
+      "category": "object"
+    },
+    {
+      "name": "Warning",
+      "category": "object"
+    },
+    {
+      "name": "Shield",
+      "category": "object"
+    },
+    {
+      "name": "Rocket",
+      "category": "object"
+    },
+    {
+      "name": "Cloud with lightning",
+      "category": "object"
+    },
+    {
+      "name": "Cloud",
+      "category": "object"
+    },
+    {
+      "name": "Sun",
+      "category": "object"
+    },
+    {
+      "name": "Glowing star",
+      "category": "object"
+    },
+    {
+      "name": "Check mark button",
+      "category": "object"
+    },
+    {
+      "name": "Cross mark button",
+      "category": "object"
+    },
+    {
+      "name": "Party popper",
+      "category": "object"
+    },
+    {
+      "name": "Bomb",
+      "category": "object"
+    },
+    {
+      "name": "Crystal ball",
+      "category": "object"
+    },
+    {
+      "name": "Magic wand",
+      "category": "object"
+    },
+    {
+      "name": "Sparkle",
+      "category": "object"
+    }
+  ],
+  "styles": {
+    "all": "Flat, Color",
+    "subset": "High Contrast",
+    "threeDimensional": [
+      "Angry face",
+      "Broken heart",
+      "Clapping hands",
+      "Cloud with lightning",
+      "Face screaming in fear",
+      "Face with tears of joy",
+      "Fire",
+      "Folded hands",
+      "Grinning face",
+      "Heart hands",
+      "Melting face",
+      "Pleading face",
+      "Red heart",
+      "Rocket",
+      "Sleeping face",
+      "Smiling face with heart-eyes",
+      "Thinking face",
+      "Thumbs up",
+      "Warning",
+      "Winking face"
+    ]
+  },
+  "selectionNote": "Selected upstream glyphs are preserved by source name. Gesture assets use the Default skin-tone variant only; other skin-tone variants remain available upstream but are not bundled. High Contrast is limited to 24 face concepts; 3D contains 20 PNG examples."
+}

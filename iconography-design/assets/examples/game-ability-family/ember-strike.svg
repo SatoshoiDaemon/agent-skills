@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Ember Strike</title>
+  
+  <g fill="none" stroke="#28233A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#F27B4B" d="M33 5c3 12 13 14 13 28 0 12-8 22-19 22S8 47 8 36c0-8 5-15 13-20-1 8 2 11 5 13 4-8 5-15 7-24Z"/><path fill="#F5D27C" d="M30 29c2 6 8 8 8 15a11 11 0 0 1-22 0c0-5 3-9 7-12 0 5 2 7 4 8 2-4 2-7 3-11Z"/><path d="m9 57 46-46" stroke="#332541" stroke-width="3.5" stroke-linecap="round"/></g>
+</svg>
