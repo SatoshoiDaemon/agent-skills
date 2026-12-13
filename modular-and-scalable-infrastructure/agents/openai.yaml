@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modular and scalable infrastructure"
+  short_description: "Choose simple architecture that stays cheap to change"
+  default_prompt: "Apply modular and scalable infrastructure judgment to architecture, infrastructure, and code-organization decisions."

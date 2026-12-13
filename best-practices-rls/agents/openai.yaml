@@ -1,0 +1,4 @@
+interface:
+  display_name: "Best Practices RLS"
+  short_description: "Design and verify PostgreSQL row security policies"
+  default_prompt: "Apply PostgreSQL RLS practices when changing schema, migrations, Prisma access, or row-level authorization."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Naming conventions"
+  short_description: "Enforce consistent names across code and contracts"
+  default_prompt: "Apply Naming conventions to identifiers, files, routes, events, and public contracts."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prisma best practices"
+  short_description: "Design, audit, and safely reform Prisma databases"
+  default_prompt: "Use Prisma best practices for database design, schema audits, migrations, API alignment, or destructive rebuilds."

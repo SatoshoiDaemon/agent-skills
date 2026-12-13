@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Security practices"
+  short_description: "Secure and structure API changes"
+  default_prompt: "Apply API Security practices before editing API routes, handlers, contracts, middleware, or related tests."

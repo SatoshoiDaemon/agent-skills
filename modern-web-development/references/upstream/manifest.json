@@ -1,0 +1,45 @@
+{
+  "preserved_corpus": {
+    "evaluation_fixtures": {
+      "demo.html": 198,
+      "expectations.md": 220,
+      "grader.ts": 224,
+      "negative-demo.html": 115,
+      "task.md": 224
+    },
+    "packaged_skill_markdown_files": 215,
+    "raw_source_bytes": 20808634,
+    "raw_source_files": 1701,
+    "raw_source_guide_markdown_files": 256,
+    "source_guides_by_category": {
+      "accessibility": 4,
+      "built-in-ai": 4,
+      "css": 20,
+      "forms": 27,
+      "html": 11,
+      "js": 7,
+      "performance": 32,
+      "privacy": 1,
+      "pwa": 10,
+      "security": 17,
+      "ui-atoms": 14,
+      "ui-behaviors": 44,
+      "ui-components": 29,
+      "user-experience": 5,
+      "visual-design": 27,
+      "wasm": 1,
+      "webmcp": 3
+    }
+  },
+  "published_catalog": {
+    "feature_ids_in_readme": 280,
+    "platform_features": 280,
+    "use_case_ids_in_readme": 210,
+    "use_cases": 210
+  },
+  "snapshot_date": "2026-12-13",
+  "upstream_commits": {
+    "modern-web-guidance": "583b65a74d801452949eee62242c1e432b804b1e",
+    "modern-web-guidance-src": "82b84eb46b1566ff67f47a295737f2baa563aa15"
+  }
+}

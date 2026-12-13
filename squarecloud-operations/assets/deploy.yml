@@ -1,0 +1,22 @@
+name: Deploy Square Cloud application
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: squarecloud-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Deploy
+        uses: squarecloudofc/github-action@v2.2.2
+        with:
+          token: ${{ secrets.SQUARECLOUD_API_KEY }}
+          command: commit ${{ vars.SQUARECLOUD_APP_ID }} --restart

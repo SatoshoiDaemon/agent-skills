@@ -1,0 +1,6 @@
+interface:
+  display_name: "Domain Boundaries"
+  short_description: "Audit and enforce explicit codebase domain boundaries"
+  default_prompt: "Use $domain-boundaries in audit, update, or enforcement mode as requested."
+policy:
+  allow_implicit_invocation: false
