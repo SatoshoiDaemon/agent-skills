@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agent-skills:ci-cd-engineering:budget-input:1.0",
+  "title": "Monthly CI/CD budget model v1",
+  "type": "object",
+  "required": ["pipeline", "workloads", "workflow_inventory_complete"],
+  "properties": {
+    "pipeline": {"$ref": "urn:agent-skills:ci-cd-engineering:normalized-pipeline:1.0"},
+    "workflow_inventory_complete": {"type": "boolean", "description": "Explicit assertion that every in-scope workflow, trigger event, and external caller has been included. A false value prevents a passing budget gate."},
+    "authorized_budget_minutes": {"type": "number", "exclusiveMinimum": 0, "default": 2000},
+    "budget_exception_authorized": {"type": "boolean", "default": false},
+    "unexpected_reserve_fraction": {"type": "number", "minimum": 0, "maximum": 10, "default": 0.1},
+    "measurement_status": {"enum": ["measured", "estimated", "simulated"], "default": "estimated"},
+    "provider_usd_per_billable_minute": {"type": "number", "minimum": 0},
+    "self_hosted_costs": {"type": "object", "additionalProperties": {"type": "object", "properties": {"usd_per_compute_hour": {"type": "number", "minimum": 0}, "monthly_fixed_cost_usd": {"type": "number", "minimum": 0}, "maintenance_hours_per_month": {"type": "number", "minimum": 0}, "maintenance_usd_per_hour": {"type": "number", "minimum": 0}}}},
+    "workloads": {"type": "array", "items": {"$ref": "#/$defs/workload"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"authorized_budget_minutes": {"exclusiveMinimum": 2000}}, "required": ["authorized_budget_minutes"]},
+      "then": {"properties": {"budget_exception_authorized": {"const": true}}, "required": ["budget_exception_authorized"]}
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {"workload": {"type": "object", "required": ["id", "workflow", "trigger", "events_per_month", "attempt_multiplier", "cancelled_fraction", "cancelled_runtime_fraction"], "properties": {"id": {"type": "string", "minLength": 1}, "workflow": {"type": "string"}, "trigger": {"type": "string", "description": "One event declared for the referenced workflow. Every non-workflow_call event in scope needs at least one monthly workload row."}, "events_per_month": {"type": "number", "minimum": 0}, "jobs": {"type": "array", "items": {"type": "string"}}, "attempt_multiplier": {"type": "number", "minimum": 1}, "cancelled_fraction": {"type": "number", "minimum": 0, "maximum": 1}, "cancelled_runtime_fraction": {"type": "number", "minimum": 0, "maximum": 1}, "queue_wait_min": {"type": "number", "minimum": 0}}, "additionalProperties": false}}
+}

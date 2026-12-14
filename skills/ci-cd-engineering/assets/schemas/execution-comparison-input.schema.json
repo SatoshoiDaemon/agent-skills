@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agent-skills:ci-cd-engineering:execution-comparison-input:1.0",
+  "title": "CI/CD run sample comparison input",
+  "type": "object",
+  "required": ["baseline", "candidate"],
+  "properties": {
+    "baseline": {"$ref": "#/$defs/sample"},
+    "candidate": {"$ref": "#/$defs/sample"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sample": {
+      "type": "object",
+      "required": ["measurement_status", "runs"],
+      "properties": {
+        "measurement_status": {"enum": ["measured", "estimated", "simulated"]},
+        "sample_window_days": {"type": "number", "exclusiveMinimum": 0},
+        "runs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "consumed_minutes", "provider_billable_minutes", "developer_wait_min"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "consumed_minutes": {"type": "number", "minimum": 0},
+              "provider_billable_minutes": {"type": "number", "minimum": 0},
+              "developer_wait_min": {"type": "number", "minimum": 0},
+              "jobs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "consumed_minutes", "provider_billable_minutes"],
+                  "properties": {
+                    "id": {"type": "string"},
+                    "consumed_minutes": {"type": "number", "minimum": 0},
+                    "provider_billable_minutes": {"type": "number", "minimum": 0}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

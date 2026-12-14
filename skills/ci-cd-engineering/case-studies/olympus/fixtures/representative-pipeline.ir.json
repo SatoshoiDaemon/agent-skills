@@ -1,0 +1,600 @@
+{
+  "schema_version": "1.0",
+  "provider": "github-actions",
+  "workflows": [
+    {
+      "id": "ci",
+      "name": "CI (sanitized representative topology)",
+      "triggers": [
+        {
+          "event": "push",
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "apps/**",
+            "packages/**",
+            "scripts/**",
+            ".github/workflows/**",
+            "!ci.yml"
+          ]
+        },
+        {
+          "event": "pull_request",
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "apps/**",
+            "packages/**",
+            "scripts/**",
+            ".github/workflows/**",
+            "!ci.yml"
+          ]
+        }
+      ],
+      "jobs": [
+        {
+          "id": "cancel_stale_deploys",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "actions": "write",
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "security_fast",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [
+              {
+                "name": "redacted-scan-report"
+              }
+            ],
+            "consumes": []
+          }
+        },
+        {
+          "id": "self_hosted_validation",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "self-hosted",
+            "label": "isolated-linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [
+              {
+                "name": "ci-build-output"
+              }
+            ],
+            "consumes": []
+          }
+        },
+        {
+          "id": "runner_validation",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "hosted_integration_and_smoke",
+          "needs": [
+            "self_hosted_validation"
+          ],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "deploy-api",
+      "name": "Deploy API to two targets in sequence",
+      "triggers": [
+        {
+          "event": "push",
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "apps/api/**",
+            "packages/contracts/**"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "verify_source",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "target_a",
+          "needs": [
+            "verify_source"
+          ],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "unknown",
+            "label": null,
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": "workflows/deploy-component.yml",
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "target_b",
+          "needs": [
+            "verify_source",
+            "target_a"
+          ],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "unknown",
+            "label": null,
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": "workflows/deploy-component.yml",
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "workflows/deploy-component",
+      "name": "Reusable deployment (sanitized)",
+      "triggers": [
+        {
+          "event": "workflow_call"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "validate_build_package_smoke_deploy",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [
+              {
+                "name": "deployment-package"
+              },
+              {
+                "name": "manifest"
+              },
+              {
+                "name": "diagnostics"
+              }
+            ],
+            "consumes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "deploy-worker",
+      "name": "Artifact build then credentialed deployment (sanitized)",
+      "triggers": [
+        {
+          "event": "push",
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "apps/worker/**",
+            "packages/runtime-contract/**"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "verify_source",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "build_and_upload",
+          "needs": [
+            "verify_source"
+          ],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [
+              {
+                "name": "worker-package"
+              }
+            ],
+            "consumes": []
+          }
+        },
+        {
+          "id": "inject_runtime_configuration_smoke_deploy",
+          "needs": [
+            "verify_source",
+            "build_and_upload"
+          ],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "deploy-runners",
+      "name": "Build one binary, then select and deploy targets (sanitized)",
+      "triggers": [
+        {
+          "event": "push",
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "apps/runner/**",
+            "packages/runtime-contract/**"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "build_binary",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [
+              {
+                "name": "runner-binary"
+              }
+            ],
+            "consumes": []
+          }
+        },
+        {
+          "id": "select_targets",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "deploy_matrix",
+          "needs": [
+            "build_binary",
+            "select_targets"
+          ],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": null
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "security-monthly",
+      "name": "Scheduled deep security review (sanitized)",
+      "triggers": [
+        {
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "dependency_and_filesystem_audit",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read",
+            "security-events": "write"
+          },
+          "artifacts": {
+            "produces": [
+              {
+                "name": "scan-report"
+              }
+            ],
+            "consumes": []
+          }
+        },
+        {
+          "id": "external_dependency_scanner",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "unknown",
+            "label": null,
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read",
+            "security-events": "write"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "static_analysis",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read",
+            "security-events": "write"
+          },
+          "artifacts": {
+            "produces": [],
+            "consumes": []
+          }
+        },
+        {
+          "id": "dynamic_api_security",
+          "needs": [],
+          "duration_min": null,
+          "runs_on": {
+            "kind": "hosted",
+            "label": "linux",
+            "billing_multiplier": null
+          },
+          "matrix": {
+            "count": 1
+          },
+          "steps": [],
+          "calls_workflow": null,
+          "permissions": {
+            "contents": "read",
+            "security-events": "write"
+          },
+          "artifacts": {
+            "produces": [
+              {
+                "name": "dynamic-test-report"
+              }
+            ],
+            "consumes": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "evidence_class": "illustrative; no historical measurements",
+  "scenarios": [
+    {"id": "small", "decision": "one concise job where setup dominates; add a protected promotion stage only if deploy risk requires it", "critical_checks": ["lint", "unit", "artifact integrity"], "optimization_boundary": "do not add a matrix without a supported runtime/platform requirement"},
+    {"id": "full_stack", "decision": "test impacted components and cross-component contracts; migration compatibility remains a required gate", "critical_checks": ["shared dependency fanout", "schema compatibility", "smoke after deploy"], "optimization_boundary": "paths never suppress policy or supply-chain checks"},
+    {"id": "monorepo", "decision": "dependency graph with safe full-CI fallback for unknown files", "critical_checks": ["transitive dependents", "root manifests", "workflow changes"], "optimization_boundary": "prove selection against full CI samples"},
+    {"id": "microservices", "decision": "independent service artifact plus contract checks for affected consumers", "critical_checks": ["contract compatibility", "release order", "database expansion"], "optimization_boundary": "no blanket fanout without dependency evidence"},
+    {"id": "open_source", "decision": "untrusted PR lane without secrets; isolated release lane with OIDC and protected tag", "critical_checks": ["least privilege", "tag provenance", "publish idempotency"], "optimization_boundary": "no publication token reaches fork code"},
+    {"id": "container", "decision": "build, test, sign and promote one immutable image digest", "critical_checks": ["digest continuity", "signature verification", "rollback"], "optimization_boundary": "multi-arch only for shipped platforms"},
+    {"id": "polyglot", "decision": "separate pinned toolchains with explicit shared contract checks", "critical_checks": ["cache key per toolchain", "artifact compatibility"], "optimization_boundary": "setup repetition may be intentional across runtimes"},
+    {"id": "iac", "decision": "unprivileged validation and plan, protected apply against current state", "critical_checks": ["drift", "plan sensitivity", "OIDC scope"], "optimization_boundary": "no apply credential in PR"},
+    {"id": "hybrid", "decision": "hosted untrusted lane and disposable dedicated pool for trusted specialized work", "critical_checks": ["teardown", "trust-zone separation", "total operating cost"], "optimization_boundary": "self-hosted compute is not free"},
+    {"id": "restricted_budget", "decision": "estimate all event classes and preserve required controls under hard monthly cap", "critical_checks": ["2000 billable-minute gate", "uncertainty/reserve", "security coverage"], "optimization_boundary": "over-budget designs must be rejected or reworked"}
+  ]
+}

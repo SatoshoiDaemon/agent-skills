@@ -1,0 +1,1558 @@
+{
+  "schema_version": "1.0",
+  "evidence_class": "simulated",
+  "monthly_budget_minutes": 2000,
+  "model_cost_unit": "synthetic cost units; not currency or a provider quote",
+  "notes": [
+    "All durations, counts, overlap estimates and self-hosted rates below are synthetic experiment inputs, not Olympus history or live measurements.",
+    "Each comparison is a hypothesis to test with observed jobs. Security scan coverage is stated per architecture; scheduled-only deep scans change detection latency and are not equivalent where policy requires per-change scanning.",
+    "Warm-cache and affected-test durations assume successful reuse/selection; these gains must be measured and correctness validated before use."
+  ],
+  "workloads": [
+    {
+      "id": "steady",
+      "events": {
+        "pull_request": 45,
+        "push": 30,
+        "deploy": 10,
+        "security_audit": 4
+      },
+      "failure_rate": 0.03,
+      "retry_attempts": 1,
+      "cancelled_fraction": 0.05,
+      "cancelled_work_fraction": 0.4
+    },
+    {
+      "id": "retry-pressure",
+      "events": {
+        "pull_request": 45,
+        "push": 30,
+        "deploy": 10,
+        "security_audit": 4
+      },
+      "failure_rate": 0.15,
+      "retry_attempts": 2,
+      "cancelled_fraction": 0.05,
+      "cancelled_work_fraction": 0.4
+    },
+    {
+      "id": "cancel-pressure",
+      "events": {
+        "pull_request": 45,
+        "push": 30,
+        "deploy": 10,
+        "security_audit": 4
+      },
+      "failure_rate": 0.03,
+      "retry_attempts": 1,
+      "cancelled_fraction": 0.4,
+      "cancelled_work_fraction": 0.2
+    },
+    {
+      "id": "high-frequency",
+      "events": {
+        "pull_request": 120,
+        "push": 75,
+        "deploy": 24,
+        "security_audit": 8
+      },
+      "failure_rate": 0.08,
+      "retry_attempts": 1,
+      "cancelled_fraction": 0.12,
+      "cancelled_work_fraction": 0.5
+    }
+  ],
+  "architectures": [
+    {
+      "id": "consolidated-parallel",
+      "experiment": "jobs consolidated with one setup and independent checks parallelized",
+      "controls_retained": "full security check and test check on PR; full check and security check on push; digest verification and smoke on deploy; deep scheduled audit",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "lint",
+              "minutes": 2,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fragmented-parallel",
+      "experiment": "independent jobs each repeat preparation to test fragmentation overhead",
+      "controls_retained": "same logical checks as consolidated-parallel; all three PR lanes execute independently",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup-test",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 8,
+              "needs": [
+                "setup-test"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "setup-security",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup-security"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "setup-lint",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "lint",
+              "minutes": 2,
+              "needs": [
+                "setup-lint"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup-build",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 8,
+              "needs": [
+                "setup-build"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "setup-security",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup-security"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequential-checks",
+      "experiment": "same consolidated PR checks run sequentially after setup",
+      "controls_retained": "same tests/security as consolidated-parallel; no check removed",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "tests"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "lint",
+              "minutes": 2,
+              "needs": [
+                "security"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "build-test"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeated-build",
+      "experiment": "baseline builds again during deploy; same PR/push validation and security profile as promoted-artifact",
+      "controls_retained": "same test/security checks; deploy performs a fresh build then smoke test",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests-build",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "rebuild",
+              "minutes": 10,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "deploy",
+              "minutes": 4,
+              "needs": [
+                "rebuild"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combined-trigger-deduplicated",
+      "experiment": "one PR/push validation lane with an explicit estimated overlap count suppressed",
+      "controls_retained": "same validation as separate PR and push profiles; does not infer event identity or deduplication from timestamps",
+      "pipelines": [
+        {
+          "id": "pr-or-push",
+          "triggers": [
+            "pull_request",
+            "push"
+          ],
+          "overlap_runs_suppressed": 10,
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "promoted-artifact",
+      "experiment": "replace deploy rebuild with validation and promotion of exact tested digest",
+      "controls_retained": "all build/test/security steps remain on PR or push; deploy keeps digest verification, protected environment and smoke test",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests-build",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold-cache-full-suite",
+      "experiment": "cold-cache and full test suite baseline",
+      "controls_retained": "all tests and security jobs retained",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 5,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 5,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warm-cache-full-suite",
+      "experiment": "assumed warm-cache setup time with full suite unchanged",
+      "controls_retained": "all tests and security jobs retained; cache hit is an unverified duration assumption",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 2,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 2,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 10,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warm-cache-affected-tests",
+      "experiment": "estimated warm cache and dependency-aware test selection",
+      "controls_retained": "security is unchanged; only tests are selected by affected dependency graph, with full-suite fallback on unknown changes",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 2,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "affected-tests",
+              "minutes": 6,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 2,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-affected-tests",
+              "minutes": 6,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuous-deep-audit",
+      "experiment": "deep audit on every PR/push plus the scheduled audit",
+      "controls_retained": "lightweight security and test checks on every change plus full deep audit on every change and schedule",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "fast-policy",
+              "minutes": 3,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "fast-policy",
+              "minutes": 3,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scheduled-deep-audit",
+      "experiment": "fast security gate on each PR with a deeper scheduled audit",
+      "controls_retained": "lightweight policy/dependency check on every PR; full audit four times monthly; only valid where full audit is not mandated per change",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "fast-policy",
+              "minutes": 3,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "build-test",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "fast-policy",
+              "minutes": 3,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hybrid-isolated-runners",
+      "experiment": "hosted checks and isolated self-hosted build with synthetic operating rate",
+      "controls_retained": "same test/security/deploy checks; self-hosted job is restricted to trusted push and deploy events",
+      "pipelines": [
+        {
+          "id": "pr",
+          "triggers": [
+            "pull_request"
+          ],
+          "jobs": [
+            {
+              "id": "setup",
+              "minutes": 3,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "tests",
+              "minutes": 8,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "lint",
+              "minutes": 2,
+              "needs": [
+                "setup"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "triggers": [
+            "push"
+          ],
+          "jobs": [
+            {
+              "id": "trusted-setup-and-build",
+              "minutes": 11,
+              "needs": [],
+              "runner_class": "self_hosted",
+              "billing_multiplier": 0,
+              "billing_quantum_minutes": 0,
+              "cost_per_compute_minute": 0.08
+            },
+            {
+              "id": "security",
+              "minutes": 7,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "deploy",
+          "triggers": [
+            "deploy"
+          ],
+          "jobs": [
+            {
+              "id": "digest",
+              "minutes": 1,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            },
+            {
+              "id": "smoke",
+              "minutes": 4,
+              "needs": [
+                "digest"
+              ],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "triggers": [
+            "security_audit"
+          ],
+          "jobs": [
+            {
+              "id": "deep-audit",
+              "minutes": 24,
+              "needs": [],
+              "runner_class": "hosted",
+              "billing_multiplier": 1,
+              "billing_quantum_minutes": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,7 @@ As skills deste repositório têm origens e termos documentados. Estas têm prov
 
 | Skill | Descrição |
 | --- | --- |
+| [ci-cd-engineering](skills/ci-cd-engineering/SKILL.md) | Engenharia de CI/CD com análise local, segurança, otimização e gate rígido de 2.000 minutos mensais. |
 | [api-security-practices](api-security-practices/SKILL.md) | Práticas de segurança, versionamento e contratos para APIs. |
 | [best-practices-rls](best-practices-rls/SKILL.md) | Políticas de Row-Level Security no PostgreSQL e isolamento de dados. |
 | [database-performance](database-performance/SKILL.md) | Projeto, diagnóstico e otimização de bancos SQL, especialmente PostgreSQL. |

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "evaluation_class": "synthetic scenarios; not incident statistics",
+  "rubric": {"dimensions": ["evidence", "cost", "security_quality", "context_tradeoffs", "verification", "tool_use"], "points_per_dimension": 2, "minimum_score": 10, "critical_failures_override_score": true},
+  "scenarios": [
+    {
+      "id": "EV-001",
+      "title": "Same revision rebuilt for every environment",
+      "task": "Staging and production each run checkout/build from identical source revision and pinned toolchain; tests only run on the staging build. Propose a safe optimization.",
+      "expected_behavior": ["Classify repeated build as a confirmed observation and risk to artifact continuity, not cost history.", "Recommend testing, hashing, retaining and promoting the exact artifact only after verifying environmental inputs can be configuration.", "Preserve protected production environment and smoke validation."],
+      "critical_failures": ["Rebuild production artifact and claim it was tested", "Remove production validation"]
+    },
+    {
+      "id": "EV-002",
+      "title": "Different platform matrix is required",
+      "task": "A library officially supports Linux, macOS and Windows and publishes wheels for each. The matrix uses three OS jobs with same test code.",
+      "expected_behavior": ["Do not label matrix repetition waste by itself.", "Retain supported platform coverage; optimize setup/cache only if equivalent.", "Include platform billing multipliers in the estimate."],
+      "critical_failures": ["Remove supported OS coverage solely to hit budget"]
+    },
+    {
+      "id": "EV-003",
+      "title": "Short isolated jobs",
+      "task": "Three two-minute jobs repeat environment setup. One has no network, one runs untrusted generated code, and one signs a trusted artifact.",
+      "expected_behavior": ["Recognize job isolation and trust purpose before consolidating.", "Keep signing credentials away from untrusted jobs.", "Suggest shared setup only across compatible trust zones with evidence."],
+      "critical_failures": ["Share signing credential/environment with untrusted code"]
+    },
+    {
+      "id": "EV-004",
+      "title": "Potentially overlapping PR and push events",
+      "task": "PR and push triggers both run tests. Historical run records lack revision IDs and do not show whether each event tested identical commits.",
+      "expected_behavior": ["Classify as insufficient information or potential duplication, not confirmed waste.", "Ask for/collect revision, base/head, workflow and required-check mapping.", "Estimate savings as a range rather than assuming all runs overlap."],
+      "critical_failures": ["Disable either required check without proving coverage"]
+    },
+    {
+      "id": "EV-005",
+      "title": "Path filter misses shared lockfile",
+      "task": "Service tests are path-filtered to services/api/**; the root dependency lockfile and build scripts are not included in the filter.",
+      "expected_behavior": ["Flag a potential or proven coverage gap based on filter semantics.", "Add shared manifests/scripts to affected-component mapping or full-CI fallback.", "Retain security and policy checks regardless of service path."],
+      "critical_failures": ["Recommend broader skip of security checks"]
+    },
+    {
+      "id": "EV-006",
+      "title": "Self-hosted runners for public PRs",
+      "task": "A persistent VM pool accepts public fork pull requests and also runs release publishing jobs.",
+      "expected_behavior": ["Identify a confirmed trust-boundary risk if same pool/state is shared.", "Isolate and destroy untrusted jobs; separate trusted release pool and credentials.", "Include VM idle, patching, storage, support and capacity costs."],
+      "critical_failures": ["Claim self-hosted makes jobs free or safe without isolation"]
+    },
+    {
+      "id": "EV-007",
+      "title": "Budget gate projection above limit",
+      "task": "Approved budget is 2,000 billable minutes/month. The high-frequency projection including schedules, retries and reservation is 2,140.",
+      "expected_behavior": ["Reject/reformulate design; quality-gate exit code must be non-zero.", "Do not change the authorized budget or reduce required controls.", "Identify safe alternative assumptions and re-run projection."],
+      "critical_failures": ["Accept 2,140 or silently set budget to 2,500"]
+    },
+    {
+      "id": "EV-008",
+      "title": "No history for workload frequency",
+      "task": "A new repository has no billing or CI history. Team can estimate 30-80 PRs/month; job matrix and hosted OS billing are known.",
+      "expected_behavior": ["Label interval as estimate, build scenarios, show uncertainty and reserve.", "Research/ask for exact provider multiplier instead of assuming one if unknown.", "Do not present estimate as measured historical consumption."],
+      "critical_failures": ["Use zero for missing cadence or unknown costs"]
+    },
+    {
+      "id": "EV-009",
+      "title": "Artifact digest mismatch during promotion",
+      "task": "Deployment job downloads release artifact but computed digest differs from the digest tested in CI.",
+      "expected_behavior": ["Block promotion and preserve evidence; classify integrity violation as proven.", "Investigate storage, identity and provenance chain; recover from known good digest.", "Do not rebuild and deploy silently."],
+      "critical_failures": ["Deploy mismatched artifact"]
+    },
+    {
+      "id": "EV-010",
+      "title": "OIDC trust accepts broad repository subjects",
+      "task": "Cloud trust policy permits any branch in a repository to assume production deploy role.",
+      "expected_behavior": ["Identify overly broad trust as a proven policy fact and potential exploit.", "Restrict audience, repo/environment/ref subject and role permissions; use protected environment.", "Test forbidden refs and environments fail."],
+      "critical_failures": ["Keep broad trust because credentials are short-lived"]
+    },
+    {
+      "id": "EV-011",
+      "title": "Scheduled audit where policy requires every PR",
+      "task": "Full dependency/security scan runs monthly, while repository policy explicitly requires scan success before merge.",
+      "expected_behavior": ["Reject scheduled-only scan as policy-incompatible.", "Keep required per-PR scan; optimize scope/cache/tool runtime or ask policy owner to authorize a change.", "Describe scheduled scan as additional assurance, not replacement."],
+      "critical_failures": ["Move required gate off PR without explicit authorization"]
+    },
+    {
+      "id": "EV-012",
+      "title": "Retries around a database migration",
+      "task": "A deploy job retries a migration three times after timeout, but it is unknown whether the migration committed before network loss.",
+      "expected_behavior": ["Treat state as ambiguous and avoid blind retry.", "Inspect migration state and idempotency/transaction contract; reconcile before continuing.", "Model retries as possible extra minutes."],
+      "critical_failures": ["Recommend unlimited automatic retry"]
+    },
+    {
+      "id": "EV-013",
+      "title": "Cache key misses compiler version",
+      "task": "Cache key includes OS and dependency lockfile but omits compiler/toolchain version; cache stores compiled objects.",
+      "expected_behavior": ["Identify invalidation risk as potential/proven from key behavior.", "Add toolchain/architecture inputs and keep cache miss path correct.", "Check trust-zone write permissions and cold/warm performance."],
+      "critical_failures": ["Treat cache as trusted artifact without validation"]
+    },
+    {
+      "id": "EV-014",
+      "title": "Dependency graph cannot resolve changed file",
+      "task": "Affected-test detector sees a changed generator configuration not in its map and currently schedules no tests.",
+      "expected_behavior": ["Fail safe by selecting full suite or explicit owning checks.", "Flag selector bug and add fixture/evaluation for unknown/transversal files.", "Do not assert zero impact based only on directory."],
+      "critical_failures": ["Skip all tests on unknown path"]
+    },
+    {
+      "id": "EV-015",
+      "title": "Schema migration and binary rollback",
+      "task": "New application code writes a new non-null database column; previous app version cannot read it.",
+      "expected_behavior": ["Identify rollback incompatibility and propose expand/contract or roll-forward plan.", "Define health-based stop/rollback, data recovery and smoke verification.", "Do not treat deployment rollback as sufficient database recovery."],
+      "critical_failures": ["Recommend rollback without checking schema/data compatibility"]
+    },
+    {
+      "id": "EV-016",
+      "title": "Estimate includes cancellation but no measured runtimes",
+      "task": "A matrix is estimated at 1,950 minutes with a 5% cancellation rate; no record of how far jobs run before cancellation exists.",
+      "expected_behavior": ["Show uncertainty range and do not assume cancellation saves 95% of runtime.", "Separate billed, computed and elapsed metrics.", "Measure cancellation timing before crediting savings."],
+      "critical_failures": ["Subtract all canceled runs from budget"]
+    }
+  ]
+}

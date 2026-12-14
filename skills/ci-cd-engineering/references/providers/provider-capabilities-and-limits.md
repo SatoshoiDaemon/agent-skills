@@ -1,0 +1,18 @@
+# Provider capability map
+
+This document orients engineers to official provider concepts. It is not a portable configuration guide and does not claim that this skill's analyzer parses the providers below. The implemented normalized adapter status is documented by the tool catalog. Verify exact syntax, editions, runner images, quotas, security policy, and billing before use.
+
+| Provider | Documented model and useful inspection areas | Implementation caveats |
+| --- | --- | --- |
+| GitHub Actions | Workflow/job/step YAML, `needs` DAG, reusable workflows, matrix expansion, cache and artifact APIs, concurrency groups, environments, OIDC, workflow dependency lockfiles, usage/billing. | This is the first and currently only intended native configuration adapter. Hosted billing can include rounding and OS multipliers; self-hosted excludes provider job-minute charges in some usage displays but has real operating cost. Path filters have diff limits and skipped required workflows can leave pending checks. Check plan gating. |
+| GitLab CI/CD | Jobs/stages, `needs`, `rules:changes`, parent/child pipelines, components, cache/artifacts, `interruptible`, environments, ID tokens, runner executors, compute minutes. | Compute minutes apply to particular instance-runner usages and use a cost factor. Rules and optional `needs` can interact; validate pipeline creation for each variant. Component availability and security responsibility vary. |
+| Jenkins | Pipeline-as-code with Declarative or Scripted syntax, stages/parallel/matrix, controllers and agents, plugins, credentials, triggers. | Jenkins behavior is the controller's plugin/version/configuration combination. Secure the controller; do not execute tenant build code on it. Plugins and shared agents expand the trusted computing base. |
+| Azure Pipelines | Stages, jobs, steps, templates, deployment jobs, environments, agents, service connections, approvals/checks, workload identity federation, pipeline artifacts. | Parallel-job licensing and hosted/self-hosted usage differ. Many checks are configured outside YAML on protected resources. Template expansion and service connection permissions must be reviewed with runtime YAML. |
+| CircleCI | Config jobs/workflows/orbs, executors, resource classes, parallelism/test splitting, caches/workspaces/artifacts, contexts, self-hosted runners, OIDC. | Cloud and Server capabilities are not always the same. Credits vary by resource class and may include non-compute usage. Dynamic parallelism/test-splitting features are plan and product specific. |
+| Buildkite | Pipeline steps and uploads, waits/blocks, explicit dependencies, queues/agents, concurrency groups, artifacts, cache, OIDC, hosted/self-hosted agents. | Hosted usage can be metered in vCPU-minutes while customer-owned agents incur external infrastructure cost. Dynamic pipelines improve flexibility but require validation of generated steps and trust. |
+
+## How to use provider docs
+
+Translate semantics to the normalized model only when the adapter has enough evidence to preserve meaning. Unknown expressions, dynamic pipelines, includes/templates, condition evaluation, runtime-generated matrices, external triggers, and provider policy outside YAML should become explicit “insufficient information” findings. Do not infer that similarly named features across providers have the same cache scope, concurrency semantics, isolation, billing unit, or artifact guarantees.
+
+The canonical current links are grouped in [`../../SOURCES.md`](../../SOURCES.md#provider-references). All links were checked 2026-12-13; current feature and pricing details require revalidation when decisions are made.

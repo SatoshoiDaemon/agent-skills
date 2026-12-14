@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "provider": "github-actions",
+  "workflows": [{"id": "cyclic", "triggers": [], "jobs": [
+    {"id": "a", "needs": ["b"], "duration_min": 1, "runs_on": {"kind": "hosted", "billing_multiplier": 1}, "matrix": {"count": 1}, "steps": []},
+    {"id": "b", "needs": ["a"], "duration_min": 1, "runs_on": {"kind": "hosted", "billing_multiplier": 1}, "matrix": {"count": 1}, "steps": []}
+  ]}]
+}

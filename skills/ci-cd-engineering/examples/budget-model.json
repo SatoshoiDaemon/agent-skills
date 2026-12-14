@@ -1,0 +1,19 @@
+{
+  "measurement_status": "estimated",
+  "workflow_inventory_complete": true,
+  "authorized_budget_minutes": 2000,
+  "unexpected_reserve_fraction": 0.1,
+  "pipeline": {
+    "schema_version": "1.0",
+    "provider": "github-actions",
+    "workflows": [
+      {"id": "ci", "name": "CI", "triggers": [{"event": "pull_request"}], "permissions": {"contents": "read"}, "jobs": [
+        {"id": "checks", "needs": [], "duration_min": 12, "runs_on": {"kind": "hosted", "label": "linux", "billing_multiplier": 1}, "matrix": {"count": 1}, "steps": []},
+        {"id": "tests", "needs": ["checks"], "duration_min": 20, "runs_on": {"kind": "hosted", "label": "linux", "billing_multiplier": 1}, "matrix": {"count": 2}, "steps": []}
+      ]}
+    ]
+  },
+  "workloads": [
+    {"id": "developer-pull-requests", "workflow": "ci", "trigger": "pull_request", "events_per_month": 38, "attempt_multiplier": 1.08, "cancelled_fraction": 0.12, "cancelled_runtime_fraction": 0.25, "queue_wait_min": 3}
+  ]
+}

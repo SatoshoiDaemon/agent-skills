@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "provider": "github-actions",
+  "workflows": [
+    {
+      "id": "ci",
+      "name": "CI",
+      "triggers": [{"event": "pull_request", "paths": ["src/**", "tests/**"]}],
+      "permissions": {"contents": "read"},
+      "jobs": [
+        {"id": "verify", "needs": [], "duration_min": 8, "runs_on": {"kind": "hosted", "label": "linux", "billing_multiplier": 1}, "matrix": {"count": 1}, "steps": []},
+        {"id": "test", "needs": ["verify"], "duration_min": 14, "runs_on": {"kind": "hosted", "label": "linux", "billing_multiplier": 1}, "matrix": {"count": 3}, "steps": []}
+      ]
+    }
+  ]
+}

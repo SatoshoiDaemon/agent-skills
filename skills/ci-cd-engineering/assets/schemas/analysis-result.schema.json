@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agent-skills:ci-cd-engineering:analysis-result:1.0",
+  "title": "CI/CD analysis result v1",
+  "type": "object",
+  "required": ["tool", "schema_version", "provider", "workflows", "diagnostics", "diagnostic_counts"],
+  "properties": {
+    "tool": {"enum": ["analyze"]},
+    "schema_version": {"const": "1.0"},
+    "provider": {"type": "string"},
+    "workflows": {"type": "array"},
+    "diagnostics": {"type": "object", "required": ["confirmed_violations", "potential_risks", "heuristic_suggestions", "insufficient_information"], "properties": {"confirmed_violations": {"type": "array", "items": {"$ref": "#/$defs/finding"}}, "potential_risks": {"type": "array", "items": {"$ref": "#/$defs/finding"}}, "heuristic_suggestions": {"type": "array", "items": {"$ref": "#/$defs/finding"}}, "insufficient_information": {"type": "array", "items": {"$ref": "#/$defs/finding"}}}},
+    "diagnostic_counts": {"type": "object"}
+  },
+  "additionalProperties": true,
+  "$defs": {"finding": {"type": "object", "required": ["classification", "code", "message"], "properties": {"classification": {"enum": ["confirmed_violation", "potential_risk", "heuristic_suggestion", "insufficient_information"]}, "code": {"type": "string"}, "message": {"type": "string"}, "context": {"type": "object"}}}}
+}

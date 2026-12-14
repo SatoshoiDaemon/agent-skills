@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agent-skills:ci-cd-engineering:budget-result:1.0",
+  "title": "Monthly CI/CD budget result v1",
+  "type": "object",
+  "required": ["tool", "schema_version", "budget", "totals_before_reserve", "reserve_minutes", "projected_after_reserve", "workloads", "diagnostics", "measurement_status"],
+  "properties": {
+    "tool": {"const": "estimate"},
+    "schema_version": {"const": "1.0"},
+    "provider": {"type": "string"},
+    "budget": {"type": "object", "required": ["authorized_budget_minutes", "default_budget_minutes", "unexpected_reserve_fraction", "gate", "gate_basis"], "properties": {"authorized_budget_minutes": {"type": "number"}, "default_budget_minutes": {"const": 2000}, "unexpected_reserve_fraction": {"type": "number", "minimum": 0}, "gate": {"enum": ["pass", "fail", "incomplete"]}, "gate_basis": {"const": "provider_billable_minutes"}}, "additionalProperties": true},
+    "totals_before_reserve": {"$ref": "#/$defs/minutes"},
+    "reserve_minutes": {"$ref": "#/$defs/minutes"},
+    "projected_after_reserve": {"$ref": "#/$defs/minutes"},
+    "workloads": {"type": "array"},
+    "self_hosted_usage": {"type": "object"},
+    "provider_currency_cost": {"type": "object"},
+    "diagnostics": {"type": "object"},
+    "measurement_status": {"enum": ["measured", "estimated", "simulated"]}
+  },
+  "additionalProperties": true,
+  "$defs": {"minutes": {"type": "object", "required": ["consumed_minutes", "provider_billable_minutes"], "properties": {"consumed_minutes": {"type": "number", "minimum": 0}, "provider_billable_minutes": {"type": "number", "minimum": 0}, "developer_wait_minutes": {"type": ["number", "null"], "minimum": 0}}}}
+}

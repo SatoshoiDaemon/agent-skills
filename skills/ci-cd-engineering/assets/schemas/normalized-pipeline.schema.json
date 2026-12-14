@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agent-skills:ci-cd-engineering:normalized-pipeline:1.0",
+  "title": "Normalized CI/CD pipeline v1",
+  "type": "object",
+  "required": ["schema_version", "provider", "workflows"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "provider": {"enum": ["github-actions"]},
+    "workflows": {"type": "array", "items": {"$ref": "#/$defs/workflow"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "trigger": {"type": "object", "required": ["event"], "properties": {"event": {"type": "string"}, "branches": {"type": "array", "items": {"type": "string"}}, "branches_ignore": {"type": "array", "items": {"type": "string"}}, "paths": {"type": "array", "items": {"type": "string"}}, "paths_ignore": {"type": "array", "items": {"type": "string"}}, "types": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true},
+    "workflow": {"type": "object", "required": ["id", "triggers", "jobs"], "properties": {"id": {"type": "string", "minLength": 1}, "name": {"type": "string"}, "triggers": {"type": "array", "items": {"$ref": "#/$defs/trigger"}}, "permissions": {"type": ["object", "string", "null"]}, "jobs": {"type": "array", "items": {"$ref": "#/$defs/job"}}}, "additionalProperties": true},
+    "job": {"type": "object", "required": ["id", "needs", "runs_on", "matrix", "steps"], "properties": {"id": {"type": "string", "minLength": 1}, "needs": {"type": "array", "items": {"type": "string"}}, "duration_min": {"type": ["number", "null"], "minimum": 0}, "runs_on": {"$ref": "#/$defs/runner"}, "matrix": {"type": "object", "required": ["count"], "properties": {"count": {"type": ["integer", "null"], "minimum": 1}, "max_parallel": {"type": ["integer", "null"], "minimum": 1}, "max_parallel_dynamic": {"type": "boolean"}}, "additionalProperties": true}, "steps": {"type": "array", "items": {"type": "object"}}, "permissions": {"type": ["object", "string", "null"]}, "environment": {}, "timeout_minutes": {"type": ["number", "null"], "minimum": 0}, "calls_workflow": {"type": ["string", "null"]}, "calls_remote_workflow": {"type": "boolean"}, "remote_workflow_ref": {"type": ["string", "null"]}, "remote_workflow_pinned_to_sha": {"type": "boolean"}, "artifacts": {"$ref": "#/$defs/artifacts"}, "deploys": {"type": "boolean"}}, "additionalProperties": true},
+    "runner": {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["hosted", "self-hosted", "unknown"]}, "label": {"type": ["string", "null"]}, "pool_id": {"type": "string"}, "billing_multiplier": {"type": ["number", "null"], "minimum": 0, "description": "Provider billing multiplier. GitHub Actions self-hosted runners must be 0; model their infrastructure costs separately."}, "billing_quantum_min": {"type": "number", "exclusiveMinimum": 0}}, "allOf": [{"if": {"properties": {"kind": {"const": "self-hosted"}}, "required": ["kind"]}, "then": {"properties": {"billing_multiplier": {"enum": [0, null]}}}}], "additionalProperties": true},
+    "artifact": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string", "minLength": 1}, "digest": {"type": ["string", "null"]}, "immutable": {"type": "boolean"}, "signed_attestation": {"type": "boolean"}, "verified_digest": {"type": "boolean"}}, "additionalProperties": true},
+    "artifacts": {"type": "object", "properties": {"produces": {"type": "array", "items": {"$ref": "#/$defs/artifact"}}, "consumes": {"type": "array", "items": {"$ref": "#/$defs/artifact"}}}, "additionalProperties": false}
+  }
+}
