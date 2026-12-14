@@ -1,0 +1,677 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 12,
+  "entries": [
+    {
+      "id": "recipe.physical-object-impact",
+      "name": "Physical Object Impact",
+      "category": "recipe",
+      "description": "Entry, contact, compression, rebound, settle, and optional sound are driven by one event time.",
+      "tags": [
+        "impact",
+        "physics"
+      ],
+      "intent": "Make a physical arrival read as one coherent action",
+      "parameters": {
+        "phases": [
+          "approach",
+          "contact",
+          "compression",
+          "rebound",
+          "settle"
+        ],
+        "event_frame": "integer"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use physical object impact when make a physical arrival read as one coherent action.",
+          "parameters": {
+            "phases": [
+              "approach",
+              "contact",
+              "compression",
+              "rebound",
+              "settle"
+            ],
+            "event_frame": "integer"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.path-drawing",
+      "name": "Path Drawing",
+      "category": "recipe",
+      "description": "Reveal a vector stroke and move a calibrated implement from the same normalized progress.",
+      "tags": [
+        "path",
+        "synchronization"
+      ],
+      "intent": "Synchronize visible mark-making and motion",
+      "parameters": {
+        "progress_source": "single parameter",
+        "nib_offset": "measured"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use path drawing when synchronize visible mark-making and motion.",
+          "parameters": {
+            "progress_source": "single parameter",
+            "nib_offset": "measured"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.2.5d-collage-stack",
+      "name": "2.5D Collage Stack",
+      "category": "recipe",
+      "description": "Separate background, middle ground, subject, and foreground occluder with explicit depth.",
+      "tags": [
+        "collage",
+        "parallax"
+      ],
+      "intent": "Create layered photographic depth",
+      "parameters": {
+        "layers": [
+          "background",
+          "midground",
+          "subject",
+          "foreground"
+        ],
+        "disocclusion_plan": "required"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use 2.5d collage stack when create layered photographic depth.",
+          "parameters": {
+            "layers": [
+              "background",
+              "midground",
+              "subject",
+              "foreground"
+            ],
+            "disocclusion_plan": "required"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.kinetic-word-beat",
+      "name": "Kinetic Word Beat",
+      "category": "recipe",
+      "description": "Map verbal stress to type scale, timing, and spatial emphasis.",
+      "tags": [
+        "typography",
+        "audio"
+      ],
+      "intent": "Make a short phrase readable and expressive",
+      "parameters": {
+        "word_count": "content-dependent",
+        "safe_area": "target-specific"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use kinetic word beat when make a short phrase readable and expressive.",
+          "parameters": {
+            "word_count": "content-dependent",
+            "safe_area": "target-specific"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.transition-seam-pair",
+      "name": "Transition Seam Pair",
+      "category": "recipe",
+      "description": "Outgoing and incoming moves share a declared vector, anchor, speed, or material event.",
+      "tags": [
+        "transition",
+        "continuity"
+      ],
+      "intent": "Make a cut feel connected or intentional",
+      "parameters": {
+        "shared_property": "choose one",
+        "motion_blur": "optional"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use transition seam pair when make a cut feel connected or intentional.",
+          "parameters": {
+            "shared_property": "choose one",
+            "motion_blur": "optional"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.posterized-motion",
+      "name": "Posterized Motion",
+      "category": "recipe",
+      "description": "Render a higher-rate master, then hold selected frames to create an intentional lower cadence.",
+      "tags": [
+        "cadence",
+        "documentary-collage"
+      ],
+      "intent": "Combine smooth source motion with deliberate step cadence",
+      "parameters": {
+        "source_fps": "higher than sample fps",
+        "sample_fps": "profile-defined",
+        "phase_frames": 0
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use posterized motion when combine smooth source motion with deliberate step cadence.",
+          "parameters": {
+            "source_fps": "higher than sample fps",
+            "sample_fps": "profile-defined",
+            "phase_frames": 0
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.procedural-particle-field",
+      "name": "Procedural Particle Field",
+      "category": "recipe",
+      "description": "Derive each particle state from frame time, deterministic seed, and parameters.",
+      "tags": [
+        "particles",
+        "deterministic"
+      ],
+      "intent": "Create reproducible organic variation",
+      "parameters": {
+        "seed": "fixed",
+        "state": "pure function of frame index"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use procedural particle field when create reproducible organic variation.",
+          "parameters": {
+            "seed": "fixed",
+            "state": "pure function of frame index"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.voice-led-beat-sheet",
+      "name": "Voice-Led Beat Sheet",
+      "category": "recipe",
+      "description": "Map narration clauses, image changes, pauses, and sound cues on one rational timebase.",
+      "tags": [
+        "story",
+        "audio",
+        "timeline"
+      ],
+      "intent": "Keep edit rhythm in service of speech",
+      "parameters": {
+        "timebase": "rational frame rate",
+        "cue_sheet": "declarative"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1,
+        "max": 10
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The recipe makes the cause, timing, and output inspectable."
+        ],
+        "avoid_when": [
+          "A recipe is repeated without serving content or style."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Validate parameters; render a deterministic preview; inspect at target size and cadence."
+      ],
+      "examples": [
+        {
+          "description": "Use voice-led beat sheet when keep edit rhythm in service of speech.",
+          "parameters": {
+            "timebase": "rational frame rate",
+            "cue_sheet": "declarative"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "recipe.speed-blur-z-rotation-seam",
+      "name": "Speed-Blur and Z-Rotation Seam",
+      "category": "recipe",
+      "description": "Pair an accelerating outgoing move with a direction-matched decelerating arrival; optional Z rotation requires overscan so corners remain filled.",
+      "tags": [
+        "transition",
+        "motion-blur",
+        "camera",
+        "documentary-collage"
+      ],
+      "intent": "Carry directional energy through a cut while preserving a readable handoff",
+      "parameters": {
+        "outgoing": {
+          "scale": "content-relative; source example 1.0 to 2.35",
+          "blur_px": "source example 0 to 14",
+          "duration_seconds": "0.20 to 0.25"
+        },
+        "incoming": {
+          "scale": "content-relative; source examples 0.78 to 1.0 or 1.36 to 1.0",
+          "blur_px": "source example 14 to 0",
+          "duration_seconds": "0.24 to 0.26"
+        },
+        "shared_axis": "pan, zoom, or Z rotation",
+        "overscan": "required for rotation"
+      },
+      "duration_seconds": {
+        "basis": "source project starting values; retime for cadence and output scale",
+        "min": 0.2,
+        "typical": 0.25,
+        "max": 0.5
+      },
+      "requirements": [
+        "Outgoing and incoming elements must cover the viewport at the cut.",
+        "Motion blur must be supported or approximated with a declared directional blur."
+      ],
+      "suitability": {
+        "good_for": [
+          "A profile intentionally using tactile documentary or energetic editorial seams.",
+          "A motivated cut with a shared direction or focal anchor."
+        ],
+        "avoid_when": [
+          "A quiet scene needs a clean editorial cut.",
+          "Blur would hide a continuity error, text, or important evidence."
+        ]
+      },
+      "compatibility": [
+        "recipe.transition-seam-pair",
+        "transition.whip-pan",
+        "transition.exponential-zoom-dive"
+      ],
+      "validation": [
+        "Render at least four frames before and after the cut.",
+        "Inspect for empty corners, black flashes, blur discontinuity, and lost subject identity."
+      ],
+      "examples": [
+        {
+          "description": "Pair an accelerating outgoing move with a direction-matched decelerating arrival; optional Z rotation requires overscan so corners remain filled.",
+          "parameters": {
+            "shared_axis": "diagonal zoom",
+            "overscan": "measured beyond all rotated viewport corners"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion, commit c2c32f4f26680fad736008cfea066403c24473c7",
+        "license": "MIT",
+        "notes": "Values are source-project examples, normalized and qualified for reuse; preserve documentary-collage-profile constraints."
+      }
+    },
+    {
+      "id": "recipe.two-sided-silhouette-lens-wipe",
+      "name": "Two-Sided Silhouette Lens Wipe",
+      "category": "recipe",
+      "description": "The same solid, motion-blurred foreground silhouette covers the outgoing frame at the cut and exits across the incoming frame.",
+      "tags": [
+        "transition",
+        "silhouette",
+        "occlusion",
+        "documentary-collage"
+      ],
+      "intent": "Use a passing foreground figure as a motivated full-frame occlusion",
+      "parameters": {
+        "coverage": "silhouette alpha must cover every viewport pixel at cut",
+        "outgoing_travel": "source example +1020px to 0 over 0.58s on 1080px-wide composition",
+        "incoming_travel": "source example 0 to -1080px over 0.34s",
+        "direction": "same silhouette and continuous screen direction",
+        "blur": "directional; fit to speed and scale"
+      },
+      "duration_seconds": {
+        "basis": "source project starting values; scale to frame dimensions and action speed",
+        "min": 0.25,
+        "typical": 0.46,
+        "max": 1.2
+      },
+      "requirements": [
+        "A clean opaque or deliberately feathered alpha matte.",
+        "The identical silhouette geometry must span both shots."
+      ],
+      "suitability": {
+        "good_for": [
+          "A scene with a plausible foreground passerby or moving object.",
+          "Transitions where occlusion motivates a spatial or temporal change."
+        ],
+        "avoid_when": [
+          "The source lacks a silhouette that can plausibly fill the frame.",
+          "Coverage would require stretching a subject or hiding essential action."
+        ]
+      },
+      "compatibility": [
+        "transition.whip-pan",
+        "recipe.transition-seam-pair"
+      ],
+      "validation": [
+        "Check full coverage at the exact cut frame.",
+        "Confirm silhouette exits on the incoming side without a gap or scale pop."
+      ],
+      "examples": [
+        {
+          "description": "The same solid, motion-blurred foreground silhouette covers the outgoing frame at the cut and exits across the incoming frame.",
+          "parameters": {
+            "coverage": "verified by binary alpha composite at cut",
+            "direction": "left-to-right"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion, commit c2c32f4f26680fad736008cfea066403c24473c7",
+        "license": "MIT",
+        "notes": "Values are source-project examples, normalized and qualified for reuse; preserve documentary-collage-profile constraints."
+      }
+    },
+    {
+      "id": "recipe.hollow-portal-flythrough",
+      "name": "1:1 Hollow Portal Fly-Through",
+      "category": "recipe",
+      "description": "A hollow physical object expands around a live preview of the next scene; counter-scale the preview and match the incoming camera for a continuous 1:1 handoff.",
+      "tags": [
+        "transition",
+        "portal",
+        "scale-match",
+        "documentary-collage"
+      ],
+      "intent": "Transform an object aperture into the spatial entrance of the next scene",
+      "parameters": {
+        "portal_scale": "source example 1.0 to 5.8x; adapt to aperture geometry",
+        "nested_world_counter_scale": "source example 0.72 to 0.25",
+        "effective_handoff_scale": "source example 5.8 times 0.25 approximately 1.45x",
+        "incoming_camera_scale": "source example 1.42 to 1.0",
+        "aperture": "hollow mask with clipping and explicit alpha"
+      },
+      "duration_seconds": {
+        "basis": "source project starting values; derive from readable aperture expansion",
+        "min": 0.3,
+        "typical": 0.7,
+        "max": 1.5
+      },
+      "requirements": [
+        "Same next-scene plate, crop, and focal anchor inside the portal and at handoff.",
+        "Clipping and antialiasing must survive final resolution."
+      ],
+      "suitability": {
+        "good_for": [
+          "A lens, ring, window, screen, or other hollow object has narrative meaning.",
+          "The incoming world can be previewed inside the aperture."
+        ],
+        "avoid_when": [
+          "The portal is purely decorative and delays comprehension.",
+          "The incoming scene cannot be rendered consistently inside and outside the aperture."
+        ]
+      },
+      "compatibility": [
+        "transition.match-zoom-out",
+        "transition.exponential-zoom-dive",
+        "recipe.2.5d-collage-stack"
+      ],
+      "validation": [
+        "Compare scale, anchor, crop, and motion direction over the final portal frame and first full-scene frame.",
+        "Reject any snap-back, uncovered border, or one-frame jump."
+      ],
+      "examples": [
+        {
+          "description": "A hollow physical object expands around a live preview of the next scene; counter-scale the preview and match the incoming camera for a continuous 1:1 handoff.",
+          "parameters": {
+            "aperture": "circular loupe with clipped preview of next scene"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion, commit c2c32f4f26680fad736008cfea066403c24473c7",
+        "license": "MIT",
+        "notes": "Values are source-project examples, normalized and qualified for reuse; preserve documentary-collage-profile constraints."
+      }
+    },
+    {
+      "id": "recipe.pixel-exact-torn-paper-rip",
+      "name": "Pixel-Exact Torn-Paper Rip",
+      "category": "recipe",
+      "description": "Capture the outgoing shot’s final rendered frame and map it onto complementary tearing halves in the next shot so visible outgoing content remains present while the paper tears.",
+      "tags": [
+        "transition",
+        "paper",
+        "snapshot",
+        "documentary-collage"
+      ],
+      "intent": "Make a paper rip reveal the next scene without replacing the outgoing image with a blank placeholder",
+      "parameters": {
+        "source_plate": "exact final rendered frame of outgoing shot",
+        "mattes": "complementary irregular halves with explicit alpha",
+        "fiber_edges": "hidden at first, then revealed as tearing begins",
+        "start_seconds": "source example 0.02",
+        "next_hero_entry_seconds": "source example 0.08",
+        "travel": "source example plus/minus 560px over 0.44s; normalize to output width"
+      },
+      "duration_seconds": {
+        "basis": "source project starting values; retime for paper scale and cut cadence",
+        "min": 0.2,
+        "typical": 0.46,
+        "max": 1.0
+      },
+      "requirements": [
+        "Snapshot dimensions, crop, color space, and frame must match the final outgoing render.",
+        "Regenerate the snapshot whenever the outgoing shot changes."
+      ],
+      "suitability": {
+        "good_for": [
+          "The authored visual language uses paper, documents, or tactile collage.",
+          "The cut can be prepared after the outgoing shot has a final render."
+        ],
+        "avoid_when": [
+          "The source plate is unavailable or the outgoing shot changes after capture.",
+          "The transition would misrepresent a document or visual evidence."
+        ]
+      },
+      "compatibility": [
+        "transition.torn-paper-expansion",
+        "transition.crumpled-paper-toss"
+      ],
+      "validation": [
+        "No premature center seam or blank-frame pop before tear starts.",
+        "Verify both halves reproduce the correct outgoing frame and reveal the incoming scene continuously."
+      ],
+      "examples": [
+        {
+          "description": "Capture the outgoing shot’s final rendered frame and map it onto complementary tearing halves in the next shot so visible outgoing content remains present while the paper tears.",
+          "parameters": {
+            "source_plate": "lossless PNG extracted from the graded outgoing master",
+            "mattes": "complementary jagged polygons"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion, commit c2c32f4f26680fad736008cfea066403c24473c7",
+        "license": "MIT",
+        "notes": "Values are source-project examples, normalized and qualified for reuse; preserve documentary-collage-profile constraints."
+      }
+    }
+  ]
+}

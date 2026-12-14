@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 8,
+  "entries": [
+    {
+      "id": "choreo.staggered-cascade",
+      "name": "Staggered Cascade",
+      "category": "choreography",
+      "description": "Related elements enter with offsets that reveal order or grouping.",
+      "tags": [
+        "stagger",
+        "hierarchy"
+      ],
+      "intent": "Sequence attention across a family",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use staggered cascade when sequence attention across a family.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "choreo.anchor-locked-montage",
+      "name": "Anchor-Locked Montage",
+      "category": "choreography",
+      "description": "Keep one subject registered while supporting images change.",
+      "tags": [
+        "montage",
+        "anchor"
+      ],
+      "intent": "Compare contexts around a constant",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use anchor-locked montage when compare contexts around a constant.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "choreo.wave-reveal",
+      "name": "Wave Reveal",
+      "category": "choreography",
+      "description": "Phase movement across a group to imply propagation or collective response.",
+      "tags": [
+        "wave",
+        "group"
+      ],
+      "intent": "Express sequence or shared force",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use wave reveal when express sequence or shared force.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "choreo.counter-motion",
+      "name": "Counter-Motion",
+      "category": "choreography",
+      "description": "Pair opposing movements around a stable anchor or common center.",
+      "tags": [
+        "contrast",
+        "balance"
+      ],
+      "intent": "Increase tension or emphasize a pivot",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use counter-motion when increase tension or emphasize a pivot.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "choreo.overlap-follow-through",
+      "name": "Overlap and Follow-Through",
+      "category": "choreography",
+      "description": "Let secondary parts start or settle at offsets from the primary action.",
+      "tags": [
+        "overlap",
+        "secondary-action"
+      ],
+      "intent": "Communicate articulation, mass, or layered intent",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use overlap and follow-through when communicate articulation, mass, or layered intent.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "choreo.call-and-response",
+      "name": "Call and Response",
+      "category": "choreography",
+      "description": "Alternate visual action and response with a readable pause or echo.",
+      "tags": [
+        "rhythm",
+        "dialogue"
+      ],
+      "intent": "Structure dialogue, comparison, or musical exchange",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use call and response when structure dialogue, comparison, or musical exchange.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "choreo.continuous-drift",
+      "name": "Continuous Drift",
+      "category": "choreography",
+      "description": "Keep a low-amplitude camera or environment movement between primary beats.",
+      "tags": [
+        "drift",
+        "camera"
+      ],
+      "intent": "Maintain a profile-specific sense of ongoing motion",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use continuous drift when maintain a profile-specific sense of ongoing motion.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "choreo.motif-return",
+      "name": "Motif Return",
+      "category": "choreography",
+      "description": "Bring back a recognizable motion or shape with changed context.",
+      "tags": [
+        "identity",
+        "narrative"
+      ],
+      "intent": "Create cohesion and meaningful development",
+      "parameters": {
+        "offsets": "define in frames",
+        "anchor": "explicit",
+        "phase": "recorded"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.2,
+        "typical": 1.2,
+        "max": 5
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Several elements share a legible relation."
+        ],
+        "avoid_when": [
+          "Offsets are arbitrary or hide critical content."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect overlap, hierarchy, and group readability frame by frame."
+      ],
+      "examples": [
+        {
+          "description": "Use motif return when create cohesion and meaningful development.",
+          "parameters": {
+            "offsets": "define in frames",
+            "anchor": "explicit",
+            "phase": "recorded"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    }
+  ]
+}

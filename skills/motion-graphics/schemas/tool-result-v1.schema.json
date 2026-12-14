@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motion-graphics:tool-result-v1",
+  "title": "Structured motion-graphics tool result v1",
+  "type": "object",
+  "required": ["schema", "analysis_kind", "summary", "findings", "limitations"],
+  "properties": {
+    "schema": {"const": "motion-graphics.tool-result.v1"},
+    "analysis_kind": {"enum": ["deterministic", "measured", "heuristic", "simulation", "estimate", "mixed"]},
+    "summary": {"type": "object"},
+    "findings": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "parameters": {"type": "object"},
+    "tool": {"type": "object"}
+  },
+  "additionalProperties": false
+}

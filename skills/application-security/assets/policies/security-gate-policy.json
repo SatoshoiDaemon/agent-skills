@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "schema_id":"appsec.gate-policy/v1",
+  "version":"1.0.0",
+  "exit_codes":{"pass":0,"fail":1,"incomplete_or_invalid_input":2,"exception":3,"tool_error":4},
+  "statuses":["PASS","FAIL","INCOMPLETE","EXCEPTION"],
+  "blocking_confirmed_severities":["critical","high"],
+  "blocking_requirement_violation":true,
+  "always_blocking_conditions":["invariant_violation","credential_exposure","tenant_isolation_failure","authentication_bypass","authorization_bypass"],
+  "essential_evidence_missing":"INCOMPLETE",
+  "valid_exception_with_blocker":"EXCEPTION",
+  "exception_is_verified_control":false,
+  "potential_or_heuristic_finding_blocks_by_default":false,
+  "prohibitions":["silent_finding_suppression","severity_downgrade_without_evidence","confidence_inflation","requirement_weakening_to_pass"]
+}

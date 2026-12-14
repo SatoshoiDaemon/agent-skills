@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "skills/motion-design/labs/procedural-lab.html"
+        ],
+        "createdAt": "2026-12-14T04:01:19.657Z",
+        "reason": "False positive: line 9 uses explicit white text on #111820 controls and #1b2731 panel; the measured contrast is well above WCAG AA."
+      }
+    ]
+  }
+}

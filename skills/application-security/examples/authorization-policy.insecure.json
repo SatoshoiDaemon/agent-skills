@@ -1,0 +1,18 @@
+{
+  "schema_id": "appsec.authorization-policy/v1",
+  "policy_id": "synthetic-unsafe-any-tenant-grant",
+  "tenant_model": "multi",
+  "roles": [
+    {"id": "tenant-user", "inherits": [], "privileged": false, "grants": [{"effect": "allow", "action": "*", "resource_type": "*", "tenant_scope": "any", "properties": ["*"]}]}
+  ],
+  "principals": [
+    {"id": "user-a", "principal_type": "human", "tenant_id": "tenant-a", "role_ids": ["tenant-user"]}
+  ],
+  "resources": [
+    {"id": "document-a", "type": "document", "tenant_id": "tenant-a", "owner_id": "user-a", "public": false, "properties": ["id", "body"]},
+    {"id": "document-b", "type": "document", "tenant_id": "tenant-b", "owner_id": "user-b", "public": false, "properties": ["id", "body"]}
+  ],
+  "evaluations": [
+    {"id": "cross-tenant-must-deny", "principal_id": "user-a", "resource_id": "document-b", "action": "read", "expected": false}
+  ]
+}

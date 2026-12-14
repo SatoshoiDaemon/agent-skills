@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "scene": {"id": "brand-reveal", "title": "Orbit wordmark reveal", "context": "Expressive identity bumper", "width": 1280, "height": 720, "frame_rate": 30, "duration_ms": 1600, "background": "#101820"},
+  "elements": [
+    {"id": "orbit", "kind": "shape", "layer": "foreground", "transform": {"translate": [640, 330], "scale": [1, 1]}, "properties": {"fill": "#6EE7D2", "shape": "ring"}},
+    {"id": "wordmark", "kind": "text", "layer": "foreground", "properties": {"text": "ORBIT", "fill": "#F5F0E8", "font_size": 74, "tracking": 8}}
+  ],
+  "timeline": {
+    "duration_ms": 1600,
+    "tracks": [
+      {"id": "ring-scale", "target": "orbit", "property": "scale", "unit": "ratio", "role": "identity", "keyframes": [{"time_ms": 0, "value": [0.2, 0.2], "easing": "ease-out"}, {"time_ms": 760, "value": [1.12, 1.12], "easing": "ease-in-out"}, {"time_ms": 1050, "value": [1, 1], "easing": "ease-out"}]},
+      {"id": "wordmark-opacity", "target": "wordmark", "property": "opacity", "unit": "ratio", "role": "identity", "keyframes": [{"time_ms": 280, "value": 0}, {"time_ms": 820, "value": 1, "easing": {"type": "cubic-bezier", "control_points": [0.2, 0.7, 0.2, 1]}}]}
+    ],
+    "events": [{"id": "brand-lockup", "time_ms": 1100, "type": "hold", "payload": {"purpose": "allow the signature to read"}}]
+  },
+  "markers": [{"id": "reveal", "time_ms": 820, "label": "wordmark becomes legible"}],
+  "motion_variants": {"reduced": {"strategy": "static", "description": "Show the completed lockup immediately.", "static_values": {"orbit.scale": [1, 1], "wordmark.opacity": 1}}}
+}

@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 9,
+  "entries": [
+    {
+      "id": "effect.motion-blur",
+      "name": "Motion Blur",
+      "category": "visual-effect",
+      "description": "Integrate image over exposure time to communicate fast motion and reduce temporal aliasing.",
+      "tags": [
+        "blur",
+        "temporal"
+      ],
+      "intent": "Give fast movement a plausible exposure trail",
+      "parameters": {
+        "shutter_angle_degrees": [
+          90,
+          180,
+          270
+        ],
+        "direction": "derived from motion"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use motion blur when give fast movement a plausible exposure trail.",
+          "parameters": {
+            "shutter_angle_degrees": [
+              90,
+              180,
+              270
+            ],
+            "direction": "derived from motion"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.film-grain",
+      "name": "Film Grain",
+      "category": "visual-effect",
+      "description": "Add scale- and luminance-aware stochastic texture.",
+      "tags": [
+        "grain",
+        "texture"
+      ],
+      "intent": "Unify image layers or evoke a chosen capture medium",
+      "parameters": {
+        "grain_size": "delivery-resolution-aware",
+        "seed": "fixed for reproducible renders"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use film grain when unify image layers or evoke a chosen capture medium.",
+          "parameters": {
+            "grain_size": "delivery-resolution-aware",
+            "seed": "fixed for reproducible renders"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.scanlines",
+      "name": "Scanlines",
+      "category": "visual-effect",
+      "description": "Apply periodic line modulation in a display-inspired look.",
+      "tags": [
+        "crt",
+        "display",
+        "texture"
+      ],
+      "intent": "Support a CRT or raster display style",
+      "parameters": {
+        "line_period_px": "must survive output scale",
+        "strength": "subtle"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use scanlines when support a crt or raster display style.",
+          "parameters": {
+            "line_period_px": "must survive output scale",
+            "strength": "subtle"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.halation-bloom",
+      "name": "Halation / Bloom",
+      "category": "visual-effect",
+      "description": "Spread bright energy into nearby pixels with controlled thresholds.",
+      "tags": [
+        "glow",
+        "optical"
+      ],
+      "intent": "Suggest lens or emulsion glow",
+      "parameters": {
+        "threshold": "exposure-aware",
+        "radius": "resolution-aware"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use halation / bloom when suggest lens or emulsion glow.",
+          "parameters": {
+            "threshold": "exposure-aware",
+            "radius": "resolution-aware"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.chromatic-aberration",
+      "name": "Chromatic Aberration",
+      "category": "visual-effect",
+      "description": "Offset color channels toward edges or around a motivated optical event.",
+      "tags": [
+        "color",
+        "lens"
+      ],
+      "intent": "Simulate lens error or brief impact",
+      "parameters": {
+        "max_offset_px": "small and local",
+        "center": "explicit"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use chromatic aberration when simulate lens error or brief impact.",
+          "parameters": {
+            "max_offset_px": "small and local",
+            "center": "explicit"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.halftone",
+      "name": "Halftone",
+      "category": "visual-effect",
+      "description": "Quantize tone into a patterned screen or dot field.",
+      "tags": [
+        "print",
+        "pattern"
+      ],
+      "intent": "Translate imagery into print language",
+      "parameters": {
+        "screen_angle_deg": "medium-specific",
+        "frequency": "output-aware"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use halftone when translate imagery into print language.",
+          "parameters": {
+            "screen_angle_deg": "medium-specific",
+            "frequency": "output-aware"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.posterize-time",
+      "name": "Temporal Posterization",
+      "category": "visual-effect",
+      "description": "Hold rendered states across multiple delivery frames.",
+      "tags": [
+        "cadence",
+        "stop-motion"
+      ],
+      "intent": "Create stepped cadence as an explicit style choice",
+      "parameters": {
+        "sample_rate_fps": "profile-specific",
+        "phase_frames": 0
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use temporal posterization when create stepped cadence as an explicit style choice.",
+          "parameters": {
+            "sample_rate_fps": "profile-specific",
+            "phase_frames": 0
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.color-pop",
+      "name": "Selective Color Pop",
+      "category": "visual-effect",
+      "description": "Retain or accent selected hue regions against a modified tonal field.",
+      "tags": [
+        "color",
+        "mask"
+      ],
+      "intent": "Guide attention or convey controlled emphasis",
+      "parameters": {
+        "hue_range": "explicit",
+        "edge_spill": "inspect"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use selective color pop when guide attention or convey controlled emphasis.",
+          "parameters": {
+            "hue_range": "explicit",
+            "edge_spill": "inspect"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "effect.grain-analog-look",
+      "name": "Analog Texture Stack",
+      "category": "visual-effect",
+      "description": "Combine grain, gate weave, halation, and print response with restrained amounts.",
+      "tags": [
+        "analog",
+        "grade"
+      ],
+      "intent": "Build a coherent analog finish rather than isolated filters",
+      "parameters": {
+        "components": "individually adjustable",
+        "grain_seed": "fixed"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The effect supports the intended medium or meaning."
+        ],
+        "avoid_when": [
+          "The effect reduces contrast, legibility, accessibility, or artifact visibility."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Compare effect on/off; inspect at final resolution and after delivery compression."
+      ],
+      "examples": [
+        {
+          "description": "Use analog texture stack when build a coherent analog finish rather than isolated filters.",
+          "parameters": {
+            "components": "individually adjustable",
+            "grain_seed": "fixed"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    }
+  ]
+}

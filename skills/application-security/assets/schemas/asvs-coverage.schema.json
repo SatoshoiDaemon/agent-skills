@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appsec.asvs-coverage/v1",
+  "title": "Selected, versioned ASVS coverage evidence",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "assessment_id",
+    "target",
+    "version",
+    "level",
+    "scope",
+    "controls",
+    "assessed_at"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "appsec.asvs-coverage/v1"
+    },
+    "assessment_id": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "version": {
+      "const": "5.0.0"
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "control": {
+      "type": "object",
+      "required": [
+        "id",
+        "applicability",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^v5\\.0\\.0-\\d+\\.\\d+\\.\\d+$"
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not_applicable"
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "failed",
+            "missing",
+            "blocked",
+            "not_applicable"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "source",
+        "method",
+        "observed_at",
+        "valid_until",
+        "max_age_seconds",
+        "validity_basis",
+        "scope",
+        "result",
+        "limitations"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "max_age_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "validity_basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

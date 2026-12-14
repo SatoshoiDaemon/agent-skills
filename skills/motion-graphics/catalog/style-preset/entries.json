@@ -1,0 +1,728 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 15,
+  "entries": [
+    {
+      "id": "style.documentary-collage",
+      "name": "Documentary Collage",
+      "category": "style-preset",
+      "description": "Layered print, archival imagery, tactile props, decisive editorial rhythm.",
+      "tags": [
+        "collage",
+        "editorial",
+        "analog"
+      ],
+      "intent": "Make evidence feel handled and spatial",
+      "parameters": {
+        "profile": "profiles/documentary-collage.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use documentary collage when make evidence feel handled and spatial.",
+          "parameters": {
+            "profile": "profiles/documentary-collage.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.editorial-motion",
+      "name": "Editorial Motion",
+      "category": "style-preset",
+      "description": "Typographic and image-led movement structured around arguments and reading order.",
+      "tags": [
+        "editorial",
+        "type"
+      ],
+      "intent": "Emphasize a thesis and its supporting evidence",
+      "parameters": {
+        "profile": "profiles/editorial-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use editorial motion when emphasize a thesis and its supporting evidence.",
+          "parameters": {
+            "profile": "profiles/editorial-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.kinetic-typography",
+      "name": "Kinetic Typography",
+      "category": "style-preset",
+      "description": "Letterform movement carries voice, stress, pacing, and hierarchy.",
+      "tags": [
+        "type",
+        "language"
+      ],
+      "intent": "Make language itself the primary moving image",
+      "parameters": {
+        "profile": "profiles/kinetic-typography.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use kinetic typography when make language itself the primary moving image.",
+          "parameters": {
+            "profile": "profiles/kinetic-typography.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.cinematic-motion",
+      "name": "Cinematic Motion",
+      "category": "style-preset",
+      "description": "Lens, camera, light, depth, and edit continuity shape temporal attention.",
+      "tags": [
+        "camera",
+        "film"
+      ],
+      "intent": "Create cinematic space and emotional pace",
+      "parameters": {
+        "profile": "profiles/cinematic-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use cinematic motion when create cinematic space and emotional pace.",
+          "parameters": {
+            "profile": "profiles/cinematic-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.brand-motion",
+      "name": "Brand Motion",
+      "category": "style-preset",
+      "description": "A consistent motion grammar expresses identity across touchpoints.",
+      "tags": [
+        "brand",
+        "identity"
+      ],
+      "intent": "Build recognizable motion signatures",
+      "parameters": {
+        "profile": "profiles/brand-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use brand motion when build recognizable motion signatures.",
+          "parameters": {
+            "profile": "profiles/brand-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.product-motion",
+      "name": "Product Motion",
+      "category": "style-preset",
+      "description": "Feature and product actions are demonstrated through clear spatial causality.",
+      "tags": [
+        "product",
+        "demo"
+      ],
+      "intent": "Show product capability or interaction",
+      "parameters": {
+        "profile": "profiles/product-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use product motion when show product capability or interaction.",
+          "parameters": {
+            "profile": "profiles/product-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.ui-motion",
+      "name": "UI Motion",
+      "category": "style-preset",
+      "description": "State changes and feedback are brief, interruptible, and functionally legible.",
+      "tags": [
+        "interface",
+        "microinteraction"
+      ],
+      "intent": "Make interface state and consequence clear",
+      "parameters": {
+        "profile": "profiles/ui-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use ui motion when make interface state and consequence clear.",
+          "parameters": {
+            "profile": "profiles/ui-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.game-motion",
+      "name": "Game Motion",
+      "category": "style-preset",
+      "description": "Feedback, hitstop, movement, VFX, and HUD support play and threat readability.",
+      "tags": [
+        "game",
+        "feedback"
+      ],
+      "intent": "Communicate game state and feel",
+      "parameters": {
+        "profile": "profiles/game-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use game motion when communicate game state and feel.",
+          "parameters": {
+            "profile": "profiles/game-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.diegetic-hud",
+      "name": "Diegetic HUD",
+      "category": "style-preset",
+      "description": "Interface elements appear to belong to the world, scene, or instrument.",
+      "tags": [
+        "hud",
+        "diegetic"
+      ],
+      "intent": "Integrate information with fictional space",
+      "parameters": {
+        "profile": "profiles/diegetic-hud.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use diegetic hud when integrate information with fictional space.",
+          "parameters": {
+            "profile": "profiles/diegetic-hud.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.data-visualization-motion",
+      "name": "Data Visualization Motion",
+      "category": "style-preset",
+      "description": "Animated marks preserve data correspondence and make comparison auditable.",
+      "tags": [
+        "data",
+        "chart"
+      ],
+      "intent": "Reveal change without distorting the data",
+      "parameters": {
+        "profile": "profiles/data-visualization-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use data visualization motion when reveal change without distorting the data.",
+          "parameters": {
+            "profile": "profiles/data-visualization-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.explainer-motion",
+      "name": "Explainer Motion",
+      "category": "style-preset",
+      "description": "Clear visual models and paced transitions make abstract processes graspable.",
+      "tags": [
+        "education",
+        "diagram"
+      ],
+      "intent": "Teach a concept through visual causality",
+      "parameters": {
+        "profile": "profiles/explainer-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use explainer motion when teach a concept through visual causality.",
+          "parameters": {
+            "profile": "profiles/explainer-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.abstract-motion",
+      "name": "Abstract Motion",
+      "category": "style-preset",
+      "description": "Form, color, texture, and rhythm lead without requiring literal representation.",
+      "tags": [
+        "abstract",
+        "form"
+      ],
+      "intent": "Explore sensation or nonliteral structure",
+      "parameters": {
+        "profile": "profiles/abstract-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use abstract motion when explore sensation or nonliteral structure.",
+          "parameters": {
+            "profile": "profiles/abstract-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.analog-retro-motion",
+      "name": "Analog / Retro Motion",
+      "category": "style-preset",
+      "description": "Period-coded artifacts and timing evoke a specified capture or display medium.",
+      "tags": [
+        "retro",
+        "analog"
+      ],
+      "intent": "Reference a documented analog or retro language",
+      "parameters": {
+        "profile": "profiles/analog-retro-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use analog / retro motion when reference a documented analog or retro language.",
+          "parameters": {
+            "profile": "profiles/analog-retro-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.minimalist-motion",
+      "name": "Minimalist Motion",
+      "category": "style-preset",
+      "description": "A small set of deliberate changes makes timing and negative space prominent.",
+      "tags": [
+        "minimal",
+        "space"
+      ],
+      "intent": "Reduce competing signals around a clear idea",
+      "parameters": {
+        "profile": "profiles/minimalist-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use minimalist motion when reduce competing signals around a clear idea.",
+          "parameters": {
+            "profile": "profiles/minimalist-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "style.procedural-motion",
+      "name": "Procedural Motion",
+      "category": "style-preset",
+      "description": "Rules, seeds, and parameters produce structured variation over time.",
+      "tags": [
+        "procedural",
+        "system"
+      ],
+      "intent": "Generate repeatable movement or large families",
+      "parameters": {
+        "profile": "profiles/procedural-motion.md",
+        "blend": "combine only compatible grammar traits"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0,
+        "max": 0
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The selected profile fits audience, content, medium, and delivery."
+        ],
+        "avoid_when": [
+          "The look is being applied as a universal rule or copied without context."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Audit grammar, pacing, contrast, motion sensitivity, and profile-specific criteria in the referenced document."
+      ],
+      "examples": [
+        {
+          "description": "Use procedural motion when generate repeatable movement or large families.",
+          "parameters": {
+            "profile": "profiles/procedural-motion.md",
+            "blend": "combine only compatible grammar traits"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    }
+  ]
+}

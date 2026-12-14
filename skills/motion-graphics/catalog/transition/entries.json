@@ -1,0 +1,959 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 18,
+  "entries": [
+    {
+      "id": "transition.rack-focus-punch-in",
+      "name": "Rack-Focus Punch-In",
+      "category": "transition",
+      "description": "Jump to a closer scale while shifting focus toward the new subject.",
+      "tags": [
+        "focus",
+        "zoom",
+        "optical"
+      ],
+      "intent": "Reprioritize attention inside a related scene",
+      "parameters": {
+        "scale_ratio": [
+          1.5,
+          2.5
+        ],
+        "blur_px": [
+          0,
+          14
+        ],
+        "focus_pull_frames": [
+          6,
+          12
+        ]
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use rack-focus punch-in when reprioritize attention inside a related scene.",
+          "parameters": {
+            "scale_ratio": [
+              1.5,
+              2.5
+            ],
+            "blur_px": [
+              0,
+              14
+            ],
+            "focus_pull_frames": [
+              6,
+              12
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.rack-focus-blur-bridge",
+      "name": "Rack-Focus Blur Bridge",
+      "category": "transition",
+      "description": "Carry a focus loss through a cut, then recover focus on the new shot.",
+      "tags": [
+        "focus",
+        "blur",
+        "cut"
+      ],
+      "intent": "Conceal a cut while moving attention",
+      "parameters": {
+        "outgoing_blur_px": 14,
+        "incoming_blur_px": 14,
+        "paired": "recommended"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use rack-focus blur bridge when conceal a cut while moving attention.",
+          "parameters": {
+            "outgoing_blur_px": 14,
+            "incoming_blur_px": 14,
+            "paired": "recommended"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.whip-pan",
+      "name": "Whip-Pan",
+      "category": "transition",
+      "description": "Accelerate a pan across frame and land on the next visual anchor.",
+      "tags": [
+        "camera",
+        "whip",
+        "direction"
+      ],
+      "intent": "Transfer energy between spatially aligned scenes",
+      "parameters": {
+        "direction": "left|right|up|down",
+        "motion_blur": "directional"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use whip-pan when transfer energy between spatially aligned scenes.",
+          "parameters": {
+            "direction": "left|right|up|down",
+            "motion_blur": "directional"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.continuous-desk-pan",
+      "name": "Continuous Diagonal Desk Pan",
+      "category": "transition",
+      "description": "Move the virtual camera across a large flat-lay without cutting.",
+      "tags": [
+        "camera",
+        "flatlay",
+        "continuity"
+      ],
+      "intent": "Reveal connected objects in one spatial field",
+      "parameters": {
+        "overscan": "avoid edge exposure",
+        "path": "bezier"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use continuous diagonal desk pan when reveal connected objects in one spatial field.",
+          "parameters": {
+            "overscan": "avoid edge exposure",
+            "path": "bezier"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.camera-z-rotation-sweep",
+      "name": "Camera Z-Rotation Sweep",
+      "category": "transition",
+      "description": "Rotate and translate the frame toward a tilted visual anchor.",
+      "tags": [
+        "camera",
+        "roll",
+        "rotation"
+      ],
+      "intent": "Bridge compositional angles or reveal a page/object",
+      "parameters": {
+        "rotation_deg": 38,
+        "overscan": "required"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use camera z-rotation sweep when bridge compositional angles or reveal a page/object.",
+          "parameters": {
+            "rotation_deg": 38,
+            "overscan": "required"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.match-zoom-out",
+      "name": "Match Zoom-Out",
+      "category": "transition",
+      "description": "Shrink a full-frame image into a matched frame, screen, or object in the next scene.",
+      "tags": [
+        "match-cut",
+        "scale",
+        "continuity"
+      ],
+      "intent": "Reveal context while preserving subject identity",
+      "parameters": {
+        "anchor": "same image or subject",
+        "scale_match": "test"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use match zoom-out when reveal context while preserving subject identity.",
+          "parameters": {
+            "anchor": "same image or subject",
+            "scale_match": "test"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.exponential-zoom-dive",
+      "name": "Exponential Zoom Dive",
+      "category": "transition",
+      "description": "Accelerate scale toward a detail and cut at a motivated peak.",
+      "tags": [
+        "zoom",
+        "impact",
+        "transition"
+      ],
+      "intent": "Move from broad context into a detail or metaphor",
+      "parameters": {
+        "destination": "motivated visual detail",
+        "blur": "optional"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use exponential zoom dive when move from broad context into a detail or metaphor.",
+          "parameters": {
+            "destination": "motivated visual detail",
+            "blur": "optional"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.crumpled-paper-toss",
+      "name": "Crumpled Paper Toss",
+      "category": "transition",
+      "description": "Step a surface through folds, compact it, then move it into a receiving space.",
+      "tags": [
+        "paper",
+        "stop-motion",
+        "occlusion"
+      ],
+      "intent": "Represent rejection, compression, or discarded evidence",
+      "parameters": {
+        "states": 4,
+        "occlusion": "front/back masks"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use crumpled paper toss when represent rejection, compression, or discarded evidence.",
+          "parameters": {
+            "states": 4,
+            "occlusion": "front/back masks"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.torn-paper-expansion",
+      "name": "Torn-Paper Expansion",
+      "category": "transition",
+      "description": "Expand an irregular torn matte to uncover the next surface.",
+      "tags": [
+        "paper",
+        "matte",
+        "reveal"
+      ],
+      "intent": "Make a material tear reveal a new scene",
+      "parameters": {
+        "edge": "asymmetric",
+        "matte": "vector/raster"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use torn-paper expansion when make a material tear reveal a new scene.",
+          "parameters": {
+            "edge": "asymmetric",
+            "matte": "vector/raster"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.burnt-edge-reveal",
+      "name": "Burnt-Edge Reveal",
+      "category": "transition",
+      "description": "Grow a charred edge matte to expose the underlying image.",
+      "tags": [
+        "paper",
+        "edge",
+        "reveal"
+      ],
+      "intent": "Suggest archival decay or destructive transformation",
+      "parameters": {
+        "heat": "visual metaphor only",
+        "smoke": "optional"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use burnt-edge reveal when suggest archival decay or destructive transformation.",
+          "parameters": {
+            "heat": "visual metaphor only",
+            "smoke": "optional"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.brush-stroke-reveal",
+      "name": "Brush-Stroke Reveal",
+      "category": "transition",
+      "description": "Wipe a textured stroke matte across image or type.",
+      "tags": [
+        "mask",
+        "brush",
+        "type"
+      ],
+      "intent": "Make a reveal feel painted, written, or manually applied",
+      "parameters": {
+        "stroke_direction": "declared",
+        "matte_resolution": "delivery-aware"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use brush-stroke reveal when make a reveal feel painted, written, or manually applied.",
+          "parameters": {
+            "stroke_direction": "declared",
+            "matte_resolution": "delivery-aware"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.3d-page-flip",
+      "name": "3D Book Page Flip",
+      "category": "transition",
+      "description": "Rotate a plane around its binding axis with a moving crease shadow.",
+      "tags": [
+        "3d",
+        "page",
+        "rotation"
+      ],
+      "intent": "Move between documents, chapters, or dates",
+      "parameters": {
+        "pivot": "binding edge",
+        "shadow": "angle linked"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use 3d book page flip when move between documents, chapters, or dates.",
+          "parameters": {
+            "pivot": "binding edge",
+            "shadow": "angle linked"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.stop-motion-surface-swap",
+      "name": "Stop-Motion Surface Swap",
+      "category": "transition",
+      "description": "Change the material below a continuing foreground in discrete holds.",
+      "tags": [
+        "stop-motion",
+        "collage",
+        "surface"
+      ],
+      "intent": "Introduce handmade cadence or passage of time",
+      "parameters": {
+        "hold_rate": "profile-defined"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use stop-motion surface swap when introduce handmade cadence or passage of time.",
+          "parameters": {
+            "hold_rate": "profile-defined"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.match-position-dissolve",
+      "name": "Match-Position Cross-Dissolve",
+      "category": "transition",
+      "description": "Dissolve between images aligned on a shared subject or feature.",
+      "tags": [
+        "match-cut",
+        "dissolve",
+        "registration"
+      ],
+      "intent": "Transform a still into a related moving scene",
+      "parameters": {
+        "anchor_error_px": "measure at output resolution"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use match-position cross-dissolve when transform a still into a related moving scene.",
+          "parameters": {
+            "anchor_error_px": "measure at output resolution"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.anchor-locked-montage",
+      "name": "Anchor-Locked Montage",
+      "category": "transition",
+      "description": "Hold one subject stable while surrounding shots change at a chosen cadence.",
+      "tags": [
+        "montage",
+        "anchor",
+        "cadence"
+      ],
+      "intent": "Compress examples or variation around a constant",
+      "parameters": {
+        "anchor": "explicit subject",
+        "cut_interval_frames": "integer"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use anchor-locked montage when compress examples or variation around a constant.",
+          "parameters": {
+            "anchor": "explicit subject",
+            "cut_interval_frames": "integer"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.match-object-transfer",
+      "name": "Match Object Transfer",
+      "category": "transition",
+      "description": "Carry a recognizable object across a change of environment or scale.",
+      "tags": [
+        "match-cut",
+        "object",
+        "continuity"
+      ],
+      "intent": "Make continuity legible through a scene change",
+      "parameters": {
+        "identity": "shape, color, orientation",
+        "registration": "check"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use match object transfer when make continuity legible through a scene change.",
+          "parameters": {
+            "identity": "shape, color, orientation",
+            "registration": "check"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.halftone-print-in",
+      "name": "Halftone Print-In",
+      "category": "transition",
+      "description": "Begin with a coarse print-like representation, then resolve detail.",
+      "tags": [
+        "halftone",
+        "texture",
+        "archive"
+      ],
+      "intent": "Invoke print process or period-specific image making",
+      "parameters": {
+        "dot_pitch_px": "output-dependent",
+        "hold_frames": 3
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use halftone print-in when invoke print process or period-specific image making.",
+          "parameters": {
+            "dot_pitch_px": "output-dependent",
+            "hold_frames": 3
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "transition.hard-beat-breath",
+      "name": "Hard Beat Cut + Blank Breath",
+      "category": "transition",
+      "description": "Insert a brief empty frame or surface before a key visual beat.",
+      "tags": [
+        "cut",
+        "pause",
+        "editorial"
+      ],
+      "intent": "Create a deliberate pause or re-attention point",
+      "parameters": {
+        "blank_duration_frames": "musically or narratively set"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.55,
+        "max": 1.4
+      },
+      "requirements": [
+        "Source and destination media",
+        "A renderer supporting transforms and mattes"
+      ],
+      "suitability": {
+        "good_for": [
+          "Narrative, material, or spatial logic motivates the cut."
+        ],
+        "avoid_when": [
+          "A transition obscures cause, interrupts urgent information, or becomes a repeated default."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Review at least 4 consecutive rendered frames across the seam; check alpha, overscan, blur direction, and audio sync."
+      ],
+      "examples": [
+        {
+          "description": "Use hard beat cut + blank breath when create a deliberate pause or re-attention point.",
+          "parameters": {
+            "blank_duration_frames": "musically or narratively set"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    }
+  ]
+}

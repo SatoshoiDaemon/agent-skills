@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 9,
+  "entries": [
+    {
+      "id": "camera.pan",
+      "name": "Pan",
+      "category": "camera-motion",
+      "description": "Rotate the camera about its vertical axis while its position stays put.",
+      "tags": [
+        "rotation",
+        "camera"
+      ],
+      "intent": "Scan a horizontal field or follow a subject",
+      "parameters": {
+        "axis": "yaw",
+        "distinguish_from": "truck"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use pan when scan a horizontal field or follow a subject.",
+          "parameters": {
+            "axis": "yaw",
+            "distinguish_from": "truck"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.tilt",
+      "name": "Tilt",
+      "category": "camera-motion",
+      "description": "Rotate the camera about its horizontal axis.",
+      "tags": [
+        "rotation",
+        "camera"
+      ],
+      "intent": "Reveal height or follow vertical action",
+      "parameters": {
+        "axis": "pitch",
+        "distinguish_from": "crane"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use tilt when reveal height or follow vertical action.",
+          "parameters": {
+            "axis": "pitch",
+            "distinguish_from": "crane"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.dolly-tracking",
+      "name": "Dolly / Tracking Move",
+      "category": "camera-motion",
+      "description": "Translate the camera through space, changing perspective and parallax.",
+      "tags": [
+        "translation",
+        "parallax"
+      ],
+      "intent": "Move with a subject or create spatial depth",
+      "parameters": {
+        "path": "3D curve",
+        "lens": "document"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use dolly / tracking move when move with a subject or create spatial depth.",
+          "parameters": {
+            "path": "3D curve",
+            "lens": "document"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.optical-zoom",
+      "name": "Optical Zoom",
+      "category": "camera-motion",
+      "description": "Change focal length or field of view without translating the camera.",
+      "tags": [
+        "lens",
+        "scale"
+      ],
+      "intent": "Compress or expand perspective emphasis",
+      "parameters": {
+        "focal_length": "explicit"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use optical zoom when compress or expand perspective emphasis.",
+          "parameters": {
+            "focal_length": "explicit"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.crane-pedestal",
+      "name": "Crane / Pedestal",
+      "category": "camera-motion",
+      "description": "Translate camera vertically through the scene.",
+      "tags": [
+        "translation",
+        "height"
+      ],
+      "intent": "Reveal vertical layers and change viewpoint",
+      "parameters": {
+        "path": "vertical",
+        "parallax": "expected"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use crane / pedestal when reveal vertical layers and change viewpoint.",
+          "parameters": {
+            "path": "vertical",
+            "parallax": "expected"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.orbit",
+      "name": "Orbit",
+      "category": "camera-motion",
+      "description": "Move the camera around a subject while preserving a chosen target.",
+      "tags": [
+        "3d",
+        "orbit"
+      ],
+      "intent": "Expose volume and spatial relation",
+      "parameters": {
+        "target": "explicit",
+        "arc_degrees": "declared"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use orbit when expose volume and spatial relation.",
+          "parameters": {
+            "target": "explicit",
+            "arc_degrees": "declared"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.roll",
+      "name": "Roll",
+      "category": "camera-motion",
+      "description": "Rotate the camera around the view axis.",
+      "tags": [
+        "rotation",
+        "roll"
+      ],
+      "intent": "Create disorientation or align with a designed axis",
+      "parameters": {
+        "axis": "view"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use roll when create disorientation or align with a designed axis.",
+          "parameters": {
+            "axis": "view"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.rack-focus",
+      "name": "Rack Focus",
+      "category": "camera-motion",
+      "description": "Shift focus plane between depths without moving the camera.",
+      "tags": [
+        "focus",
+        "depth"
+      ],
+      "intent": "Redirect attention across depth",
+      "parameters": {
+        "focus_distance": "curve",
+        "aperture": "lens-specific"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use rack focus when redirect attention across depth.",
+          "parameters": {
+            "focus_distance": "curve",
+            "aperture": "lens-specific"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "camera.multiplane-parallax",
+      "name": "Multiplane 2.5D Parallax",
+      "category": "camera-motion",
+      "description": "Move separated depth layers at different rates to imply shallow volume.",
+      "tags": [
+        "2.5d",
+        "layers",
+        "parallax"
+      ],
+      "intent": "Add depth to layered illustration, collage, or maps",
+      "parameters": {
+        "depth_order": "explicit",
+        "disocclusion": "plan"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.3,
+        "typical": 1,
+        "max": 6
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Spatial relationships support camera motion."
+        ],
+        "avoid_when": [
+          "The movement changes meaning or perspective in a confusing way."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Verify framing at path extremes, parallax order, overscan, and motion readability."
+      ],
+      "examples": [
+        {
+          "description": "Use multiplane 2.5d parallax when add depth to layered illustration, collage, or maps.",
+          "parameters": {
+            "depth_order": "explicit",
+            "disocclusion": "plan"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    }
+  ]
+}

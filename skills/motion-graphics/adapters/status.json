@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "adapters": [
+    {"id": "python-timing", "name": "Frame-indexed timing and easing", "status": "implemented", "entrypoint": "scripts/timing.py", "verified": "unit tests"},
+    {"id": "ffmpeg-media", "name": "FFmpeg/FFprobe media analysis and export validation", "status": "implemented", "entrypoint": "scripts/media_tool.py", "verified": "integration tests when binaries are available"},
+    {"id": "opencv-optical-flow", "name": "Optional sampled dense optical-flow analysis", "status": "implemented; OpenCV runtime unavailable in this environment", "entrypoint": "scripts/media_tool.py --optical-flow", "verified": "actionable dependency-error test passed; positive flow integration test skipped because cv2 is not installed"},
+    {"id": "audio-synthesis", "name": "Procedural cue sheet to WAV", "status": "implemented", "entrypoint": "scripts/audio_tool.py", "verified": "unit and WAV integration tests"},
+    {"id": "procedural-imaging", "name": "Seeded texture and PNG generation", "status": "implemented", "entrypoint": "scripts/imaging_tool.py", "verified": "unit and PNG decode tests"},
+    {"id": "archive-fetcher", "name": "Internet Archive metadata search and explicit media download", "status": "implemented; network not required", "entrypoint": "scripts/archive_fetcher.py", "verified": "mocked API tests"},
+    {"id": "rembg-segmentation", "name": "Optional still/video segmentation adapter", "status": "implemented; optional dependencies and model unverified in base environment", "entrypoint": "scripts/imaging_tool.py cutout|roto-video", "verified": "capability/error-path tests"},
+    {"id": "css-waapi", "name": "CSS Animations and Web Animations API", "status": "reference only; no project adapter", "entrypoint": "adapters/css-waapi.md"},
+    {"id": "svg-canvas", "name": "SVG and Canvas", "status": "reference only; no project adapter", "entrypoint": "adapters/svg-canvas.md"},
+    {"id": "gsap-motion", "name": "GSAP and Motion", "status": "reference only; no project adapter", "entrypoint": "adapters/gsap-motion.md"},
+    {"id": "remotion", "name": "Remotion", "status": "reference only; no project adapter", "entrypoint": "adapters/remotion.md"},
+    {"id": "hyperframes", "name": "HyperFrames", "status": "reference only; no project adapter", "entrypoint": "adapters/hyperframes.md"},
+    {"id": "blender", "name": "Blender", "status": "reference only; no project adapter", "entrypoint": "adapters/blender.md"},
+    {"id": "lottie-rive", "name": "Lottie and Rive", "status": "reference only; no project adapter", "entrypoint": "adapters/lottie-rive.md"},
+    {"id": "after-effects", "name": "Adobe After Effects", "status": "reference only; no project adapter", "entrypoint": "adapters/after-effects.md"}
+  ]
+}

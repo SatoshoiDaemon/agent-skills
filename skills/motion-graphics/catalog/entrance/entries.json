@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 7,
+  "entries": [
+    {
+      "id": "entrance.rise-snap",
+      "name": "Rise Snap",
+      "category": "entrance",
+      "description": "Enter from below with a quick deceleration and a small scale settle",
+      "tags": [
+        "physical",
+        "cutout",
+        "overshoot"
+      ],
+      "intent": "Give a paper cutout or object a tactile upward arrival",
+      "parameters": {
+        "from_y": "outside frame",
+        "to_y": 0,
+        "scale": [
+          1.08,
+          1
+        ],
+        "ease": "easing.expo-out-snap"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.4,
+        "max": 0.9
+      },
+      "requirements": [
+        "Transform, mask, or discrete-state support in chosen renderer"
+      ],
+      "suitability": {
+        "good_for": [
+          "The object has a clear physical or semantic reason to enter."
+        ],
+        "avoid_when": [
+          "Reduced-motion or rapid task flow would make displacement disruptive."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect silhouette, anchor, overshoot, settle, and overlap at delivery size."
+      ],
+      "examples": [
+        {
+          "description": "Use rise snap when give a paper cutout or object a tactile upward arrival.",
+          "parameters": {
+            "from_y": "outside frame",
+            "to_y": 0,
+            "scale": [
+              1.08,
+              1
+            ],
+            "ease": "easing.expo-out-snap"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "entrance.heavy-drop-rebound",
+      "name": "Heavy Drop + Rebound",
+      "category": "entrance",
+      "description": "Fall under apparent gravity, compress or rebound, then settle",
+      "tags": [
+        "weight",
+        "impact",
+        "rebound"
+      ],
+      "intent": "Signal weight, consequence, or impact",
+      "parameters": {
+        "direction": "top-to-contact",
+        "rebound": "small, damped",
+        "contact_event": true
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.4,
+        "max": 0.9
+      },
+      "requirements": [
+        "Transform, mask, or discrete-state support in chosen renderer"
+      ],
+      "suitability": {
+        "good_for": [
+          "The object has a clear physical or semantic reason to enter."
+        ],
+        "avoid_when": [
+          "Reduced-motion or rapid task flow would make displacement disruptive."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect silhouette, anchor, overshoot, settle, and overlap at delivery size."
+      ],
+      "examples": [
+        {
+          "description": "Use heavy drop + rebound when signal weight, consequence, or impact.",
+          "parameters": {
+            "direction": "top-to-contact",
+            "rebound": "small, damped",
+            "contact_event": true
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "entrance.perspective-toss",
+      "name": "Perspective Toss",
+      "category": "entrance",
+      "description": "Rotate and translate a plane into alignment with perspective",
+      "tags": [
+        "3d",
+        "card",
+        "perspective"
+      ],
+      "intent": "Make a card, document, or panel feel handled in space",
+      "parameters": {
+        "rotation_x_deg": [
+          20,
+          0
+        ],
+        "rotation_y_deg": [
+          65,
+          0
+        ],
+        "scale": [
+          1.4,
+          1
+        ],
+        "parent_perspective": true
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.4,
+        "max": 0.9
+      },
+      "requirements": [
+        "Transform, mask, or discrete-state support in chosen renderer"
+      ],
+      "suitability": {
+        "good_for": [
+          "The object has a clear physical or semantic reason to enter."
+        ],
+        "avoid_when": [
+          "Reduced-motion or rapid task flow would make displacement disruptive."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect silhouette, anchor, overshoot, settle, and overlap at delivery size."
+      ],
+      "examples": [
+        {
+          "description": "Use perspective toss when make a card, document, or panel feel handled in space.",
+          "parameters": {
+            "rotation_x_deg": [
+              20,
+              0
+            ],
+            "rotation_y_deg": [
+              65,
+              0
+            ],
+            "scale": [
+              1.4,
+              1
+            ],
+            "parent_perspective": true
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "entrance.mask-reveal",
+      "name": "Brush / Mask Reveal",
+      "category": "entrance",
+      "description": "Reveal content through an animated matte that follows a material or drawing direction",
+      "tags": [
+        "mask",
+        "clip",
+        "reveal"
+      ],
+      "intent": "Connect reveal motion to a gesture, material, or reading order",
+      "parameters": {
+        "matte": "vector or raster alpha",
+        "direction": "declared"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.4,
+        "max": 0.9
+      },
+      "requirements": [
+        "Transform, mask, or discrete-state support in chosen renderer"
+      ],
+      "suitability": {
+        "good_for": [
+          "The object has a clear physical or semantic reason to enter."
+        ],
+        "avoid_when": [
+          "Reduced-motion or rapid task flow would make displacement disruptive."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect silhouette, anchor, overshoot, settle, and overlap at delivery size."
+      ],
+      "examples": [
+        {
+          "description": "Use brush / mask reveal when connect reveal motion to a gesture, material, or reading order.",
+          "parameters": {
+            "matte": "vector or raster alpha",
+            "direction": "declared"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "entrance.hand-follows-path",
+      "name": "Hand Follows Path",
+      "category": "entrance",
+      "description": "Move the drawing implement tip along a visible path while revealing its stroke",
+      "tags": [
+        "path",
+        "rotoscope",
+        "writing"
+      ],
+      "intent": "Show inscription, annotation, or authored cause",
+      "parameters": {
+        "progress_source": "single shared normalized parameter",
+        "tip_calibration": "required"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.4,
+        "max": 0.9
+      },
+      "requirements": [
+        "Transform, mask, or discrete-state support in chosen renderer"
+      ],
+      "suitability": {
+        "good_for": [
+          "The object has a clear physical or semantic reason to enter."
+        ],
+        "avoid_when": [
+          "Reduced-motion or rapid task flow would make displacement disruptive."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect silhouette, anchor, overshoot, settle, and overlap at delivery size."
+      ],
+      "examples": [
+        {
+          "description": "Use hand follows path when show inscription, annotation, or authored cause.",
+          "parameters": {
+            "progress_source": "single shared normalized parameter",
+            "tip_calibration": "required"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "entrance.stop-motion-swap",
+      "name": "Stop-Motion Surface Swap",
+      "category": "entrance",
+      "description": "Replace background surfaces discretely under smoothly moving foreground objects",
+      "tags": [
+        "stop-motion",
+        "texture",
+        "collage"
+      ],
+      "intent": "Suggest handcrafted collage, print, or stepped time",
+      "parameters": {
+        "hold_frames": "project-specific",
+        "foreground": "continuous"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.4,
+        "max": 0.9
+      },
+      "requirements": [
+        "Transform, mask, or discrete-state support in chosen renderer"
+      ],
+      "suitability": {
+        "good_for": [
+          "The object has a clear physical or semantic reason to enter."
+        ],
+        "avoid_when": [
+          "Reduced-motion or rapid task flow would make displacement disruptive."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect silhouette, anchor, overshoot, settle, and overlap at delivery size."
+      ],
+      "examples": [
+        {
+          "description": "Use stop-motion surface swap when suggest handcrafted collage, print, or stepped time.",
+          "parameters": {
+            "hold_frames": "project-specific",
+            "foreground": "continuous"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "entrance.stamp-pop",
+      "name": "Instant Print-In / Stamp Pop",
+      "category": "entrance",
+      "description": "Reveal on a discrete frame, then use a brief physical scale settle",
+      "tags": [
+        "stamp",
+        "steps",
+        "impact"
+      ],
+      "intent": "Make an editorial mark or impact emphatic",
+      "parameters": {
+        "visibility": "discrete",
+        "scale": [
+          1.5,
+          1
+        ],
+        "ease": "back-overshoot-pop"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.15,
+        "typical": 0.4,
+        "max": 0.9
+      },
+      "requirements": [
+        "Transform, mask, or discrete-state support in chosen renderer"
+      ],
+      "suitability": {
+        "good_for": [
+          "The object has a clear physical or semantic reason to enter."
+        ],
+        "avoid_when": [
+          "Reduced-motion or rapid task flow would make displacement disruptive."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect silhouette, anchor, overshoot, settle, and overlap at delivery size."
+      ],
+      "examples": [
+        {
+          "description": "Use instant print-in / stamp pop when make an editorial mark or impact emphatic.",
+          "parameters": {
+            "visibility": "discrete",
+            "scale": [
+              1.5,
+              1
+            ],
+            "ease": "back-overshoot-pop"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    }
+  ]
+}

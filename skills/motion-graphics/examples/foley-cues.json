@@ -1,0 +1,13 @@
+{
+  "schema": "motion-graphics.cue-sheet.v1",
+  "duration": 2.5,
+  "sample_rate": 48000,
+  "seed": 4021,
+  "events": [
+    {"id": "card-entry", "at": 0.35, "type": "whoosh", "duration": 0.42, "gain": 0.24},
+    {"id": "card-contact", "at": 0.74, "type": "thud", "duration": 0.3, "gain": 0.32},
+    {"id": "ink-mark", "at": 1.1, "type": "stamp-slam", "duration": 0.24, "gain": 0.28},
+    {"id": "paper-tail", "at": 1.22, "type": "paper-crinkle", "duration": 0.5, "gain": 0.1}
+  ],
+  "metadata": {"usage": "synthetic sound-design study, not recorded Foley"}
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "scene": {
+    "id": "invalid-dimension-type",
+    "width": "wide",
+    "height": 450,
+    "frame_rate": 30,
+    "duration_ms": 500
+  },
+  "elements": [],
+  "timeline": {
+    "duration_ms": 500,
+    "tracks": []
+  }
+}

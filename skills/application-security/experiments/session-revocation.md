@@ -1,0 +1,3 @@
+# Experiment: session revocation across instances
+
+Use synthetic user/device identities, short-lived local test credentials and two local service instances. Test logout, password reset, MFA removal, account suspension, refresh-token rotation, reuse detection, expiry, stale cache and identity-provider outage. Issue a session on instance A, revoke it, then replay against A/B and after a configured replica/cache delay. Assert protected operations deny and no data/side effect is returned. Record actual revocation latency, error behavior, replay telemetry and untested partitions. Do not use production tokens or claim a zero revocation window without evidence.

@@ -1,0 +1,33 @@
+{
+  "schema_id": "appsec.asvs-coverage/v1",
+  "assessment_id": "ASVS-SYNTHETIC-SELECTED",
+  "target": "one-local-synthetic-control-fixture",
+  "version": "5.0.0",
+  "level": 1,
+  "scope": [
+    "one selected sample control only; this is not the application's full ASVS denominator"
+  ],
+  "controls": [
+    {
+      "id": "v5.0.0-1.2.5",
+      "applicability": "applicable",
+      "status": "verified",
+      "evidence": [
+        {
+          "source": "synthetic local fixture",
+          "method": "illustrative control record schema example",
+          "observed_at": "2026-12-14T03:00:00Z",
+          "scope": "one selected sample control only; this is not the application's full ASVS denominator",
+          "result": "sample record has evidence fields",
+          "limitations": [
+            "Does not verify a real system control or establish full ASVS coverage."
+          ],
+          "valid_until": "2026-12-15T00:00:00Z",
+          "max_age_seconds": 86400,
+          "validity_basis": "Synthetic fixed-fixture assessment; regenerate timestamps and scope before any use."
+        }
+      ]
+    }
+  ],
+  "assessed_at": "2026-12-14T04:00:00Z"
+}

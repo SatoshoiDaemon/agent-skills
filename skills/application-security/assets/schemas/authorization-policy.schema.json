@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appsec.authorization-policy/v1",
+  "title": "Declarative authorization policy for local analysis",
+  "type": "object",
+  "required": ["schema_id", "policy_id", "tenant_model", "roles", "principals", "resources", "evaluations"],
+  "properties": {
+    "schema_id": {"const": "appsec.authorization-policy/v1"},
+    "policy_id": {"type": "string", "minLength": 1},
+    "tenant_model": {"enum": ["single", "multi"]},
+    "roles": {"type": "array", "items": {"$ref": "#/$defs/role"}},
+    "principals": {"type": "array", "items": {"$ref": "#/$defs/principal"}},
+    "resources": {"type": "array", "items": {"$ref": "#/$defs/resource"}},
+    "evaluations": {"type": "array", "items": {"$ref": "#/$defs/evaluation"}},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "role": {
+      "type": "object", "required": ["id", "inherits", "grants"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "inherits": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "grants": {"type": "array", "items": {"$ref": "#/$defs/grant"}},
+        "privileged": {"type": "boolean"}
+      }
+    },
+    "grant": {
+      "type": "object", "required": ["effect", "action", "resource_type", "tenant_scope"], "additionalProperties": false,
+      "properties": {
+        "effect": {"enum": ["allow", "deny"]},
+        "action": {"type": "string", "minLength": 1},
+        "resource_type": {"type": "string", "minLength": 1},
+        "tenant_scope": {"enum": ["same", "any", "owner", "public"]},
+        "properties": {"type": "array", "items": {"type": "string"}},
+        "delegation_id": {"type": ["string", "null"]}
+      }
+    },
+    "principal": {
+      "type": "object", "required": ["id", "role_ids"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "role_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "tenant_id": {"type": ["string", "null"]}, "principal_type": {"enum": ["human", "service", "workload", "agent", "anonymous"]}
+      }
+    },
+    "resource": {
+      "type": "object", "required": ["id", "type", "tenant_id", "public"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "type": {"type": "string", "minLength": 1},
+        "tenant_id": {"type": ["string", "null"]}, "owner_id": {"type": ["string", "null"]}, "public": {"type": "boolean"},
+        "properties": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evaluation": {
+      "type": "object", "required": ["id", "principal_id", "resource_id", "action", "expected"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "principal_id": {"$ref": "#/$defs/id"}, "resource_id": {"$ref": "#/$defs/id"},
+        "action": {"type": "string", "minLength": 1}, "property": {"type": "string"}, "expected": {"type": "boolean"}
+      }
+    }
+  }
+}

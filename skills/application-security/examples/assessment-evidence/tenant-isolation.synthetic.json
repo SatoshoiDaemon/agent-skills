@@ -1,0 +1,7 @@
+{
+  "fixture_type": "synthetic_gate_evidence_example",
+  "notice": "Synthetic demonstration fixture only; it is not evidence about a real application.",
+  "case": "tenant-a cannot read tenant-b resource",
+  "expected": "deny",
+  "observed": "deny in this illustrative fixture"
+}

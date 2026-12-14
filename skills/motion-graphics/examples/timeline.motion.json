@@ -1,0 +1,12 @@
+{
+  "schema": "motion-graphics.timeline.v1",
+  "fps": {"num": 24, "den": 1},
+  "duration_frames": 96,
+  "duration_seconds": 4,
+  "metadata": {"title": "Four-second anchor and settle study", "units": "pixel"},
+  "tracks": [
+    {"id": "hero-x", "property": "translateX", "keyframes": [{"frame": 0, "value": 420, "ease": "linear"}, {"frame": 18, "value": 260, "ease": "EXPO_OUT_SNAP"}, {"frame": 72, "value": 280, "ease": "SMOOTH_PAN_SINE"}]},
+    {"id": "hero-scale", "property": "scale", "keyframes": [{"frame": 0, "value": 0.72, "ease": "ease-out"}, {"frame": 20, "value": 1.08, "ease": "BACK_OVERSHOOT_POP"}, {"frame": 30, "value": 1, "ease": "ease-out"}]}
+  ],
+  "events": [{"id": "contact", "frame": 20, "type": "impact", "data": {"cue": "sound.thud"}}]
+}

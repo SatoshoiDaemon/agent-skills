@@ -1,0 +1,128 @@
+{
+  "schema_id": "appsec.assessment/v1",
+  "target": "synthetic-local-fixture",
+  "target_revision": "synthetic-revision-1",
+  "scope": [
+    "one synthetic policy unit test only",
+    "one local synthetic policy model"
+  ],
+  "assessed_at": "2026-12-14T04:00:00Z",
+  "baseline": {
+    "registry_version": "1.0.0",
+    "selection_rationale": "The fixture is limited to the tenant-isolation invariant and its directly linked local negative test.",
+    "items": [
+      {
+        "id": "ASR-INV-010",
+        "applicability": "applicable",
+        "rationale": "This synthetic scenario explicitly models a multi-tenant resource access boundary.",
+        "check_ids": [
+          "tenant-isolation"
+        ]
+      }
+    ]
+  },
+  "evidence_complete": true,
+  "required_checks": [
+    {
+      "id": "tenant-isolation",
+      "status": "verified",
+      "evidence": [
+        {
+          "artifact": {
+            "path": "assessment-evidence/tenant-isolation.synthetic.json",
+            "sha256": "82205a28b27b5bd10d4819f013dd3206af09f03be9d675dc99621d44ac9a781e"
+          },
+          "source": "Synthetic local fixture artifact",
+          "method": "Illustrative cross-tenant negative-case record",
+          "observed_at": "2026-12-14T03:00:00Z",
+          "validity_basis": "Valid only for the synthetic fixture revision; invalidate when the fixture or policy changes.",
+          "scope": "one synthetic policy unit test only",
+          "result": "The fixture records a deny outcome for a tenant-A principal requesting a tenant-B resource.",
+          "limitations": [
+            "Synthetic demonstration only; no real application, runtime, or deployment was evaluated."
+          ],
+          "sanitized": true,
+          "valid_until": "2026-12-15T00:00:00Z",
+          "max_age_seconds": 86400
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "schema_id": "appsec.finding/v1",
+      "id": "FINDING-SYNTHETIC-CROSS-TENANT",
+      "title": "Synthetic cross-tenant read was permitted",
+      "description": "A local fixture policy granted a synthetic tenant-A principal access to a tenant-B document.",
+      "classification": "confirmed_vulnerability",
+      "severity": "high",
+      "confidence": "high",
+      "verification_state": "verified",
+      "component": "synthetic-policy-fixture",
+      "location": {
+        "path": "labs/authorization-policy.insecure.json",
+        "line": null,
+        "symbol": null,
+        "uri": null
+      },
+      "cwe": [
+        "CWE-639"
+      ],
+      "cve": [],
+      "asvs_references": [],
+      "requirement_ids": [
+        "ASR-INV-010"
+      ],
+      "invariant_ids": [
+        "INV-10"
+      ],
+      "security_condition_codes": [
+        "tenant_isolation_failure"
+      ],
+      "evidence": [
+        {
+          "kind": "local_test",
+          "artifact": {
+            "path": "assessment-evidence/tenant-isolation-failure.synthetic.json",
+            "sha256": "681e4e936a0ea647c0bb6af2ad93cb707765fd63e9c8335ccf973ad9c62f062e"
+          },
+          "source": "Synthetic local fixture artifact",
+          "method": "Run analyzer against synthetic policy and expected-deny matrix",
+          "observed_at": "2026-12-14T03:00:00Z",
+          "scope": "one local synthetic policy model",
+          "result": "This separate synthetic failure fixture records a cross-tenant allow outcome; it is not evidence about a real application.",
+          "limitations": [
+            "Example-only content; not evidence about a real application."
+          ],
+          "sanitized": true,
+          "valid_until": "2026-12-15T00:00:00Z",
+          "max_age_seconds": 86400,
+          "validity_basis": "Bound to the synthetic fixture revision; invalidate when the fixture or policy changes."
+        }
+      ],
+      "root_cause": "A broad any-tenant grant was applied to a tenant user role.",
+      "impact": "The fixture exposes a synthetic resource across tenant boundaries.",
+      "conditions": [
+        "Policy grant uses tenant_scope any."
+      ],
+      "reach": "Only the local fixture model is evaluated.",
+      "remediation": "Restrict tenant users to same-tenant resources and add a negative regression case.",
+      "compensating_controls": [],
+      "residual_risk": "None claimed outside this isolated fixture.",
+      "fix_state": "open",
+      "regression_tests": [
+        "Cross-tenant read denied"
+      ],
+      "references": [
+        "CWE-639"
+      ],
+      "dates": {
+        "first_observed": "2026-12-14T12:00:00Z",
+        "last_verified": "2026-12-14T12:00:00Z",
+        "fixed_at": null
+      }
+    }
+  ],
+  "exceptions": [],
+  "assessment_id": "ASSESSMENT-LOCAL-FAIL"
+}

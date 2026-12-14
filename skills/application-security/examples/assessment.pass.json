@@ -1,0 +1,54 @@
+{
+  "schema_id": "appsec.assessment/v1",
+  "target": "synthetic-local-fixture",
+  "target_revision": "synthetic-revision-1",
+  "scope": [
+    "one synthetic policy unit test only",
+    "one local synthetic policy model"
+  ],
+  "assessed_at": "2026-12-14T04:00:00Z",
+  "baseline": {
+    "registry_version": "1.0.0",
+    "selection_rationale": "The fixture is limited to the tenant-isolation invariant and its directly linked local negative test.",
+    "items": [
+      {
+        "id": "ASR-INV-010",
+        "applicability": "applicable",
+        "rationale": "This synthetic scenario explicitly models a multi-tenant resource access boundary.",
+        "check_ids": [
+          "tenant-isolation"
+        ]
+      }
+    ]
+  },
+  "evidence_complete": true,
+  "required_checks": [
+    {
+      "id": "tenant-isolation",
+      "status": "verified",
+      "evidence": [
+        {
+          "artifact": {
+            "path": "assessment-evidence/tenant-isolation.synthetic.json",
+            "sha256": "82205a28b27b5bd10d4819f013dd3206af09f03be9d675dc99621d44ac9a781e"
+          },
+          "source": "Synthetic local fixture artifact",
+          "method": "Illustrative cross-tenant negative-case record",
+          "observed_at": "2026-12-14T03:00:00Z",
+          "validity_basis": "Valid only for the synthetic fixture revision; invalidate when the fixture or policy changes.",
+          "scope": "one synthetic policy unit test only",
+          "result": "The fixture records a deny outcome for a tenant-A principal requesting a tenant-B resource.",
+          "limitations": [
+            "Synthetic demonstration only; no real application, runtime, or deployment was evaluated."
+          ],
+          "sanitized": true,
+          "valid_until": "2026-12-15T00:00:00Z",
+          "max_age_seconds": 86400
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "exceptions": [],
+  "assessment_id": "ASSESSMENT-LOCAL-PASS"
+}

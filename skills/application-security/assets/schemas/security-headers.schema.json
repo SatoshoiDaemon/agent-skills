@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appsec.security-headers/v1",
+  "title": "Declared HTTP security headers and context",
+  "type": "object",
+  "required": ["schema_id", "profile", "context", "headers"],
+  "properties": {
+    "schema_id": {"const": "appsec.security-headers/v1"},
+    "profile": {"enum": ["browser", "api", "static", "embedded", "mobile-backend"]},
+    "context": {"type": "object", "required": ["https", "embedded"], "properties": {"https": {"type": "boolean"}, "embedded": {"type": "boolean"}, "cross_origin_isolation": {"type": "boolean"}, "client_types": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "headers": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

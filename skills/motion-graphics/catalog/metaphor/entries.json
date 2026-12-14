@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 9,
+  "entries": [
+    {
+      "id": "metaphor.hidden-mechanism",
+      "name": "Hidden Mechanism",
+      "category": "metaphor",
+      "description": "A cover opens, layers separate, or a cutaway reveals an internal relation.",
+      "tags": [
+        "reveal",
+        "mechanism"
+      ],
+      "intent": "Explain concealed process or cause",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use hidden mechanism when explain concealed process or cause.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.passage-of-time",
+      "name": "Passage of Time",
+      "category": "metaphor",
+      "description": "Transform dates, pages, shadows, counters, or repeated states.",
+      "tags": [
+        "time",
+        "transformation"
+      ],
+      "intent": "Make elapsed time or historical change visible",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use passage of time when make elapsed time or historical change visible.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.rejection",
+      "name": "Rejection",
+      "category": "metaphor",
+      "description": "A document is crossed out, folded, torn, or physically removed.",
+      "tags": [
+        "editorial",
+        "paper"
+      ],
+      "intent": "Represent refusal or discarded proposal",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use rejection when represent refusal or discarded proposal.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.growth-of-scale",
+      "name": "Growth of Scale",
+      "category": "metaphor",
+      "description": "Repeat and expand a unit while camera context changes.",
+      "tags": [
+        "scale",
+        "data"
+      ],
+      "intent": "Show accumulation or scale change",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use growth of scale when show accumulation or scale change.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.network-connection",
+      "name": "Network Connection",
+      "category": "metaphor",
+      "description": "Draw or reveal links between geographically or conceptually distinct nodes.",
+      "tags": [
+        "diagram",
+        "relation"
+      ],
+      "intent": "Explain relation or propagation",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use network connection when explain relation or propagation.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.translation-between-worlds",
+      "name": "Translation Between Worlds",
+      "category": "metaphor",
+      "description": "Carry a recognizable object across a change of medium or era.",
+      "tags": [
+        "match-cut",
+        "continuity"
+      ],
+      "intent": "Connect context while preserving identity",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use translation between worlds when connect context while preserving identity.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.attention-hidden",
+      "name": "Overlooked Signal",
+      "category": "metaphor",
+      "description": "Use occlusion, focus, or hierarchy to reveal a missed detail.",
+      "tags": [
+        "attention",
+        "reveal"
+      ],
+      "intent": "Direct attention to something previously unnoticed",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use overlooked signal when direct attention to something previously unnoticed.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.cause-and-effect",
+      "name": "Cause and Effect",
+      "category": "metaphor",
+      "description": "Animate an initiating action and a visible, temporally linked consequence.",
+      "tags": [
+        "causality",
+        "physics"
+      ],
+      "intent": "Make causal order legible",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use cause and effect when make causal order legible.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "metaphor.fragile-balance",
+      "name": "Fragile Balance",
+      "category": "metaphor",
+      "description": "Use counterweights or constrained oscillation to show tension or equilibrium.",
+      "tags": [
+        "balance",
+        "tension"
+      ],
+      "intent": "Represent negotiated stability or risk",
+      "parameters": {
+        "literalness": "choose from direct to abstract",
+        "culture_check": "required for symbolic reading"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.5,
+        "typical": 3,
+        "max": 12
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "The audience can infer the relationship with the available context."
+        ],
+        "avoid_when": [
+          "Metaphor substitutes for evidence or relies on untested cultural assumptions."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "State the intended inference; inspect whether the visual causality supports it."
+      ],
+      "examples": [
+        {
+          "description": "Use fragile balance when represent negotiated stability or risk.",
+          "parameters": {
+            "literalness": "choose from direct to abstract",
+            "culture_check": "required for symbolic reading"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    }
+  ]
+}

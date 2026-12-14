@@ -1,0 +1,6 @@
+{
+  "schema_id": "appsec.csp-config/v1",
+  "policy": "default-src 'self'; script-src 'self' 'nonce-synthetic-only'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+  "report_only": false,
+  "context": {"browser": true, "embedded": false}
+}

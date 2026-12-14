@@ -1,0 +1,3 @@
+# Synthetic inventory only. This file must never be installed.
+fixture-only==0.0.0
+unbounded-demo

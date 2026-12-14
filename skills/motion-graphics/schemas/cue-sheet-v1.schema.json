@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motion-graphics:cue-sheet-v1",
+  "title": "Procedural audio cue sheet v1",
+  "type": "object",
+  "required": ["schema", "duration", "events"],
+  "properties": {
+    "schema": {"const": "motion-graphics.cue-sheet.v1"},
+    "duration": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
+    "sample_rate": {"type": "integer", "minimum": 8000, "maximum": 192000},
+    "seed": {"type": "integer"},
+    "underscore": {"type": "boolean"},
+    "bpm": {"type": "number", "exclusiveMinimum": 0, "maximum": 400},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "metadata": {"type": "object"}
+  },
+  "$defs": {
+    "event": {"type": "object", "required": ["id", "at", "type"], "properties": {"id": {"type": "string", "minLength": 1}, "at": {"type": "number", "minimum": 0}, "type": {"type": "string"}, "duration": {"type": "number", "exclusiveMinimum": 0, "maximum": 10}, "gain": {"type": "number", "minimum": 0, "maximum": 4}, "seed": {"type": "integer"}, "frequency_hz": {"type": "number", "exclusiveMinimum": 0}, "parameters": {"type": "object"}}, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

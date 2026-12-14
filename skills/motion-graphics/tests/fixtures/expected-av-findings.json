@@ -1,0 +1,11 @@
+{
+  "description": "Expected broad properties of generate_av_fixture.py output; timestamps allow codec/timebase tolerance.",
+  "width": 160,
+  "height": 90,
+  "fps": 24,
+  "duration_seconds": 2.25,
+  "scene_changes_min": 2,
+  "black_interval_duration_seconds_min": 0.65,
+  "adjacent_exact_duplicates_min": 40,
+  "audio_streams_min": 1
+}

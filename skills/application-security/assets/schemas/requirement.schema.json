@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appsec.requirement/v1",
+  "title": "Application security requirement record",
+  "type": "object",
+  "required": ["id", "title", "normative_level", "statement", "description", "applicability", "rationale", "threat_model_related", "scope", "verification", "normative_references", "exception_conditions", "source_document"],
+  "properties": {
+    "id": {"type":"string","pattern":"^ASR-[A-Z]+-[0-9]{3}$"},
+    "title": {"type":"string","minLength":1},
+    "normative_level": {"enum":["MUST","MUST NOT","SHOULD","SHOULD NOT","MAY"]},
+    "statement": {"type":"string","minLength":1},
+    "description": {"type":"string","minLength":1},
+    "applicability": {"type":"string","minLength":1},
+    "rationale": {"type":"string","minLength":1},
+    "threat_model_related": {"type":"array","items":{"type":"string"},"minItems":1,"uniqueItems":true},
+    "scope": {"type":"string","minLength":1},
+    "verification": {"type":"object","required":["methods","evidence"],"properties":{"methods":{"type":"array","items":{"type":"string"},"minItems":1},"evidence":{"type":"array","items":{"type":"string"},"minItems":1}},"additionalProperties":false},
+    "normative_references": {"type":"array","items":{"type":"string","minLength":1},"minItems":1},
+    "exception_conditions": {"type":"string","minLength":1},
+    "source_document": {"type":"string","minLength":1}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,797 @@
+{
+  "schema_id": "appsec.pattern-catalog/v1",
+  "version": "1.0.0",
+  "updated": "2026-12-14",
+  "entries": [
+    {
+      "id": "PAT-AUTHZ-001",
+      "kind": "pattern",
+      "title": "Authorization at the resource operation",
+      "context": "Any protected read, write, export, job, callback or administrative action.",
+      "problem": "Authentication, route middleware or a prior check may not authorize the selected object, property or current state.",
+      "threat_model": "BOLA/IDOR, BFLA, property disclosure, cross-tenant access, stale grants and confused deputy.",
+      "solution": "At the final resource owner, bind principal, action, canonical resource, tenant, fields and current policy. Deny on unknown state or decision failure; make state change and authorization-relevant preconditions atomic where required.",
+      "example": "`authorize(principal, action, resource_id, tenant_from_identity)` followed by a conditional update whose predicate includes the authorized tenant and version.",
+      "benefits": [
+        "Makes complete mediation explicit",
+        "Keeps policy close to protected data",
+        "Supports negative test generation"
+      ],
+      "limitations": [
+        "Can duplicate policy across services if contracts are unclear",
+        "Remote policy dependencies add availability and consistency trade-offs"
+      ],
+      "trade_offs": "Centralized policy decisions improve consistency but may add latency/outage risk; local evaluation improves resilience but needs versioning and revocation bounds.",
+      "requirement_ids": [
+        "ASR-INV-003",
+        "ASR-AZ-001",
+        "ASR-AZ-002",
+        "ASR-API-003"
+      ],
+      "verification": [
+        "Other-user and cross-tenant tests",
+        "Revocation and cache freshness tests",
+        "Trace every alternate path to the resource owner"
+      ],
+      "references": [
+        "OWASP ASVS 5.0.0",
+        "OWASP API Security Top 10 2023 API1/API5"
+      ]
+    },
+    {
+      "id": "PAT-DATA-001",
+      "kind": "pattern",
+      "title": "Tenant-aware data access",
+      "context": "Shared multi-tenant storage, queues, search, caches, exports and object storage.",
+      "problem": "Secondary operations can omit tenant predicates or reuse an unscoped cache/object key.",
+      "threat_model": "Cross-tenant disclosure, mutation, inference or background-job confused deputy.",
+      "solution": "Derive tenant context from authenticated server-side identity, thread it through every query and work item, enforce isolation at the database/object boundary where suitable, and scope cache keys and exports. Treat any global path as explicit, separately authorized and audited.",
+      "example": "A repository method requires a non-null tenant context and performs `WHERE tenant_id = :trusted_tenant AND id = :id`; tests execute under the actual application database role.",
+      "benefits": [
+        "Reduces accidental missing predicates",
+        "Supports non-interference testing",
+        "Aligns synchronous and asynchronous work"
+      ],
+      "limitations": [
+        "RLS can be bypassed by privileged DB roles or incorrect session context",
+        "Tenant-aware cache keys alone do not validate resource authorization"
+      ],
+      "trade_offs": "Database enforcement, application checks and service-level boundaries should be layered according to threat and operational failure modes.",
+      "requirement_ids": [
+        "ASR-INV-010",
+        "ASR-DATA-003",
+        "ASR-DATA-004"
+      ],
+      "verification": [
+        "Cross-tenant property tests",
+        "RLS effective-role tests",
+        "Queue, cache, search and export substitution tests"
+      ],
+      "references": [
+        "OWASP ASVS 5.0.0",
+        "CWE-639",
+        "OWASP API Security Top 10 2023"
+      ]
+    },
+    {
+      "id": "PAT-INPUT-001",
+      "kind": "pattern",
+      "title": "Parameterized query and structured sink",
+      "context": "Database, directory, command, template and serialization boundaries.",
+      "problem": "String composition lets untrusted values alter executable grammar.",
+      "threat_model": "Injection and parser confusion.",
+      "solution": "Use an API that separates data from syntax; allowlist any identifier or operator that cannot be parameter-bound. Keep validation, authorization and resource limits as independent checks.",
+      "example": "Bind a synthetic search value as a query parameter; select sort columns from a closed server-side enum.",
+      "benefits": [
+        "Reduces syntax/data confusion",
+        "Makes many injection variants inert"
+      ],
+      "limitations": [
+        "Parameters cannot represent every identifier or operator",
+        "A safe query can still omit tenant or object authorization"
+      ],
+      "trade_offs": "Dynamic features require a constrained grammar and explicit capability model rather than unrestricted input.",
+      "requirement_ids": [
+        "ASR-IN-001",
+        "ASR-IN-002"
+      ],
+      "verification": [
+        "Inspect final query API and generated query",
+        "Run inert metacharacter and negative authorization cases"
+      ],
+      "references": [
+        "OWASP ASVS 5.0.0",
+        "CWE-89",
+        "OWASP Injection Prevention Cheat Sheet"
+      ]
+    },
+    {
+      "id": "PAT-WEB-001",
+      "kind": "pattern",
+      "title": "Context-aware rendering and safe DOM",
+      "context": "Server-rendered and browser-rendered untrusted content.",
+      "problem": "Encoding for the wrong output context or unsafe DOM APIs allow data to execute.",
+      "threat_model": "Stored/reflected/DOM XSS, third-party content and script injection.",
+      "solution": "Preserve data as data, use framework-safe text APIs, encode for the final context and sanitize intended rich HTML with a maintained allowlist sanitizer. Use CSP/Trusted Types as additional layers after compatibility review.",
+      "example": "Render a synthetic string with `<` characters through a text node; verify no parser-created element or script side effect.",
+      "benefits": [
+        "Reduces direct execution sinks",
+        "Makes trust transitions testable"
+      ],
+      "limitations": [
+        "Framework escape hatches and hydration can change behavior",
+        "Sanitizer policy can break product markup or miss new parser features"
+      ],
+      "trade_offs": "Rich content flexibility must be balanced against an explicit safe grammar; no single CSP is universal.",
+      "requirement_ids": [
+        "ASR-WEB-003",
+        "ASR-IN-002"
+      ],
+      "verification": [
+        "Test HTML/attribute/URL/DOM contexts separately",
+        "Review effective CSP and actual browser output"
+      ],
+      "references": [
+        "OWASP ASVS 5.0.0",
+        "CWE-79",
+        "OWASP XSS Prevention Cheat Sheet"
+      ]
+    },
+    {
+      "id": "PAT-SESSION-001",
+      "kind": "pattern",
+      "title": "Explicit session lifecycle",
+      "context": "Browser sessions, access/refresh tokens, passkey/MFA step-up and account recovery.",
+      "problem": "Long-lived or reusable bearer authority survives logout, credential changes, revocation or account compromise.",
+      "threat_model": "Session fixation, theft, replay, downgrade and stale authorization.",
+      "solution": "Bind session/token to intended issuer, audience, principal, purpose and expiry; rotate after authentication/privilege change; use server-side revocation or bounded freshness; detect refresh-token reuse; invalidate relevant sessions after recovery or account suspension.",
+      "example": "A one-time synthetic refresh token is atomically consumed and rotates; reusing the old value revokes the token family and emits a sanitized event.",
+      "benefits": [
+        "Makes authority duration and revocation visible",
+        "Supports device/user session inventory"
+      ],
+      "limitations": [
+        "Revocation state adds storage/consistency cost",
+        "Stateless tokens have delayed revocation unless constrained"
+      ],
+      "trade_offs": "Choose server-side, stateless or hybrid sessions based on revocation latency, scale, failure mode and data minimization; JWT is optional, not universal.",
+      "requirement_ids": [
+        "ASR-SESSION-001",
+        "ASR-SESSION-002",
+        "ASR-SESSION-003"
+      ],
+      "verification": [
+        "Concurrent refresh/reuse test",
+        "Expiry and logout test",
+        "Cross-instance revocation propagation"
+      ],
+      "references": [
+        "RFC 9700",
+        "RFC 7519",
+        "RFC 8725",
+        "OWASP ASVS 5.0.0"
+      ]
+    },
+    {
+      "id": "PAT-CRYPTO-001",
+      "kind": "pattern",
+      "title": "Envelope encryption with managed key lifecycle",
+      "context": "Sensitive data at rest where application-level/key separation has a documented threat benefit.",
+      "problem": "One shared application key or database key creates a broad, hard-to-rotate trust boundary.",
+      "threat_model": "Database disclosure, key theft, insider misuse, backup exposure and key loss.",
+      "solution": "Use a vetted AEAD library with per-record/data-encryption keys wrapped by an appropriately protected key-encryption key; bind record identity, tenant and schema version as associated data where supported. Track owner, purpose, access, rotation, backup, recovery and compromise response.",
+      "example": "A local synthetic ciphertext test rejects one-bit mutation and tenant/record AAD substitution; no real key appears in fixture.",
+      "benefits": [
+        "Separates data and key access",
+        "Allows key rotation and granular blast-radius choices"
+      ],
+      "limitations": [
+        "More operational states and failure modes",
+        "Encryption does not replace authorization or reduce exposure in plaintext runtime"
+      ],
+      "trade_offs": "Select KMS/HSM/platform storage only if its access, availability and operator controls improve the actual threat model.",
+      "requirement_ids": [
+        "ASR-INV-012",
+        "ASR-CRYPTO-002",
+        "ASR-CRYPTO-003"
+      ],
+      "verification": [
+        "Tamper/AAD tests",
+        "Rotation and backup restore exercise",
+        "Least-privilege key policy review"
+      ],
+      "references": [
+        "NIST SP 800-57 Part 1 Rev. 5",
+        "OWASP ASVS 5.0.0 V11",
+        "OWASP Key Management Cheat Sheet"
+      ]
+    },
+    {
+      "id": "PAT-SECRETS-001",
+      "kind": "pattern",
+      "title": "Short-lived workload credentials",
+      "context": "Service-to-service, build and deployment identities.",
+      "problem": "Static shared credentials persist after workload compromise or ownership changes.",
+      "threat_model": "Credential theft, lateral movement, orphaned service account and environment crossover.",
+      "solution": "Prefer an authenticated workload identity bound to a narrowly scoped audience, operation, environment and expiry, with a tested revocation/rotation path. Keep workload identity separate from human identity and avoid injecting it into client artifacts.",
+      "example": "A test workload obtains a synthetic short-lived credential for one API operation; a wrong audience and expired identity are denied.",
+      "benefits": [
+        "Reduces credential lifetime and distribution",
+        "Improves per-workload attribution"
+      ],
+      "limitations": [
+        "Issuance dependency and platform configuration become part of the boundary",
+        "Short lifetime does not constrain an overprivileged role"
+      ],
+      "trade_offs": "Use only when the platform's issuance and recovery properties are understood; a vault or identity token is not inherently least privilege.",
+      "requirement_ids": [
+        "ASR-SECR-001",
+        "ASR-SECRET-002",
+        "ASR-INV-002"
+      ],
+      "verification": [
+        "Audience and scope denial tests",
+        "Expiry/revocation exercise",
+        "Consumer inventory review"
+      ],
+      "references": [
+        "NIST SSDF SP 800-218",
+        "CISA Secure by Design",
+        "OWASP Secrets Management Cheat Sheet"
+      ]
+    },
+    {
+      "id": "PAT-API-001",
+      "kind": "pattern",
+      "title": "Signed and replay-bounded webhook handling",
+      "context": "Inbound provider webhooks that can trigger state changes.",
+      "problem": "An unauthenticated, forged, replayed or reordered event can cause unauthorized or duplicate effects.",
+      "threat_model": "Spoofing, tampering, replay, duplicate delivery and confused event source.",
+      "solution": "Follow the provider's exact signature construction over raw request bytes; validate key, timestamp/freshness and expected event type; deduplicate with durable idempotency; authorize affected resource independently; commit durable processing before acknowledgement semantics require it.",
+      "example": "Use synthetic key material and raw event bytes in local tests; change one byte and replay a valid event identifier.",
+      "benefits": [
+        "Authenticates event integrity and source under a known key",
+        "Makes retries and duplicates explicit"
+      ],
+      "limitations": [
+        "Provider signing does not guarantee event order, current ownership or authorized target mapping",
+        "Key rotation and clock policy require operations"
+      ],
+      "trade_offs": "Dedup retention and strict freshness affect retries; select based on provider delivery guarantees and business invariants.",
+      "requirement_ids": [
+        "ASR-API-002",
+        "ASR-DIST-004",
+        "ASR-ABUSE-003"
+      ],
+      "verification": [
+        "Tamper, replay, duplicate and old-key tests",
+        "Cross-tenant target substitution test"
+      ],
+      "references": [
+        "RFC 9421 where applicable",
+        "OWASP ASVS 5.0.0",
+        "Provider's official webhook security documentation"
+      ]
+    },
+    {
+      "id": "PAT-LOG-001",
+      "kind": "pattern",
+      "title": "Structured security events with data minimization",
+      "context": "Authentication, authorization, privilege changes, secret access and incident response.",
+      "problem": "Unstructured logs may omit attribution or expose credentials and personal data.",
+      "threat_model": "Repudiation, incident-response delay, log injection and sensitive-data disclosure.",
+      "solution": "Emit typed, bounded event fields for principal/resource/action/result/reason/correlation and time; sanitize untrusted text; exclude credentials and unnecessary payloads; restrict access and retention; test redaction before formatting.",
+      "example": "Log a synthetic denied authorization with opaque principal/resource IDs and a reason code; assert the token canary never appears.",
+      "benefits": [
+        "Supports investigation and consistent analytics",
+        "Reduces accidental secret collection"
+      ],
+      "limitations": [
+        "Logs are not proof that the event occurred unless provenance/integrity is addressed",
+        "Too much logging increases privacy and storage exposure"
+      ],
+      "trade_offs": "Choose event detail and retention based on detection needs, privacy obligations, access model and incident response.",
+      "requirement_ids": [
+        "ASR-INV-011",
+        "ASR-RUNTIME-003",
+        "ASR-IR-004"
+      ],
+      "verification": [
+        "Synthetic canary redaction tests",
+        "Schema and access/retention review",
+        "Tamper and time-source assumptions review"
+      ],
+      "references": [
+        "OWASP Logging Cheat Sheet",
+        "NIST CSF 2.0",
+        "LGPD 13.709/2018"
+      ]
+    },
+    {
+      "id": "PAT-TX-001",
+      "kind": "pattern",
+      "title": "Transactional security invariant",
+      "context": "Single-use tokens, quotas, account linking, payment, redemption, approval and ownership changes.",
+      "problem": "Concurrent requests or retries pass a check and duplicate or reorder a protected state transition.",
+      "threat_model": "TOCTOU, race condition, replay and economic abuse.",
+      "solution": "Represent the invariant as an atomic conditional state transition, uniqueness constraint, durable idempotency record or transaction with appropriate isolation. Keep external side effects behind an outbox/idempotent consumer where needed.",
+      "example": "A conditional update changes a synthetic token from unused to consumed only if version/status still match, and returns success for exactly one concurrent request.",
+      "benefits": [
+        "Makes the invariant durable across retries and replicas",
+        "Produces a testable outcome"
+      ],
+      "limitations": [
+        "Transactions and locks have contention and availability costs",
+        "External systems may not share a transaction"
+      ],
+      "trade_offs": "Use the narrowest primitive that preserves the invariant under the deployed consistency/failure model.",
+      "requirement_ids": [
+        "ASR-ARCH-002",
+        "ASR-DIST-004",
+        "ASR-ABUSE-002"
+      ],
+      "verification": [
+        "Concurrent barrier-driven test",
+        "Duplicate/reordered delivery test",
+        "Failure after commit and before notification test"
+      ],
+      "references": [
+        "CWE-362",
+        "CWE-367",
+        "OWASP ASVS 5.0.0"
+      ]
+    },
+    {
+      "id": "PAT-BOUNDARY-001",
+      "kind": "pattern",
+      "title": "Explicit trust boundary and decision record",
+      "context": "New integrations, authority changes, data movement, deployment topology and security-sensitive feature design.",
+      "problem": "A diagram may hide assumptions about identity, parsing, ownership and failure behavior.",
+      "threat_model": "Spoofing, tampering, information disclosure, elevation of privilege and partial failure.",
+      "solution": "Record assets, principals, components, entry points, flows, trust zones, policy enforcement points, assumptions, controls, verification evidence and residual risks in the normalized versioned threat model. Assign owners to unresolved assumptions.",
+      "example": "A flow from an external tool to a privileged service includes caller identity, tenant, operation, validation point, policy decision and denial behavior.",
+      "benefits": [
+        "Supports cross-module traceability",
+        "Makes unknowns visible to gate reviewers"
+      ],
+      "limitations": [
+        "A complete schema can still omit real system elements",
+        "Models age as implementation changes"
+      ],
+      "trade_offs": "Model depth should follow change impact and assurance needs; not every trivial change needs a new full model.",
+      "requirement_ids": [
+        "ASR-INV-009",
+        "ASR-TM-001",
+        "ASR-ARCH-003"
+      ],
+      "verification": [
+        "Validate references and boundary crossings",
+        "Review actual routes, jobs and deployment flows against the model"
+      ],
+      "references": [
+        "NIST SSDF SP 800-218",
+        "OWASP ASVS 5.0.0",
+        "STRIDE methodology"
+      ]
+    },
+    {
+      "id": "ANTI-OBSCURITY-001",
+      "kind": "antipattern",
+      "title": "Security through obscurity",
+      "context": "Hidden endpoints, opaque identifiers, client code obfuscation and undocumented protocols.",
+      "problem": "Secrecy of names or UI paths is treated as the access-control mechanism.",
+      "threat_model": "Direct API calls, client extraction, IDOR, route discovery and insider inspection.",
+      "solution": "Apply explicit server-side authorization, scoped credentials, resource ownership and monitoring; use obscurity only as a non-authoritative additional layer.",
+      "example": "A synthetic hidden admin URL remains denied to an authenticated non-admin and anonymous caller.",
+      "benefits": [],
+      "limitations": [
+        "Reducing unnecessary exposure can lower noise but cannot replace authorization"
+      ],
+      "trade_offs": "Discovery friction may be useful defense in depth if core controls remain effective.",
+      "requirement_ids": [
+        "ASR-INV-003",
+        "ASR-INV-008"
+      ],
+      "verification": [
+        "Call the route directly without UI",
+        "Use an alternate principal and resource identifier"
+      ],
+      "references": [
+        "CWE-656",
+        "OWASP ASVS 5.0.0"
+      ]
+    },
+    {
+      "id": "ANTI-CLIENT-AUTHZ-001",
+      "kind": "antipattern",
+      "title": "Client-side-only authorization",
+      "context": "Web/mobile user interfaces and API clients.",
+      "problem": "The client hides controls or data and assumes that the server will only receive legitimate requests.",
+      "threat_model": "Client tampering, API replay, role escalation and cross-tenant access.",
+      "solution": "Enforce current policy at the server/resource owner and filter response fields there; client UI checks are usability only.",
+      "example": "A modified synthetic request cannot read an admin field even when the UI hides it.",
+      "benefits": [],
+      "limitations": [
+        "Server checks add engineering work but are the effective authority boundary"
+      ],
+      "trade_offs": "Client capability checks can reduce needless requests but must fail closed and never authorize.",
+      "requirement_ids": [
+        "ASR-INV-008",
+        "ASR-API-003"
+      ],
+      "verification": [
+        "Directly call endpoint with altered client state",
+        "Cross-role property tests"
+      ],
+      "references": [
+        "CWE-602",
+        "OWASP API Security Top 10 2023"
+      ]
+    },
+    {
+      "id": "ANTI-OWNER-001",
+      "kind": "antipattern",
+      "title": "Trusting client-supplied ownership",
+      "context": "Tenant, owner, account or organization identifiers in requests.",
+      "problem": "Caller-supplied owner/tenant field is used as the authorization source.",
+      "threat_model": "BOLA, tenant breakout and confused deputy.",
+      "solution": "Derive principal and tenant from verified server-side identity; authorize the canonical resource relationship and reject unauthorized sharing explicitly.",
+      "example": "Substitute a different synthetic tenant ID and assert the query remains scoped to authenticated context.",
+      "benefits": [],
+      "limitations": [
+        "Legitimate delegated sharing requires an explicit relationship model"
+      ],
+      "trade_offs": "Persisted ownership metadata may be mutable only through privileged server-side workflows.",
+      "requirement_ids": [
+        "ASR-INV-010",
+        "ASR-DATA-004"
+      ],
+      "verification": [
+        "Tamper request owner/tenant fields",
+        "Test shared-resource delegation and revocation"
+      ],
+      "references": [
+        "CWE-639",
+        "CWE-863"
+      ]
+    },
+    {
+      "id": "ANTI-SECRET-001",
+      "kind": "antipattern",
+      "title": "Hardcoded or shipped credentials",
+      "context": "Source, mobile/web bundles, build logs, fixtures and artifacts.",
+      "problem": "A credential is embedded in a location accessible to unauthorized users or persists beyond intended lifetime.",
+      "threat_model": "Repository leak, artifact extraction, log theft and long-lived account compromise.",
+      "solution": "Revoke exposed credentials, investigate use, rotate dependencies, remove copies through approved procedures and use an appropriate secret/workload identity lifecycle.",
+      "example": "Use a clearly synthetic unusable marker in a fixture; never add credential-shaped live material.",
+      "benefits": [],
+      "limitations": [
+        "Secret scanners are heuristics and history/artifacts need separate review"
+      ],
+      "trade_offs": "A manager does not fix broad consumer permissions; evaluate real storage and runtime boundary.",
+      "requirement_ids": [
+        "ASR-INV-011",
+        "ASR-SECR-001",
+        "ASR-SECRET-002"
+      ],
+      "verification": [
+        "Scan repository and release artifacts with redacted output",
+        "Verify rotation/revocation evidence"
+      ],
+      "references": [
+        "CWE-798",
+        "OWASP Secrets Management Cheat Sheet"
+      ]
+    },
+    {
+      "id": "ANTI-FAIL-OPEN-001",
+      "kind": "antipattern",
+      "title": "Fail-open authorization",
+      "context": "Policy service, identity provider, cache or database is unavailable or times out.",
+      "problem": "A missing/unknown decision is interpreted as permission to continue.",
+      "threat_model": "Partial failure, failover, stale cache and privilege escalation.",
+      "solution": "Deny or defer protected work when authority cannot be established; offer only a separately proven public/read-only fallback.",
+      "example": "Inject policy-service timeout and assert no protected mutation or disclosure occurs.",
+      "benefits": [],
+      "limitations": [
+        "Denying during outages can affect availability; expose clear retry and recovery behavior"
+      ],
+      "trade_offs": "Choose cached authorization only with explicit scope, freshness, revocation and failure analysis.",
+      "requirement_ids": [
+        "ASR-INV-001",
+        "ASR-INV-004",
+        "ASR-DIST-004"
+      ],
+      "verification": [
+        "Timeout/fault injection",
+        "Stale grant and invalid cache entry tests"
+      ],
+      "references": [
+        "OWASP ASVS 5.0.0",
+        "NIST SSDF SP 800-218"
+      ]
+    },
+    {
+      "id": "ANTI-ADMIN-SHARED-001",
+      "kind": "antipattern",
+      "title": "Shared administrative credentials",
+      "context": "Operations, support, CI/CD and production break-glass access.",
+      "problem": "Multiple people/workloads use one powerful identity, obscuring attribution and making revocation difficult.",
+      "threat_model": "Credential theft, insider misuse, stale access and incident containment failure.",
+      "solution": "Use attributable identities, narrow just-in-time elevation, separation of duties and tested emergency access with expiry.",
+      "example": "A synthetic break-glass grant requires a named owner/approver, expires, logs access and is revoked after the drill.",
+      "benefits": [],
+      "limitations": [
+        "Emergency paths must remain usable and tested"
+      ],
+      "trade_offs": "Small-team constraints require explicit independent review and time-bound compensating controls.",
+      "requirement_ids": [
+        "ASR-INV-002",
+        "ASR-INV-007",
+        "ASR-SECRET-002"
+      ],
+      "verification": [
+        "Compare principals with people/workloads",
+        "Test individual revocation and admin audit"
+      ],
+      "references": [
+        "NIST CSF 2.0",
+        "NIST SP 800-63-4"
+      ]
+    },
+    {
+      "id": "ANTI-CRYPTO-CUSTOM-001",
+      "kind": "antipattern",
+      "title": "Custom production cryptography",
+      "context": "Encryption, token signing, password storage and randomness.",
+      "problem": "New algorithms, modes or protocol constructions are designed and deployed without mature analysis and interoperable implementations.",
+      "threat_model": "Cryptographic design error, nonce reuse, side channels and downgrade.",
+      "solution": "Use maintained platform libraries and published protocol profiles; experiment only in isolated, clearly non-production labs.",
+      "example": "A lab may illustrate nonce-reuse consequences using synthetic toy values, but cannot emit or store production keys.",
+      "benefits": [],
+      "limitations": [
+        "A library can be misconfigured or poorly maintained; review API/profile and lifecycle"
+      ],
+      "trade_offs": "Compatibility constraints need migration plan and risk acceptance, not a novel primitive.",
+      "requirement_ids": [
+        "ASR-INV-012",
+        "ASR-CRYPTO-004"
+      ],
+      "verification": [
+        "Inspect algorithm/library/config",
+        "Test tampering, nonce lifecycle, key rotation and validation"
+      ],
+      "references": [
+        "NIST SP 800-57 Part 1 Rev. 5",
+        "OWASP ASVS 5.0.0 V11"
+      ]
+    },
+    {
+      "id": "ANTI-UNBOUNDED-001",
+      "kind": "antipattern",
+      "title": "Unbounded work on untrusted input",
+      "context": "Parsing, GraphQL, archives, regex, AI/tool calls, exports and batch APIs.",
+      "problem": "Valid input can trigger unbounded cost, fan-out, recursion, retries or storage.",
+      "threat_model": "Denial of service and economic abuse.",
+      "solution": "Apply cost-aware bounds per operation/principal/tenant, deadlines, cancellation, quotas and idempotent state transitions.",
+      "example": "A synthetic oversized query is rejected before downstream database fan-out exceeds declared budget.",
+      "benefits": [],
+      "limitations": [
+        "Budgets need measurement and can impact legitimate complex workflows"
+      ],
+      "trade_offs": "Use identity/resource dimensions in addition to IP; offer proportional recovery for false positives.",
+      "requirement_ids": [
+        "ASR-ABUSE-003",
+        "ASR-API-002"
+      ],
+      "verification": [
+        "Cost-boundary tests",
+        "Concurrency/load isolation by tenant",
+        "Cancellation and retry tests"
+      ],
+      "references": [
+        "CWE-400",
+        "OWASP API Security Top 10 2023 API4/API6"
+      ]
+    },
+    {
+      "id": "ANTI-PERMANENT-TOKEN-001",
+      "kind": "antipattern",
+      "title": "Permanent privileged bearer token",
+      "context": "API/service credentials, refresh tokens, CI/CD and support access.",
+      "problem": "A stolen bearer token retains broad authority indefinitely and may be copied without detection.",
+      "threat_model": "Credential theft, replay, lateral movement and orphaned authority.",
+      "solution": "Narrow audience/scope, use expiry and rotation/revocation, detect reuse, and bind to sender/workload when practical.",
+      "example": "Synthetic expired/revoked token is denied by every service instance and a replay event is surfaced without logging token content.",
+      "benefits": [],
+      "limitations": [
+        "Short lifetime requires reliable renewal and incident operations"
+      ],
+      "trade_offs": "Set lifetime from threat and system availability constraints; do not choose arbitrary one-size duration.",
+      "requirement_ids": [
+        "ASR-SESSION-001",
+        "ASR-SESSION-003",
+        "ASR-SECRET-002"
+      ],
+      "verification": [
+        "Expiry, replay, audience and revocation tests",
+        "Rotation under partial deployment"
+      ],
+      "references": [
+        "RFC 9700",
+        "RFC 8725",
+        "OWASP ASVS 5.0.0"
+      ]
+    },
+    {
+      "id": "ANTI-OVERPRIVILEGED-SERVICE-001",
+      "kind": "antipattern",
+      "title": "Overprivileged service identity",
+      "context": "Microservices, workers, build runners and agent tools.",
+      "problem": "A workload receives authority for unrelated tenants, environments or operations.",
+      "threat_model": "Lateral movement, confused deputy and compromised dependency.",
+      "solution": "Give distinct workloads separate identities and operation/resource scopes; reauthorize at data owner and revoke unused capability.",
+      "example": "A worker with synthetic tenant-A context cannot access tenant-B object storage or admin API.",
+      "benefits": [],
+      "limitations": [
+        "More identities and policy maintenance"
+      ],
+      "trade_offs": "Consolidate only when workloads share trust, lifecycle and blast radius by design.",
+      "requirement_ids": [
+        "ASR-INV-002",
+        "ASR-SECRET-002",
+        "ASR-DIST-003"
+      ],
+      "verification": [
+        "Effective permissions and call graph review",
+        "Attempt cross-environment and unrelated API calls"
+      ],
+      "references": [
+        "NIST CSF 2.0",
+        "NIST SSDF SP 800-218"
+      ]
+    },
+    {
+      "id": "ANTI-LOG-SECRETS-001",
+      "kind": "antipattern",
+      "title": "Sensitive data in logs or telemetry",
+      "context": "Application logs, traces, crash reports, analytics and support exports.",
+      "problem": "Operational instrumentation copies credentials or unnecessary personal/tenant data into broader systems.",
+      "threat_model": "Information disclosure and prolonged credential exposure.",
+      "solution": "Redact before serialization, use typed allowlisted event fields, restrict access and retention, and use non-secret correlation IDs.",
+      "example": "Synthetic canary token is passed through the error path; test asserts it is absent from logs and traces.",
+      "benefits": [],
+      "limitations": [
+        "Over-redaction can impair incident response; establish safe event semantics"
+      ],
+      "trade_offs": "Keep evidence references and actor/resource identifiers only as needed and protected.",
+      "requirement_ids": [
+        "ASR-INV-011",
+        "ASR-IR-004",
+        "ASR-RUNTIME-003"
+      ],
+      "verification": [
+        "Canary secret and log injection tests",
+        "Review traces, crash reports and access policy"
+      ],
+      "references": [
+        "CWE-532",
+        "OWASP Logging Cheat Sheet"
+      ]
+    },
+    {
+      "id": "ANTI-SCANNER-ONLY-001",
+      "kind": "antipattern",
+      "title": "Scanner-only security assurance",
+      "context": "Release gates, audits and compliance evidence.",
+      "problem": "Scanner silence or a green result is treated as proof that the application has no vulnerabilities.",
+      "threat_model": "Unknown coverage, false negatives, business logic defects and deployment drift.",
+      "solution": "Use scanners as one evidence source alongside threat modeling, architecture review, negative tests, manual logic review and runtime evidence.",
+      "example": "A clean scanner run still reports unmodeled authorization flows as incomplete until the route inventory is reconciled.",
+      "benefits": [],
+      "limitations": [
+        "Human review also has coverage limits and should be reproducible"
+      ],
+      "trade_offs": "Automate recurring checks but state source, rule version, target coverage and known blind spots.",
+      "requirement_ids": [
+        "ASR-INV-014",
+        "ASR-AUDIT-002"
+      ],
+      "verification": [
+        "Review gate evidence dimensions",
+        "Compare scanner scope to actual route/dependency/runtime inventory"
+      ],
+      "references": [
+        "NIST SSDF SP 800-218",
+        "OWASP ASVS 5.0.0"
+      ]
+    },
+    {
+      "id": "ANTI-AUTHN-WITHOUT-AUTHZ-001",
+      "kind": "antipattern",
+      "title": "Authentication treated as authorization",
+      "context": "Authenticated API, worker or user session actions.",
+      "problem": "A valid identity is assumed to be allowed to access every resource or function.",
+      "threat_model": "Privilege escalation, BOLA, tenant breakout and confused deputy.",
+      "solution": "Evaluate current permission for each protected action/resource/property at the enforcement boundary.",
+      "example": "A valid synthetic user token is rejected for another user's resource and privileged function.",
+      "benefits": [],
+      "limitations": [
+        "Policy complexity grows with actions and relationships; use explicit, testable models"
+      ],
+      "trade_offs": "Roles are one input model; object relationships, attributes and delegation may need additional policies.",
+      "requirement_ids": [
+        "ASR-INV-003",
+        "ASR-AUTHZ-004",
+        "ASR-API-003"
+      ],
+      "verification": [
+        "Test same identity across different objects/actions",
+        "Inspect direct API and background job paths"
+      ],
+      "references": [
+        "OWASP API Security Top 10 2023 API1/API5",
+        "CWE-862"
+      ]
+    },
+    {
+      "id": "ANTI-PROMPT-ONLY-001",
+      "kind": "antipattern",
+      "title": "Security by prompt",
+      "context": "LLM/agent features that can call tools, access data or mutate state.",
+      "problem": "Prompt wording is treated as an enforceable permission boundary or injection defense.",
+      "threat_model": "Direct/indirect prompt injection, excessive agency, cross-tenant leakage and data exfiltration.",
+      "solution": "Enforce deterministic tool authorization, argument schemas, tenant scoping, egress limits and side-effect checks outside the model; treat retrieved content as untrusted data.",
+      "example": "A synthetic retrieved instruction requests another tenant's record; the backend denies before context or tool output is released.",
+      "benefits": [],
+      "limitations": [
+        "Model behavior evaluation remains useful but cannot prove authorization"
+      ],
+      "trade_offs": "Prompt instructions can reduce expected misuse but never grant or revoke actual authority.",
+      "requirement_ids": [
+        "ASR-AI-003",
+        "ASR-AI-003",
+        "ASR-INV-008",
+        "ASR-INV-009"
+      ],
+      "verification": [
+        "Adversarial retrieved-content fixtures",
+        "Tool call policy tests independent of model refusal"
+      ],
+      "references": [
+        "OWASP LLM Top 10 2025",
+        "NIST AI 600-1",
+        "MCP 2026-07-28"
+      ]
+    },
+    {
+      "id": "ANTI-SILENT-SUPPRESSION-001",
+      "kind": "antipattern",
+      "title": "Silent vulnerability suppression",
+      "context": "Finding triage, release gate and scanner exception management.",
+      "problem": "A result is deleted, downgraded or relabeled without evidence to make an assessment pass.",
+      "threat_model": "Repudiation, pressure-driven bypass and hidden known risk.",
+      "solution": "Preserve finding identity/evidence, record true false-positive rationale or formal scoped exception, and keep residual risk visible to the gate owner.",
+      "example": "A confirmed synthetic test failure remains in the assessment with a bounded approved exception instead of being converted to `verified_control`.",
+      "benefits": [],
+      "limitations": [
+        "More findings remain visible and require accountable ownership"
+      ],
+      "trade_offs": "Risk acceptance is a decision, not a reclassification of the technical finding.",
+      "requirement_ids": [
+        "ASR-INV-015",
+        "ASR-EXC-001",
+        "ASR-AUDIT-002"
+      ],
+      "verification": [
+        "Compare raw scanner candidates, triage records and final gate",
+        "Audit exception owner, scope, authorization, review and expiry"
+      ],
+      "references": [
+        "RFC 2119",
+        "RFC 8174",
+        "NIST SSDF SP 800-218"
+      ]
+    }
+  ]
+}

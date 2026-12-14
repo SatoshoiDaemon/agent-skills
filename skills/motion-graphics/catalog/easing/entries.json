@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 6,
+  "entries": [
+    {
+      "id": "easing.expo-out-snap",
+      "name": "EXPO_OUT_SNAP",
+      "category": "easing",
+      "description": "Fast arrival followed by a long settle",
+      "tags": [
+        "documentary-collage",
+        "entrance",
+        "settle"
+      ],
+      "intent": "Make an entrance feel decisive while preserving a readable settle",
+      "parameters": {
+        "kind": "cubic-bezier",
+        "points": [
+          0.12,
+          0.88,
+          0.16,
+          1
+        ],
+        "control_points": [
+          0.12,
+          0.88,
+          0.16,
+          1
+        ]
+      },
+      "duration_seconds": {
+        "min": 0.35,
+        "typical": 0.55,
+        "max": 0.75,
+        "basis": "starting range; retime to content, frame rate, and delivery context"
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Continuous transforms or deliberately eased motion."
+        ],
+        "avoid_when": [
+          "A user needs a stable rest state, or overshoot would reduce precision."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Sample the curve and inspect value, velocity, and acceleration; overshoot may exceed 1."
+      ],
+      "examples": [
+        {
+          "description": "Use expo_out_snap when make an entrance feel decisive while preserving a readable settle.",
+          "parameters": {
+            "kind": "cubic-bezier",
+            "points": [
+              0.12,
+              0.88,
+              0.16,
+              1
+            ],
+            "control_points": [
+              0.12,
+              0.88,
+              0.16,
+              1
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "easing.whip-bell-inout",
+      "name": "WHIP_BELL_INOUT",
+      "category": "easing",
+      "description": "Symmetric high-energy acceleration and deceleration",
+      "tags": [
+        "whip",
+        "camera",
+        "transition"
+      ],
+      "intent": "Move the viewer rapidly between spatial anchors",
+      "parameters": {
+        "kind": "cubic-bezier",
+        "points": [
+          0.76,
+          0,
+          0.24,
+          1
+        ],
+        "control_points": [
+          0.76,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "duration_seconds": {
+        "min": 0.5,
+        "typical": 0.68,
+        "max": 0.9,
+        "basis": "starting range; retime to content, frame rate, and delivery context"
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Continuous transforms or deliberately eased motion."
+        ],
+        "avoid_when": [
+          "A user needs a stable rest state, or overshoot would reduce precision."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Sample the curve and inspect value, velocity, and acceleration; overshoot may exceed 1."
+      ],
+      "examples": [
+        {
+          "description": "Use whip_bell_inout when move the viewer rapidly between spatial anchors.",
+          "parameters": {
+            "kind": "cubic-bezier",
+            "points": [
+              0.76,
+              0,
+              0.24,
+              1
+            ],
+            "control_points": [
+              0.76,
+              0,
+              0.24,
+              1
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "easing.anticipate-exit-in",
+      "name": "ANTICIPATE_EXIT_IN",
+      "category": "easing",
+      "description": "Late acceleration toward an exit",
+      "tags": [
+        "exit",
+        "anticipation",
+        "acceleration"
+      ],
+      "intent": "Build directional momentum into a cut or release",
+      "parameters": {
+        "kind": "cubic-bezier",
+        "points": [
+          0.7,
+          0,
+          0.9,
+          0.2
+        ],
+        "control_points": [
+          0.7,
+          0,
+          0.9,
+          0.2
+        ]
+      },
+      "duration_seconds": {
+        "min": 0.2,
+        "typical": 0.25,
+        "max": 0.3,
+        "basis": "starting range; retime to content, frame rate, and delivery context"
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Continuous transforms or deliberately eased motion."
+        ],
+        "avoid_when": [
+          "A user needs a stable rest state, or overshoot would reduce precision."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Sample the curve and inspect value, velocity, and acceleration; overshoot may exceed 1."
+      ],
+      "examples": [
+        {
+          "description": "Use anticipate_exit_in when build directional momentum into a cut or release.",
+          "parameters": {
+            "kind": "cubic-bezier",
+            "points": [
+              0.7,
+              0,
+              0.9,
+              0.2
+            ],
+            "control_points": [
+              0.7,
+              0,
+              0.9,
+              0.2
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "easing.back-overshoot-pop",
+      "name": "BACK_OVERSHOOT_POP",
+      "category": "easing",
+      "description": "Controlled overshoot with a visible settle",
+      "tags": [
+        "overshoot",
+        "impact",
+        "elastic"
+      ],
+      "intent": "Give a stamped or tactile element an elastic arrival",
+      "parameters": {
+        "kind": "cubic-bezier",
+        "points": [
+          0.18,
+          1.28,
+          0.32,
+          1
+        ],
+        "control_points": [
+          0.18,
+          1.28,
+          0.32,
+          1
+        ]
+      },
+      "duration_seconds": {
+        "min": 0.24,
+        "typical": 0.33,
+        "max": 0.42,
+        "basis": "starting range; retime to content, frame rate, and delivery context"
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Continuous transforms or deliberately eased motion."
+        ],
+        "avoid_when": [
+          "A user needs a stable rest state, or overshoot would reduce precision."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Sample the curve and inspect value, velocity, and acceleration; overshoot may exceed 1."
+      ],
+      "examples": [
+        {
+          "description": "Use back_overshoot_pop when give a stamped or tactile element an elastic arrival.",
+          "parameters": {
+            "kind": "cubic-bezier",
+            "points": [
+              0.18,
+              1.28,
+              0.32,
+              1
+            ],
+            "control_points": [
+              0.18,
+              1.28,
+              0.32,
+              1
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "easing.smooth-pan-sine",
+      "name": "SMOOTH_PAN_SINE",
+      "category": "easing",
+      "description": "Organic acceleration and deceleration",
+      "tags": [
+        "pan",
+        "sine",
+        "camera"
+      ],
+      "intent": "Connect nearby points of interest without a hard stop",
+      "parameters": {
+        "kind": "cubic-bezier",
+        "points": [
+          0.42,
+          0,
+          0.18,
+          1
+        ],
+        "control_points": [
+          0.42,
+          0,
+          0.18,
+          1
+        ]
+      },
+      "duration_seconds": {
+        "min": 1.1,
+        "typical": 1.4,
+        "max": 1.8,
+        "basis": "starting range; retime to content, frame rate, and delivery context"
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Continuous transforms or deliberately eased motion."
+        ],
+        "avoid_when": [
+          "A user needs a stable rest state, or overshoot would reduce precision."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Sample the curve and inspect value, velocity, and acceleration; overshoot may exceed 1."
+      ],
+      "examples": [
+        {
+          "description": "Use smooth_pan_sine when connect nearby points of interest without a hard stop.",
+          "parameters": {
+            "kind": "cubic-bezier",
+            "points": [
+              0.42,
+              0,
+              0.18,
+              1
+            ],
+            "control_points": [
+              0.42,
+              0,
+              0.18,
+              1
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    },
+    {
+      "id": "easing.never-dead-drift",
+      "name": "NEVER_DEAD_DRIFT",
+      "category": "easing",
+      "description": "Constant-rate drift",
+      "tags": [
+        "drift",
+        "linear",
+        "documentary-collage"
+      ],
+      "intent": "Maintain subtle residual motion inside a chosen style",
+      "parameters": {
+        "kind": "cubic-bezier",
+        "points": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "control_points": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "duration_seconds": {
+        "min": 1,
+        "typical": 3,
+        "max": 10,
+        "basis": "starting range; retime to content, frame rate, and delivery context"
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "Continuous transforms or deliberately eased motion."
+        ],
+        "avoid_when": [
+          "A user needs a stable rest state, or overshoot would reduce precision."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Sample the curve and inspect value, velocity, and acceleration; overshoot may exceed 1."
+      ],
+      "examples": [
+        {
+          "description": "Use never_dead_drift when maintain subtle residual motion inside a chosen style.",
+          "parameters": {
+            "kind": "cubic-bezier",
+            "points": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "control_points": [
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "source": "99phx/documentary-collage-motion @ c2c32f4; see NOTICE.md",
+        "license": "MIT portions and attribution recorded in NOTICE.md"
+      }
+    }
+  ]
+}

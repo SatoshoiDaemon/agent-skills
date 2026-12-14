@@ -1,0 +1,7 @@
+{
+  "schema_id": "appsec.cookie-policy/v1",
+  "context": {"browser": true, "https": true, "embedded": false},
+  "cookies": [
+    {"name": "__Host-session", "purpose": "synthetic browser session", "session": true, "secure": true, "http_only": true, "same_site": "Lax", "domain": null, "path": "/", "host_only": true, "absolute_lifetime_seconds": 3600, "max_age_seconds": 1800}
+  ]
+}

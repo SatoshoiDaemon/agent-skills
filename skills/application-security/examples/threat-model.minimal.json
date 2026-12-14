@@ -1,0 +1,320 @@
+{
+  "schema_id": "appsec.threat-model/v1",
+  "metadata": {
+    "model_id": "TM-demo-1",
+    "title": "Synthetic tenant API",
+    "revision": "1",
+    "created_at": "2026-12-14",
+    "owner": "sample team",
+    "system_context": "Fictional local API and database used only for tool examples.",
+    "scope_in": [
+      "API",
+      "tenant records",
+      "service identity"
+    ],
+    "scope_out": [
+      "production deployment",
+      "real identity provider"
+    ],
+    "tenant_model": "multi"
+  },
+  "systems": [
+    {
+      "id": "SYS-APP",
+      "name": "Synthetic app",
+      "purpose": "Demonstration",
+      "external": false
+    }
+  ],
+  "components": [
+    {
+      "id": "CLIENT",
+      "system_id": "SYS-APP",
+      "name": "Synthetic client",
+      "component_type": "client",
+      "trust_zone": "untrusted",
+      "exposure": "internet",
+      "entry_points": [
+        "HTTPS request"
+      ],
+      "privileged_operations": [],
+      "external_dependency": false
+    },
+    {
+      "id": "API",
+      "system_id": "SYS-APP",
+      "name": "Synthetic API",
+      "component_type": "api",
+      "trust_zone": "application",
+      "exposure": "internet",
+      "entry_points": [
+        "GET /records/{id}"
+      ],
+      "privileged_operations": [
+        "read record"
+      ],
+      "external_dependency": false
+    },
+    {
+      "id": "DB",
+      "system_id": "SYS-APP",
+      "name": "Synthetic datastore",
+      "component_type": "database",
+      "trust_zone": "data",
+      "exposure": "private",
+      "entry_points": [],
+      "privileged_operations": [
+        "read/write rows"
+      ],
+      "external_dependency": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "ASSET-RECORD",
+      "name": "Tenant record",
+      "description": "Fictional record used to discuss object authorization.",
+      "owner_component_ids": [
+        "API",
+        "DB"
+      ],
+      "sensitivity": "confidential"
+    }
+  ],
+  "identities": [
+    {
+      "id": "IDENTITY-USER",
+      "kind": "human",
+      "trust_level": "authenticated but untrusted input",
+      "authentication_method": "synthetic",
+      "authority": "owner-scoped read",
+      "lifecycle": "test-only"
+    }
+  ],
+  "threat_actors": [
+    {
+      "id": "ACTOR-TENANT",
+      "description": "A fictional authenticated tenant user.",
+      "capabilities": [
+        "submits arbitrary record identifiers"
+      ],
+      "motivation": "Access records outside assigned tenant."
+    }
+  ],
+  "flows": [
+    {
+      "id": "FLOW-REQUEST",
+      "source_component_id": "CLIENT",
+      "target_component_id": "API",
+      "identity_id": "IDENTITY-USER",
+      "data_classes": [
+        "record identifier"
+      ],
+      "protocol": "HTTPS",
+      "trust_boundary_ids": [
+        "BOUNDARY-CLIENT-API",
+        "BOUNDARY-TENANT-ROWS"
+      ],
+      "privileged": false,
+      "operation": "read record",
+      "replay_sensitive": false,
+      "tenant_scope": "same_tenant"
+    },
+    {
+      "id": "FLOW-QUERY",
+      "source_component_id": "API",
+      "target_component_id": "DB",
+      "identity_id": "IDENTITY-USER",
+      "data_classes": [
+        "tenant record"
+      ],
+      "protocol": "database protocol",
+      "trust_boundary_ids": [
+        "BOUNDARY-API-DB",
+        "BOUNDARY-TENANT-ROWS"
+      ],
+      "privileged": true,
+      "operation": "tenant-scoped read",
+      "replay_sensitive": false,
+      "tenant_scope": "same_tenant"
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "id": "BOUNDARY-CLIENT-API",
+      "name": "Client to API",
+      "from_trust_zone": "untrusted",
+      "to_trust_zone": "application",
+      "enforcement_points": [
+        "server authentication and authorization"
+      ],
+      "assumptions": [
+        "TLS is correctly configured at deployment"
+      ],
+      "boundary_type": "trust_zone"
+    },
+    {
+      "id": "BOUNDARY-API-DB",
+      "name": "API to data store",
+      "from_trust_zone": "application",
+      "to_trust_zone": "data",
+      "enforcement_points": [
+        "tenant-scoped query and database credential"
+      ],
+      "assumptions": [
+        "database network policy is deployment-owned"
+      ],
+      "boundary_type": "trust_zone"
+    },
+    {
+      "id": "BOUNDARY-TENANT-ROWS",
+      "name": "Authenticated tenant to data partition",
+      "from_trust_zone": "application",
+      "to_trust_zone": "application",
+      "boundary_type": "tenant_partition",
+      "from_partition": "authenticated principal tenant",
+      "to_partition": "tenant-owned row",
+      "enforcement_points": [
+        "server derives tenant context",
+        "tenant-scoped data query"
+      ],
+      "assumptions": [
+        "The client cannot choose or override the authoritative tenant context."
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "id": "THREAT-BOLA",
+      "title": "Cross-tenant object access",
+      "stride": "elevation_of_privilege",
+      "actor_ids": [
+        "ACTOR-TENANT"
+      ],
+      "asset_ids": [
+        "ASSET-RECORD"
+      ],
+      "flow_ids": [
+        "FLOW-QUERY"
+      ],
+      "scenario": "Authenticated tenant user substitutes another tenant's record identifier.",
+      "preconditions": [
+        "User can submit a record identifier."
+      ],
+      "impact": "Unauthorized record disclosure.",
+      "priority": "high",
+      "control_disposition": "implemented",
+      "control_disposition_rationale": "The server derives tenant scope from authenticated context and filters the query.",
+      "control_ids": [
+        "CONTROL-TENANT-SCOPE"
+      ],
+      "residual_risk_ids": []
+    }
+  ],
+  "controls": [
+    {
+      "id": "CONTROL-TENANT-SCOPE",
+      "title": "Tenant-scoped object authorization",
+      "description": "Every object read is constrained by trusted tenant context.",
+      "status": "implemented",
+      "owner": "sample team",
+      "requirement_ids": [
+        "ASR-AUTHZ-001"
+      ],
+      "verification": {
+        "state": "verified",
+        "evidence": [
+          {
+            "source": "synthetic-test-fixture",
+            "method": "negative cross-tenant test",
+            "observed_at": "2026-12-14T00:00:00Z",
+            "scope": "local fictional model only",
+            "result": "foreign tenant object denied",
+            "limitations": [
+              "does not demonstrate any real application's behavior"
+            ],
+            "sanitized": true
+          }
+        ],
+        "limitations": []
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASSUME-DEPLOYMENT-TLS",
+      "statement": "Deployment terminates TLS with certificate validation enabled.",
+      "owner": "deployment operator",
+      "validation_plan": "Inspect effective listener and certificate configuration.",
+      "status": "unvalidated",
+      "evidence_refs": []
+    }
+  ],
+  "residual_risks": [],
+  "coverage": {
+    "assets": {
+      "status": "complete",
+      "rationale": "Synthetic record is the only asset in this narrow example.",
+      "evidence_refs": [
+        "fixture:assets"
+      ]
+    },
+    "entry_points": {
+      "status": "complete",
+      "rationale": "The fixture models its one API route.",
+      "evidence_refs": [
+        "fixture:entry-points"
+      ]
+    },
+    "identities": {
+      "status": "complete",
+      "rationale": "Only one synthetic human identity is in scope.",
+      "evidence_refs": [
+        "fixture:identities"
+      ]
+    },
+    "data_flows": {
+      "status": "complete",
+      "rationale": "Both synthetic request and query flows are recorded.",
+      "evidence_refs": [
+        "fixture:flows"
+      ]
+    },
+    "trust_boundaries": {
+      "status": "complete",
+      "rationale": "The declared synthetic flows cross explicit zones.",
+      "evidence_refs": [
+        "fixture:boundaries"
+      ]
+    },
+    "threat_analysis": {
+      "status": "complete",
+      "rationale": "One illustrative BOLA scenario is linked; this says nothing about real systems.",
+      "evidence_refs": [
+        "fixture:threats"
+      ]
+    },
+    "controls": {
+      "status": "complete",
+      "rationale": "One illustrative local control is linked to a synthetic test record.",
+      "evidence_refs": [
+        "fixture:controls"
+      ]
+    },
+    "residual_risks": {
+      "status": "not_applicable",
+      "rationale": "The example does not model accepted production risks.",
+      "evidence_refs": [
+        "fixture:scope"
+      ]
+    },
+    "tenant_isolation": {
+      "status": "complete",
+      "rationale": "Both modeled tenant-scoped flows reference the synthetic partition boundary and server-side enforcement point.",
+      "evidence_refs": [
+        "fixture:tenant-boundary",
+        "fixture:tenant-scope"
+      ]
+    }
+  }
+}

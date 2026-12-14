@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appsec.crypto-config/v1",
+  "title": "Declarative cryptographic operation inventory",
+  "type": "object",
+  "required": ["schema_id", "operations"],
+  "properties": {"schema_id": {"const": "appsec.crypto-config/v1"}, "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}}},
+  "additionalProperties": false,
+  "$defs": {
+    "operation": {"type": "object", "required": ["id", "operation_type", "algorithm", "custom_implementation", "integrity_required", "authenticated_encryption", "random_source"], "properties": {
+      "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+      "operation_type": {"enum": ["password_hash", "encryption", "signature", "mac", "tls", "token", "other"]},
+      "algorithm": {"type": "string", "minLength": 1}, "custom_implementation": {"type": "boolean"},
+      "integrity_required": {"type": "boolean"}, "authenticated_encryption": {"type": "boolean"},
+      "random_source": {"type": "string"}, "parameters": {"type": "object"}, "parameter_basis": {"type": "string"},
+      "benchmark_evidence": {"type": "string"}, "concurrency_budget": {"type": "string"},
+      "nonce_strategy": {"type": "string"}, "library": {"type": "string"},
+      "key_management": {"type": "object", "properties": {"owner": {"type": "string"}, "purpose": {"type": "string"}, "storage_boundary": {"type": "string"}, "rotation_or_expiry": {"type": "string"}, "compromise_procedure": {"type": "string"}}, "additionalProperties": true}
+    }, "additionalProperties": false}
+  }
+}

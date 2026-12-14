@@ -1,0 +1,7 @@
+{
+  "schema_id": "appsec.crypto-config/v1",
+  "operations": [
+    {"id": "synthetic-password-verifier", "operation_type": "password_hash", "algorithm": "Argon2id", "custom_implementation": false, "integrity_required": false, "authenticated_encryption": false, "random_source": "os-csprng", "parameters": {"profile": "calibrated-per-deployment"}, "parameter_basis": "RFC 9106 and current OWASP guidance; exact setting measured on production-class hardware", "benchmark_evidence": "evidence://synthetic-lab/benchmark-plan", "concurrency_budget": "bounded by local authentication resource budget", "library": "maintained platform library"},
+    {"id": "synthetic-record-encryption", "operation_type": "encryption", "algorithm": "AES-256-GCM", "custom_implementation": false, "integrity_required": true, "authenticated_encryption": true, "random_source": "os-csprng", "nonce_strategy": "unique per key under library-managed policy", "library": "maintained platform cryptography library", "key_management": {"owner": "synthetic-lab-owner", "purpose": "fixture-only data", "storage_boundary": "local test key store", "rotation_or_expiry": "discard after lab", "compromise_procedure": "destroy synthetic key and recreate fixture"}}
+  ]
+}

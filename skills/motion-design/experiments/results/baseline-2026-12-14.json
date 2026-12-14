@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_suite": "motion-design-baselines",
+  "seed": 17,
+  "environment": {
+    "python": "3.14.8",
+    "implementation": "CPython",
+    "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64"
+  },
+  "assumptions": [
+    "All simulations use explicit parameters and do not represent real rendering benchmarks.",
+    "Results include no third-party assets or external network data."
+  ],
+  "results": [
+    {
+      "id": "interpolation-curves",
+      "analysis_kind": "deterministic",
+      "parameters": {
+        "samples": 101
+      },
+      "result": {
+        "linear": {
+          "t_25": 0.249999999999998,
+          "t_50": 0.49999999999999734,
+          "t_75": 0.750000000000002,
+          "overshoots": false
+        },
+        "ease-in": {
+          "t_25": 0.09346465071882422,
+          "t_50": 0.3153568125725385,
+          "t_75": 0.6218618691748913,
+          "overshoots": false
+        },
+        "ease-out": {
+          "t_25": 0.3781381308251087,
+          "t_50": 0.6846431874274614,
+          "t_75": 0.9065353492811757,
+          "overshoots": false
+        },
+        "ease-in-out": {
+          "t_25": 0.1291619310473209,
+          "t_50": 0.49999999999999734,
+          "t_75": 0.8708380689526791,
+          "overshoots": false
+        }
+      },
+      "limitations": [
+        "Curve samples do not measure perceived motion or display rendering."
+      ]
+    },
+    {
+      "id": "spring-frame-rates",
+      "analysis_kind": "simulation",
+      "parameters": {
+        "stiffness": 170,
+        "damping": 22,
+        "mass": 1,
+        "duration_s": 1.2,
+        "fps": [
+          24,
+          30,
+          60,
+          120
+        ],
+        "integrator": "semi-implicit-euler"
+      },
+      "result": {
+        "per_fps": {
+          "24": {
+            "sample_count": 30,
+            "sampled_max_overshoot": 0.0,
+            "settling_time_s_heuristic": 0.6666666666666667
+          },
+          "30": {
+            "sample_count": 37,
+            "sampled_max_overshoot": 0.0,
+            "settling_time_s_heuristic": 0.6333333333333333
+          },
+          "60": {
+            "sample_count": 73,
+            "sampled_max_overshoot": 0.00018505717646788433,
+            "settling_time_s_heuristic": 0.5166666666666666
+          },
+          "120": {
+            "sample_count": 145,
+            "sampled_max_overshoot": 0.002456807023114349,
+            "settling_time_s_heuristic": 0.4666666666666667
+          }
+        },
+        "max_position_difference_24_vs_120_at_common_samples": 0.2611631295606699
+      },
+      "limitations": [
+        "The integrator timestep changes with fps; this ideal model does not represent an engine or real display."
+      ]
+    },
+    {
+      "id": "timing-strategies",
+      "analysis_kind": "deterministic",
+      "parameters": {
+        "items": 4,
+        "item_duration_ms": [
+          700,
+          700,
+          700,
+          700
+        ],
+        "stagger_ms": 160
+      },
+      "result": {
+        "simultaneous": {
+          "start_ms": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "end_ms": [
+            700,
+            700,
+            700,
+            700
+          ],
+          "total_duration_ms": 700,
+          "overlap_ms": 2100
+        },
+        "sequential": {
+          "start_ms": [
+            0,
+            700,
+            1400,
+            2100
+          ],
+          "end_ms": [
+            700,
+            1400,
+            2100,
+            2800
+          ],
+          "total_duration_ms": 2800,
+          "overlap_ms": 0
+        },
+        "stagger": {
+          "start_ms": [
+            0,
+            160,
+            320,
+            480
+          ],
+          "end_ms": [
+            700,
+            860,
+            1020,
+            1180
+          ],
+          "total_duration_ms": 1180,
+          "overlap_ms": 1620
+        }
+      },
+      "limitations": [
+        "Schedule math only; it does not judge hierarchy, workload or storytelling."
+      ]
+    },
+    {
+      "id": "interruption-policy",
+      "analysis_kind": "simulation",
+      "parameters": {
+        "distance": 100.0,
+        "duration_s": 1.0,
+        "retarget_at_s": 0.35,
+        "new_target": 0
+      },
+      "result": {
+        "current_value_at_interrupt": 35.0,
+        "naive_restart_at_opposite_endpoint_position_jump": 65.0,
+        "retarget_from_current_value_position_jump": 0.0
+      },
+      "limitations": [
+        "One-dimensional linear example; velocity continuity and real UI state management still need design."
+      ]
+    },
+    {
+      "id": "frame-rate-quantization",
+      "analysis_kind": "deterministic",
+      "parameters": {
+        "event_time_s": 0.437,
+        "fps": [
+          24,
+          30,
+          60,
+          120
+        ]
+      },
+      "result": {
+        "24": {
+          "display_frame_index": 11,
+          "next_frame_delay_ms": 21.333333333333314
+        },
+        "30": {
+          "display_frame_index": 14,
+          "next_frame_delay_ms": 29.666666666666675
+        },
+        "60": {
+          "display_frame_index": 27,
+          "next_frame_delay_ms": 13.00000000000001
+        },
+        "120": {
+          "display_frame_index": 53,
+          "next_frame_delay_ms": 4.666666666666652
+        }
+      },
+      "limitations": [
+        "Ideal frame-boundary math; actual frame pacing, sync and input latency must be measured on hardware."
+      ]
+    },
+    {
+      "id": "loop-seam",
+      "analysis_kind": "deterministic",
+      "parameters": {
+        "units": "px and px/frame",
+        "examples": [
+          "closed path",
+          "drift path"
+        ]
+      },
+      "result": {
+        "position_endpoint_delta": {
+          "matched": 0.0,
+          "unmatched": 18.0
+        },
+        "velocity_endpoint_delta": {
+          "matched": 0.0,
+          "unmatched": 0.42
+        }
+      },
+      "limitations": [
+        "Numbers show value/velocity mismatch only; rendered seam can still differ in color, phase, texture or motion blur."
+      ]
+    },
+    {
+      "id": "particle-complexity",
+      "analysis_kind": "estimate",
+      "parameters": {
+        "particles": [
+          100,
+          500,
+          2000,
+          10000
+        ],
+        "fps": [
+          30,
+          60,
+          120
+        ],
+        "duration_s": 5
+      },
+      "result": {
+        "particle_updates_estimate": {
+          "100": {
+            "30": 15000,
+            "60": 30000,
+            "120": 60000
+          },
+          "500": {
+            "30": 75000,
+            "60": 150000,
+            "120": 300000
+          },
+          "2000": {
+            "30": 300000,
+            "60": 600000,
+            "120": 1200000
+          },
+          "10000": {
+            "30": 1500000,
+            "60": 3000000,
+            "120": 6000000
+          }
+        }
+      },
+      "limitations": [
+        "Update count is an operation-count proxy, not a CPU/GPU benchmark; it excludes overdraw, batching, shaders and memory traffic."
+      ]
+    },
+    {
+      "id": "layout-vs-transform",
+      "analysis_kind": "heuristic",
+      "parameters": {
+        "properties": [
+          "left",
+          "width",
+          "transform.translate",
+          "opacity"
+        ]
+      },
+      "result": {
+        "left": "layout-affecting",
+        "width": "layout-affecting",
+        "transform.translate": "transform/compositing candidate",
+        "opacity": "compositing candidate"
+      },
+      "limitations": [
+        "Candidate classification only; browser/engine profiler determines actual pipeline and cost."
+      ]
+    },
+    {
+      "id": "format-and-compression-estimates",
+      "analysis_kind": "estimate",
+      "parameters": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 30,
+        "duration_s": 5,
+        "assumed_bitrate_bps": 8000000
+      },
+      "result": {
+        "raw_rgba": 1244160000,
+        "h264_constant_bitrate_8mbps": 5000000.0,
+        "webp_or_lottie": null
+      },
+      "limitations": [
+        "No encoder ran; compressed size and visual fidelity depend on content, settings, codec and renderer. Null means no stable generic model."
+      ]
+    },
+    {
+      "id": "reduced-motion-alternative",
+      "analysis_kind": "deterministic",
+      "parameters": {
+        "scene": "position reveal"
+      },
+      "result": {
+        "normal": {
+          "translate_x": [
+            0,
+            520
+          ],
+          "duration_ms": 640
+        },
+        "reduced": {
+          "translate_x": [
+            520,
+            520
+          ],
+          "duration_ms": 0,
+          "preserved_feedback": "immediate outline/state change"
+        }
+      },
+      "limitations": [
+        "Illustrative mapping; inspect the actual meaning, reading order and platform behavior."
+      ]
+    },
+    {
+      "id": "family-consistency",
+      "analysis_kind": "heuristic",
+      "parameters": {
+        "source": "examples/brand-family.json"
+      },
+      "result": {
+        "members": 4,
+        "duration_by_purpose": {
+          "identity": {
+            "count": 2,
+            "mean_ms": 1105.0,
+            "min_ms": 960.0,
+            "max_ms": 1250.0,
+            "range_over_mean": 0.26244343891402716
+          },
+          "feedback": {
+            "count": 2,
+            "mean_ms": 210.0,
+            "min_ms": 180.0,
+            "max_ms": 240.0,
+            "range_over_mean": 0.2857142857142857
+          }
+        },
+        "easings_by_purpose": {
+          "identity": [
+            "ease-out"
+          ],
+          "feedback": [
+            "ease-out"
+          ]
+        }
+      },
+      "limitations": [
+        "Reports declared duration/easing variation only; it does not judge visual consistency or direction of art."
+      ]
+    }
+  ]
+}

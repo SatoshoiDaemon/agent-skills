@@ -1,0 +1,10 @@
+{
+  "width": 640,
+  "height": 360,
+  "fps": 24,
+  "fps_tolerance": 0.01,
+  "duration_seconds": 4,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac"
+}

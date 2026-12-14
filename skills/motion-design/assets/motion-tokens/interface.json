@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "family": "interface-starter",
+  "status": "starting-point",
+  "durations_ms": {"response": 160, "transition": 240, "emphasis": 352, "chapter": 512},
+  "easings": {"enter": "ease-out", "exit": "ease-in", "move": "cubic-bezier(0.2,0.7,0.2,1)"},
+  "intensity": {"spatial_distance": "small-to-medium, context-dependent", "reduced_motion": "preserve feedback; remove nonessential spatial movement"},
+  "notes": "Demonstration values; not universal recommendations."
+}

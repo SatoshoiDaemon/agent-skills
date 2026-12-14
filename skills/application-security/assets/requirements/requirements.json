@@ -1,0 +1,2895 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_id": "appsec.requirements/v1",
+  "version": "1.0.0",
+  "consulted": "2026-12-14",
+  "normative_basis": [
+    "RFC 2119",
+    "RFC 8174"
+  ],
+  "requirements": [
+    {
+      "id": "ASR-ABUSE-001",
+      "normative_level": "SHOULD",
+      "statement": "Abuse-sensitive operations SHOULD enforce proportional request, identity, tenant and economic resource budgets with retry-safe invariants.",
+      "applicability": "Authentication, enumeration, expensive queries, redemption, money/value movement, messaging and AI/tool operations.",
+      "rationale": "Unbounded automation can exhaust resources or exploit business rules while remaining syntactically valid.",
+      "threat_model_related": [
+        "denial_of_service",
+        "spoofing",
+        "tampering"
+      ],
+      "scope": "Rate limits, quotas, concurrency, idempotency, fraud signals and appeals/false-positive handling.",
+      "verification": {
+        "methods": [
+          "load_and_boundary_tests",
+          "concurrency_tests",
+          "abuse_case_review"
+        ],
+        "evidence": [
+          "budget by relevant principal/resource",
+          "repeated/concurrent action result",
+          "legitimate user impact and recovery path"
+        ]
+      },
+      "normative_references": [
+        "OWASP-API-2023",
+        "OWASP-Top10-2025",
+        "NIST-CSF-2.0"
+      ],
+      "exception_conditions": "Limits may vary by operation and verified context; IP-only throttling is not sufficient identity and emergency overrides require an expiry.",
+      "title": "Abuse-sensitive operations SHOULD enforce proportional request, identity, tenant and economic resource budgets with retry-safe invariants",
+      "description": "Abuse-sensitive operations SHOULD enforce proportional request, identity, tenant and economic resource budgets with retry-safe invariants.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-ABUSE-002",
+      "title": "Valuable state transitions resist replay and concurrency abuse",
+      "normative_level": "MUST",
+      "statement": "A value-bearing or irreversible operation MUST atomically validate authorization, current state, value/limit constraints and uniqueness/replay conditions with the resulting mutation, or use a protocol that provides equivalent consistency.",
+      "description": "A value-bearing or irreversible operation MUST atomically validate authorization, current state, value/limit constraints and uniqueness/replay conditions with the resulting mutation, or use a protocol that provides equivalent consistency.",
+      "applicability": "Payments, credits, inventory, reservations, quotas, password reset, one-time codes, account linking, promotions, webhook processing and irreversible admin actions.",
+      "rationale": "Check-then-act races and duplicate retries can create money, access, credits or entitlements without authorization.",
+      "threat_model_related": [
+        "Double spend/redemption",
+        "race conditions",
+        "TOCTOU",
+        "idempotency-key confusion",
+        "replayed webhook."
+      ],
+      "scope": "Payments, credits, inventory, reservations, quotas, password reset, one-time codes, account linking, promotions, webhook processing and irreversible admin actions.",
+      "verification": {
+        "methods": [
+          "Use deterministic concurrent workers/barriers, duplicate requests, altered payload with reused idempotency key, process restart and callback reordering",
+          "assert a single valid transition and matching audit record."
+        ],
+        "evidence": [
+          "State machine, transaction/isolation properties, concurrency test result, durable dedupe/idempotency policy, recovery behavior and external-system assumptions."
+        ]
+      },
+      "normative_references": [
+        "OWASP API Security Top 10 2023 API6",
+        "CWE-362",
+        "protocol/provider specifications for relevant transaction flow."
+      ],
+      "exception_conditions": "A best-effort external side effect without atomic rollback requires an explicit reconciliation/saga policy, compensation, owner, bounded duplicate outcome and residual risk; it cannot be reported as exactly-once without proof.",
+      "source_document": "references/abuse-prevention/abuse-and-economic-controls.md"
+    },
+    {
+      "id": "ASR-ABUSE-003",
+      "title": "Costly operations have identity-aware resource budgets",
+      "normative_level": "MUST",
+      "statement": "Each abuse-sensitive operation MUST have an explicit resource/throughput budget or a documented reason and compensating control where a finite cap is infeasible. Controls SHOULD apply across relevant identity, tenant, resource and global dimensions rather than IP alone.",
+      "description": "Each abuse-sensitive operation MUST have an explicit resource/throughput budget or a documented reason and compensating control where a finite cap is infeasible. Controls SHOULD apply across relevant identity, tenant, resource and global dimensions rather than IP alone.",
+      "applicability": "Public and partner-facing actions, expensive queries/jobs, signup/recovery, billing-impacting operations and high-volume internal work reachable by less trusted components.",
+      "rationale": "An attacker can vary source addresses, accounts or payload shape to bypass naive throttling and consume shared resources.",
+      "threat_model_related": [
+        "Credential stuffing",
+        "scraping",
+        "spam",
+        "bot abuse",
+        "request flooding",
+        "multi-tenant starvation",
+        "denial of service."
+      ],
+      "scope": "Public and partner-facing actions, expensive queries/jobs, signup/recovery, billing-impacting operations and high-volume internal work reachable by less trusted components.",
+      "verification": {
+        "methods": [
+          "Test sustained and distributed synthetic traffic, per-tenant fairness, burst boundaries, bypass dimensions, concurrent instances and service degradation. Test legitimate-user recovery paths and denial behavior."
+        ],
+        "evidence": [
+          "Declared budget, identity dimensions, distributed consistency assumptions, load fixture, outcomes and exceptions by endpoint class."
+        ]
+      },
+      "normative_references": [
+        "OWASP API Security Top 10 2023 API4/API6",
+        "NIST CSF 2.0",
+        "CWE-400."
+      ],
+      "exception_conditions": "An uncapped operation requires owner, business rationale, isolation/quota alternative, alert thresholds, capacity assumptions and review date; absence of capacity data is `INCOMPLETE`.",
+      "source_document": "references/abuse-prevention/abuse-and-economic-controls.md"
+    },
+    {
+      "id": "ASR-AI-001",
+      "normative_level": "MUST",
+      "statement": "Content from users, retrieved documents, pages, messages, tools and model outputs MUST be treated as untrusted data; privileged decisions MUST be enforced by deterministic controls outside model-generated instructions.",
+      "applicability": "LLM, agent, retrieval, tool-using, MCP or connector-enabled application paths.",
+      "rationale": "Prompt injection can manipulate model behavior and cause disclosure or unauthorized tool effects; text appearance is not authenticated authority.",
+      "threat_model_related": [
+        "spoofing",
+        "tampering",
+        "information_disclosure",
+        "elevation_of_privilege",
+        "denial_of_service"
+      ],
+      "scope": "Retrieval, context assembly, tool authorization/arguments, connector permissions, output handling and tenant context.",
+      "verification": {
+        "methods": [
+          "adversarial_fixture_tests",
+          "tool_policy_tests",
+          "cross_tenant_context_tests"
+        ],
+        "evidence": [
+          "untrusted-source labels and provenance",
+          "unauthorized tool action denied outside model",
+          "sensitive data exfiltration and resource budget tests"
+        ]
+      },
+      "normative_references": [
+        "OWASP-LLM-2026",
+        "MCP-2026-07-28",
+        "NIST-AI-600-1",
+        "NIST-SSDF-1.1"
+      ],
+      "exception_conditions": "No prompt or model confidence can authorize a protected action; an application without model/tool paths records non-applicability.",
+      "title": "Content from users, retrieved documents, pages, messages, tools and model outputs MUST be treated as untrusted data; privileged decisions MUST be enforced by deterministic controls",
+      "description": "Content from users, retrieved documents, pages, messages, tools and model outputs MUST be treated as untrusted data; privileged decisions MUST be enforced by deterministic controls outside model-generated instructions.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-AI-002",
+      "title": "Untrusted context and model outputs are constrained at every sink",
+      "normative_level": "MUST",
+      "statement": "Data from users, retrieval, tools and external models MUST remain labeled/handled as untrusted through context construction and output. Every code, query, URL, command, HTML or state mutation sink MUST apply sink-specific validation, encoding and isolation.",
+      "description": "Data from users, retrieval, tools and external models MUST remain labeled/handled as untrusted through context construction and output. Every code, query, URL, command, HTML or state mutation sink MUST apply sink-specific validation, encoding and isolation.",
+      "applicability": "Retrieval, tool calls, browser display, database access, code execution, workflow generation, external destinations and persisted model output.",
+      "rationale": "Prompt injection can cross data/instruction boundaries, while unsafe output handling turns model text into executable behavior.",
+      "threat_model_related": [
+        "Indirect prompt injection",
+        "sensitive information disclosure",
+        "improper output handling",
+        "SSRF",
+        "command/query injection",
+        "unsafe deserialization and resource exhaustion."
+      ],
+      "scope": "Retrieval, tool calls, browser display, database access, code execution, workflow generation, external destinations and persisted model output.",
+      "verification": {
+        "methods": [
+          "Fixture hostile but inert text at each input channel",
+          "test malformed schema/extra fields, dangerous URL destinations, cross-tenant retrieval, output rendering and sandbox limits",
+          "assert no forbidden side effects or data release."
+        ],
+        "evidence": [
+          "Data-flow labels, filtering and validation rules, test fixture, sandbox/network policy, output sink tests, retrieval scope and residual risk."
+        ]
+      },
+      "normative_references": [
+        "OWASP GenAI LLM Top 10 2026",
+        "MCP Specification 2026-07-28",
+        "OWASP ASVS 5.0.0",
+        "CWE references specific to the affected sink."
+      ],
+      "exception_conditions": "A product that intentionally executes generated content requires a separately reviewed sandbox threat model, strict capability set, resource limits, user boundary and recovery plan; the model itself is not that sandbox.",
+      "source_document": "references/ai-security/agent-and-model-boundaries.md"
+    },
+    {
+      "id": "ASR-AI-003",
+      "title": "Model output cannot grant authority",
+      "normative_level": "MUST NOT",
+      "statement": "A model output, prompt, connector description, retrieved text or conversation context MUST NOT independently grant permission, select a higher-privilege identity or bypass deterministic policy. Protected tool actions MUST be authorized by controls outside the model and rechecked at the operation boundary.",
+      "description": "A model output, prompt, connector description, retrieved text or conversation context MUST NOT independently grant permission, select a higher-privilege identity or bypass deterministic policy. Protected tool actions MUST be authorized by controls outside the model and rechecked at the operation boundary.",
+      "applicability": "LLM apps, agents, MCP clients/servers, copilots, RAG, autonomous workflows, tool calling and model-driven administration.",
+      "rationale": "Prompt injection and model error can influence tool selection, targets and arguments; natural-language instructions cannot enforce access control.",
+      "threat_model_related": [
+        "Prompt/indirect injection",
+        "excessive agency",
+        "confused deputy",
+        "connector abuse",
+        "unauthorized transaction",
+        "cross-tenant data exfiltration."
+      ],
+      "scope": "LLM apps, agents, MCP clients/servers, copilots, RAG, autonomous workflows, tool calling and model-driven administration.",
+      "verification": {
+        "methods": [
+          "Use synthetic hostile instructions in user input, retrieved documents, tool results and metadata",
+          "attempt unauthorized tool/resource/tenant selection",
+          "inspect deterministic enforcement and prove denied calls have no side effect."
+        ],
+        "evidence": [
+          "Tool capability policy, identity/resource binding, hostile fixture, operation logs sanitized of secrets, side-effect oracle, user-consent flow and limitations."
+        ]
+      },
+      "normative_references": [
+        "OWASP GenAI LLM Top 10 2026",
+        "MCP Specification 2026-07-28 security section",
+        "NIST AI 600-1 GenAI Profile",
+        "OWASP ASVS 5.0.0 for underlying controls."
+      ],
+      "exception_conditions": "No exception permits model-generated authority. Human confirmation MAY be part of a control only if it authorizes a narrowly described action and backend checks remain enforced.",
+      "source_document": "references/ai-security/agent-and-model-boundaries.md"
+    },
+    {
+      "id": "ASR-API-001",
+      "normative_level": "MUST",
+      "statement": "An API contract MUST define authentication, per-resource authorization, input/output bounds, sensitive field filtering, replay/idempotency semantics and abuse/resource limits for applicable operations.",
+      "applicability": "REST, GraphQL, RPC, gRPC, WebSocket, webhook and event interfaces.",
+      "rationale": "API exposure bypasses UI controls and adds machine-scale abuse and object-selection paths.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "information_disclosure",
+        "tampering",
+        "denial_of_service"
+      ],
+      "scope": "Public/private/admin/internal APIs, request/response contracts and API inventory.",
+      "verification": {
+        "methods": [
+          "contract_validation",
+          "negative_access_tests",
+          "resource_limit_tests"
+        ],
+        "evidence": [
+          "documented protected operation and fields",
+          "object/function/property denial cases",
+          "bounded query/body/pagination behavior"
+        ]
+      },
+      "normative_references": [
+        "OWASP-API-2023",
+        "ASVS-5.0.0",
+        "RFC-9110"
+      ],
+      "exception_conditions": "A protocol may omit a mechanism only when its threat model shows the corresponding risk is absent; document the reason.",
+      "title": "An API contract MUST define authentication, per-resource authorization, input/output bounds, sensitive field filtering, replay/idempotency semantics and abuse/resource limits for a",
+      "description": "An API contract MUST define authentication, per-resource authorization, input/output bounds, sensitive field filtering, replay/idempotency semantics and abuse/resource limits for applicable operations.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-API-002",
+      "title": "API parsing and work are bounded by a declared resource budget",
+      "normative_level": "MUST",
+      "statement": "Publicly reachable or untrusted API operations MUST validate a versioned contract and place bounds on parser input, cardinality, downstream work and response size proportionate to their cost and abuse potential.",
+      "description": "Publicly reachable or untrusted API operations MUST validate a versioned contract and place bounds on parser input, cardinality, downstream work and response size proportionate to their cost and abuse potential.",
+      "applicability": "Network-facing endpoints, webhook receivers, uploads, streaming and costly internal calls reachable from less-trusted principals.",
+      "rationale": "Valid syntax can still trigger unbounded computation, fan-out, storage, query or financial cost.",
+      "threat_model_related": [
+        "Resource exhaustion",
+        "pagination abuse",
+        "expensive query",
+        "request smuggling through parser disagreement",
+        "business-flow abuse."
+      ],
+      "scope": "Network-facing endpoints, webhook receivers, uploads, streaming and costly internal calls reachable from less-trusted principals.",
+      "verification": {
+        "methods": [
+          "Exercise boundary and over-limit cases",
+          "measure downstream operations and cost where useful",
+          "test duplicate/retry semantics and parser disagreement across intermediaries",
+          "compare schema contract to actual handler."
+        ],
+        "evidence": [
+          "Schema/version, limits and rationale, bounded test vectors, cost/fan-out oracle, gateway differences and unsupported consumers."
+        ]
+      },
+      "normative_references": [
+        "OWASP API Security Top 10 2023 API4/API6/API8/API9/API10",
+        "RFC 9110 and RFC 9111",
+        "CWE-400."
+      ],
+      "exception_conditions": "A workload with no practical finite bound remains `INCOMPLETE` unless it demonstrates a budget, admission control, cancellation, isolation and monitoring; an owner records the residual risk (`ASR-API-002`). An unbounded cost path cannot be called verified.",
+      "source_document": "references/api-security/api-contracts-and-enforcement.md"
+    },
+    {
+      "id": "ASR-API-003",
+      "title": "Each API action enforces object, function and property authority",
+      "normative_level": "MUST",
+      "statement": "Every protected API operation MUST enforce applicable function-, object-, relationship-, tenant- and property-level authorization on the canonical resource and fields at the effective operation boundary. Middleware or gateway identity alone is insufficient unless it demonstrably enforces all required resource rules.",
+      "description": "Every protected API operation MUST enforce applicable function-, object-, relationship-, tenant- and property-level authorization on the canonical resource and fields at the effective operation boundary. Middleware or gateway identity alone is insufficient unless it demonstrably enforces all required resource rules.",
+      "applicability": "REST, GraphQL, RPC/gRPC, WebSockets, internal service calls, admin APIs, exports and background job handlers.",
+      "rationale": "APIs commonly expose caller-controlled identifiers and fields that can bypass UI constraints.",
+      "threat_model_related": [
+        "BOLA/IDOR",
+        "BFLA",
+        "property-level disclosure or mutation",
+        "privilege escalation",
+        "confused deputy",
+        "cross-tenant access."
+      ],
+      "scope": "REST, GraphQL, RPC/gRPC, WebSockets, internal service calls, admin APIs, exports and background job handlers.",
+      "verification": {
+        "methods": [
+          "Build positive and negative cases for unauthenticated, other-user, other-tenant, insufficient-role, protected-field and revoked-delegation scenarios",
+          "trace from parsed identifier to actual mutation/read and assert no forbidden side effect."
+        ],
+        "evidence": [
+          "Operation inventory, policy/permission matrix, test principal/resource matrix, source or runtime enforcement point, sanitized test results, untested operations."
+        ]
+      },
+      "normative_references": [
+        "OWASP API Security Top 10 2023 API1/API3/API5",
+        "OWASP ASVS 5.0.0",
+        "CWE-862, CWE-639."
+      ],
+      "exception_conditions": "There is no exception for unauthorized cross-tenant access. A public operation MUST declare its intentionally public resource and fields and preserve abuse and integrity controls.",
+      "source_document": "references/api-security/api-contracts-and-enforcement.md"
+    },
+    {
+      "id": "ASR-ARCH-001",
+      "normative_level": "MUST",
+      "statement": "Security architecture MUST assign an authority, enforcement point and failure mode to every protected operation and trust boundary.",
+      "applicability": "Systems with protected resources, multiple components or privileged paths.",
+      "rationale": "Unowned or ambiguous security decisions become inconsistent across services and alternate entry points.",
+      "threat_model_related": [
+        "spoofing",
+        "tampering",
+        "elevation_of_privilege"
+      ],
+      "scope": "System components, identity authorities, policy decision/enforcement points and data stores.",
+      "verification": {
+        "methods": [
+          "architecture_review",
+          "entrypoint_mapping"
+        ],
+        "evidence": [
+          "authority/enforcement map",
+          "failure-mode decision",
+          "component boundaries"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "NIST-CSF-2.0",
+        "NIST-SSDF-1.1"
+      ],
+      "exception_conditions": "A small single-process application may combine roles if authority and failure behavior stay explicit and testable.",
+      "title": "Security architecture MUST assign an authority, enforcement point and failure mode to every protected operation and trust boundary",
+      "description": "Security architecture MUST assign an authority, enforcement point and failure mode to every protected operation and trust boundary.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-ARCH-002",
+      "title": "Failure paths preserve authorization and integrity",
+      "normative_level": "MUST NOT",
+      "statement": "Security decisions and protected mutations MUST NOT become permissive because of timeout, cache staleness, retry, replica lag, rollback or dependency failure. If the service cannot establish the required authorization or integrity property, it MUST reject or defer the protected action safely.",
+      "description": "Security decisions and protected mutations MUST NOT become permissive because of timeout, cache staleness, retry, replica lag, rollback or dependency failure. If the service cannot establish the required authorization or integrity property, it MUST reject or defer the protected action safely.",
+      "applicability": "Any distributed or stateful operation whose security depends on a remote policy, identity, key, queue, cache, replica or external provider.",
+      "rationale": "Partial failure can turn an availability fault into privilege escalation, replay or inconsistent state.",
+      "threat_model_related": [
+        "Fail-open authorization",
+        "stale grants",
+        "confused deputy",
+        "TOCTOU",
+        "duplicate execution and cross-tenant leakage."
+      ],
+      "scope": "Any distributed or stateful operation whose security depends on a remote policy, identity, key, queue, cache, replica or external provider.",
+      "verification": {
+        "methods": [
+          "Fault-inject deterministic timeouts, stale/revoked state, reordered or duplicate messages, competing mutations and rollback",
+          "assert no protected side effect occurs without current authority."
+        ],
+        "evidence": [
+          "Test inputs and versions, state snapshots, denied/accepted result, side-effect assertions, and fault modes not covered."
+        ]
+      },
+      "normative_references": [
+        "NIST SSDF SP 800-218",
+        "NIST SP 800-207",
+        "OWASP ASVS 5.0.0."
+      ],
+      "exception_conditions": "A degraded mode MAY be accepted only when the threat model identifies the exact data/action, a bounded authority, independent compensating controls, owner, residual risk and expiry/review. It cannot override an applicable invariant or gate blocker.",
+      "source_document": "references/architecture/secure-architecture.md"
+    },
+    {
+      "id": "ASR-ARCH-003",
+      "title": "Explicit security boundaries and assumptions",
+      "normative_level": "MUST",
+      "statement": "An architecture review MUST name security-relevant assets, principals, components, entry points, data/control flows, trust boundaries, external dependencies, privileged actions, assumptions and residual risks. Unresolved facts remain unresolved in the assessment.",
+      "description": "An architecture review MUST name security-relevant assets, principals, components, entry points, data/control flows, trust boundaries, external dependencies, privileged actions, assumptions and residual risks. Unresolved facts remain unresolved in the assessment.",
+      "applicability": "New or materially changed systems, security-sensitive features, trust integrations, tenancy, identity, data movement and deployment architecture.",
+      "rationale": "Unstated trust assumptions and omitted flows hide authorization, injection, data-exposure and failure paths.",
+      "threat_model_related": [
+        "Spoofing",
+        "tampering",
+        "information disclosure",
+        "elevation of privilege",
+        "confused deputy",
+        "supply-chain compromise",
+        "partial failure."
+      ],
+      "scope": "New or materially changed systems, security-sensitive features, trust integrations, tenancy, identity, data movement and deployment architecture.",
+      "verification": {
+        "methods": [
+          "Validate the interchange model and references",
+          "review flows against code/configuration and operational dependencies",
+          "ask a reviewer to trace a protected action end to end. Schema validity is necessary but not completeness."
+        ],
+        "evidence": [
+          "Versioned model, linked components/flows/threats/controls, reviewer, commit or design revision, unresolved questions and verification limitations."
+        ]
+      },
+      "normative_references": [
+        "RFC 2119/RFC 8174",
+        "NIST SSDF SP 800-218",
+        "OWASP ASVS 5.0.0 architecture and design requirements",
+        "CISA Secure by Design principles."
+      ],
+      "exception_conditions": "Missing architecture evidence cannot be excepted into PASS. An explicitly scoped assessment MAY be `INCOMPLETE` with named excluded components and an owner/date to complete it; it MUST NOT imply whole-system assurance.",
+      "source_document": "references/architecture/secure-architecture.md"
+    },
+    {
+      "id": "ASR-AUDIT-001",
+      "normative_level": "MUST",
+      "statement": "A review MUST distinguish confirmed vulnerability, requirement violation, potential risk, heuristic suspicion, insufficient information, verified control and non-applicability, with independent severity and confidence.",
+      "applicability": "Security audits, scanner triage, findings, release assessments and status reports.",
+      "rationale": "Conflating risk priority with evidence confidence creates false assurance or false claims.",
+      "threat_model_related": [
+        "repudiation",
+        "elevation_of_privilege",
+        "information_disclosure"
+      ],
+      "scope": "Finding classification, evidence, severity, confidence and report language.",
+      "verification": {
+        "methods": [
+          "finding_schema_validation",
+          "source_reproduction",
+          "independent_review"
+        ],
+        "evidence": [
+          "sanitized proof tied to boundary/result",
+          "severity rationale and confidence dimension",
+          "tool limitations and unresolved unknowns"
+        ]
+      },
+      "normative_references": [
+        "CVSS-4.0",
+        "EPSS-4",
+        "CWE-5.0",
+        "WSTG-4.2"
+      ],
+      "exception_conditions": "Unverified claims stay potential/heuristic/incomplete; they cannot be promoted by exception or urgency.",
+      "title": "A review MUST distinguish confirmed vulnerability, requirement violation, potential risk, heuristic suspicion, insufficient information, verified control and non-applicability, wit",
+      "description": "A review MUST distinguish confirmed vulnerability, requirement violation, potential risk, heuristic suspicion, insufficient information, verified control and non-applicability, with independent severity and confidence.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-AUDIT-002",
+      "title": "Make security conclusions reproducible and uncertainty explicit",
+      "normative_level": "MUST NOT",
+      "statement": "A security conclusion MUST record its target revision, scope, method, observed evidence, timestamp, result and limitations; severity MUST remain independent from confidence, and unverified claims MUST NOT be presented as confirmed vulnerabilities.",
+      "description": "A security conclusion MUST record its target revision, scope, method, observed evidence, timestamp, result and limitations; severity MUST remain independent from confidence, and unverified claims MUST NOT be presented as confirmed vulnerabilities.",
+      "applicability": "Code, architecture, pipeline, deployment, runtime, vulnerability triage, compliance mapping and release assessments.",
+      "rationale": "Scanner output, missing findings and incomplete access can create false certainty or conceal the conditions required for exploitation.",
+      "threat_model_related": [
+        "Repudiation",
+        "hidden vulnerability",
+        "scanner false negative",
+        "misleading severity",
+        "evidence tampering",
+        "incomplete scope and unsafe disclosure of evidence."
+      ],
+      "scope": "Code, architecture, pipeline, deployment, runtime, vulnerability triage, compliance mapping and release assessments.",
+      "verification": {
+        "methods": [
+          "Validate finding and assessment schemas",
+          "independently reproduce a sample",
+          "compare evidence to exact target",
+          "inspect sanitizer behavior and stale-data assumptions",
+          "require unknowns and exclusions to remain visible."
+        ],
+        "evidence": [
+          "Versioned `appsec.assessment/v1`",
+          "source/artifact digest",
+          "findings with sanitized evidence references",
+          "scanner/tool/rules/database versions",
+          "scope/exclusions",
+          "reviewer and dates",
+          "recorded residual risk."
+        ]
+      },
+      "normative_references": [
+        "RFC 2119 and RFC 8174",
+        "OWASP ASVS 5.0.0",
+        "WSTG 4.2",
+        "CVSS v4.0",
+        "EPSS dated model",
+        "CWE 5.0."
+      ],
+      "exception_conditions": "No exception permits false claims, silent suppression, confidence inflation or loss of evidence limits. Restricted evidence may be stored separately with access controls and a non-sensitive reference.",
+      "source_document": "references/audit/security-audit.md"
+    },
+    {
+      "id": "ASR-AUTH-001",
+      "normative_level": "MUST",
+      "statement": "Authentication MUST validate the authenticator using a supported protocol and securely stored credential material; account recovery and identity-linking flows MUST preserve identity proof and resist replay and account takeover.",
+      "applicability": "Human, machine and federated identities that can access protected behavior.",
+      "rationale": "Weak password storage or recovery/linking bypasses can defeat primary authentication.",
+      "threat_model_related": [
+        "spoofing",
+        "elevation_of_privilege",
+        "repudiation"
+      ],
+      "scope": "Enrollment, login, MFA, recovery, email verification, federation, account linking, service identity and lifecycle.",
+      "verification": {
+        "methods": [
+          "state_machine_tests",
+          "credential_storage_review",
+          "replay_and_concurrency_tests"
+        ],
+        "evidence": [
+          "algorithm/work-factor source and calibration record",
+          "invalid transition/reuse denied",
+          "step-up and recovery negative tests"
+        ]
+      },
+      "normative_references": [
+        "NIST-800-63-4",
+        "RFC-9700",
+        "WebAuthn-L3",
+        "ASVS-5.0.0"
+      ],
+      "exception_conditions": "Alternative password hash parameters or recovery controls require supported library/version, measured capacity, attack-cost rationale and explicit residual risk.",
+      "title": "Authentication MUST validate the authenticator using a supported protocol and securely stored credential material; account recovery and identity-linking flows MUST preserve identit",
+      "description": "Authentication MUST validate the authenticator using a supported protocol and securely stored credential material; account recovery and identity-linking flows MUST preserve identity proof and resist replay and account takeover.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-AUTH-002",
+      "title": "Bind recovery and authenticator changes to valid proof",
+      "normative_level": "MUST NOT",
+      "statement": "Recovery and authenticator enrollment/removal flows MUST require a valid, purpose-bound proof before account-security state changes; single-use tokens MUST be consumed atomically. Recovery requests MUST NOT themselves alter account credentials or disclose whether the account exists.",
+      "description": "Recovery and authenticator enrollment/removal flows MUST require a valid, purpose-bound proof before account-security state changes; single-use tokens MUST be consumed atomically. Recovery requests MUST NOT themselves alter account credentials or disclose whether the account exists.",
+      "applicability": "Password/MFA/passkey resets, recovery codes, email/phone verification where used for account control, identity linking/unlinking, and their concurrent callbacks.",
+      "rationale": "Recovery is a direct account-takeover path; races, replay, and enumeration defeat the primary login mechanism.",
+      "threat_model_related": [
+        "Account takeover, token replay/swapping, race condition, notification flooding, enumeration, SIM/email compromise."
+      ],
+      "scope": "Password/MFA/passkey resets, recovery codes, email/phone verification where used for account control, identity linking/unlinking, and their concurrent callbacks.",
+      "verification": {
+        "methods": [
+          "Exercise invalid, expired, reused, cross-account, cross-purpose, and concurrent redemption",
+          "compare responses for known/unknown accounts",
+          "test session invalidation and notifications after commit."
+        ],
+        "evidence": [
+          "State-transition model, atomic transaction or equivalent consistency proof, negative/concurrency test output, and sanitized event trace."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V6.4 and V6.5 (select level by context)",
+        "OWASP Forgot Password and MFA Cheat Sheets",
+        "NIST SP 800-63B-4 account recovery/authenticator lifecycle requirements where the selected assurance applies",
+        "W3C WebAuthn Level 3 for WebAuthn ceremonies."
+      ],
+      "exception_conditions": "No exception for reusable or cross-account recovery capabilities. A constrained legacy flow requires a valid formal exception, isolated affected population, compensating step-up/manual verification, monitoring, and a dated replacement plan.",
+      "source_document": "references/authentication/identity-and-authentication.md"
+    },
+    {
+      "id": "ASR-AUTH-003",
+      "title": "Validate federated identity and OAuth transactions",
+      "normative_level": "MUST",
+      "statement": "An OAuth/OIDC relying party MUST bind callbacks to the initiated client transaction and validate tokens/assertions according to the trusted issuer and selected protocol profile before establishing an authenticated identity. It MUST link external identities by stable trusted issuer plus subject, never by email equality alone.",
+      "description": "An OAuth/OIDC relying party MUST bind callbacks to the initiated client transaction and validate tokens/assertions according to the trusted issuer and selected protocol profile before establishing an authenticated identity. It MUST link external identities by stable trusted issuer plus subject, never by email equality alone.",
+      "applicability": "OAuth/OIDC authorization clients, callbacks, token exchange, ID Token consumption, account linking, issuer discovery and key rotation.",
+      "rationale": "Unbound authorization responses, issuer/key confusion, token substitution, or email-only linking can bind an attacker-controlled identity to a victim account.",
+      "threat_model_related": [
+        "Authorization response injection, CSRF, mix-up, issuer confusion, account takeover, token substitution, SSRF via metadata/JWKS discovery."
+      ],
+      "scope": "OAuth/OIDC authorization clients, callbacks, token exchange, ID Token consumption, account linking, issuer discovery and key rotation.",
+      "verification": {
+        "methods": [
+          "Use a protocol test suite and negative fixtures for wrong state/nonce/issuer/audience/algorithm/signature/expiry, reused code, redirect mismatch, key rotation, and swapped account",
+          "inspect issuer/JWKS trust configuration."
+        ],
+        "evidence": [
+          "Sanitized trust configuration, dependency/provider profile, protocol-test output, callback trace with tokens redacted, and issuer/key-rotation procedure."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V6.8 (select level by context)",
+        "RFC 9700 (OAuth 2.0 Security BCP)",
+        "RFC 7636 (PKCE)",
+        "OpenID Connect Core 1.0 incorporating Errata Set 2",
+        "RFC 8414 where authorization-server metadata is used."
+      ],
+      "exception_conditions": "Deprecated grant types or issuer shortcuts require a narrowly scoped, formally approved interoperability exception with a compensating binding control and removal date. No exception permits accepting an unverified token or using email equality as the sole account-link key.",
+      "source_document": "references/authentication/identity-and-authentication.md"
+    },
+    {
+      "id": "ASR-AUTH-004",
+      "title": "Enforce the selected authentication assurance without silent downgrade",
+      "normative_level": "MUST NOT",
+      "statement": "A protected authentication flow MUST enforce its declared assurance and MUST NOT silently downgrade to a weaker authenticator when a stronger method fails or is unavailable. If alternate recovery or step-up paths exist, each MUST have an explicitly analyzed proof strength and account impact.",
+      "description": "A protected authentication flow MUST enforce its declared assurance and MUST NOT silently downgrade to a weaker authenticator when a stronger method fails or is unavailable. If alternate recovery or step-up paths exist, each MUST have an explicitly analyzed proof strength and account impact.",
+      "applicability": "Login, step-up, MFA enrollment/removal, passkey lifecycle, remembered-device flows, and fallback/recovery paths for principals with protected actions.",
+      "rationale": "Attackers target fallback paths, where primary MFA/passkey protections are often bypassed.",
+      "threat_model_related": [
+        "Authentication downgrade, phishing, brute force, credential stuffing, factor removal, device loss, account recovery abuse."
+      ],
+      "scope": "Login, step-up, MFA enrollment/removal, passkey lifecycle, remembered-device flows, and fallback/recovery paths for principals with protected actions.",
+      "verification": {
+        "methods": [
+          "Enumerate all transitions and fallback branches",
+          "test each with unauthenticated, password-only, wrong-factor, replayed-code, lost-device, and suspicious-activity cases",
+          "review rate controls and lockout behavior."
+        ],
+        "evidence": [
+          "Assurance rationale, flow/state diagram, successful/negative test cases, rate-limit configuration, and user-notification evidence."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V6.3, V6.5, and V6.7 (select level by context)",
+        "NIST SP 800-63-4/63B-4 within adopted assurance scope",
+        "OWASP Authentication and Multifactor Authentication Cheat Sheets",
+        "W3C WebAuthn Level 3 for passkey ceremony semantics."
+      ],
+      "exception_conditions": "Any exception must be limited to the named low-risk action, principal group, and duration; demonstrate a separate proof/control path, residual risk, accountable owner, user notification, and review date. No exception may silently reclassify assurance.",
+      "source_document": "references/authentication/identity-and-authentication.md"
+    },
+    {
+      "id": "ASR-AUTH-005",
+      "title": "Store password verifiers with a password-hashing scheme",
+      "normative_level": "MUST NOT",
+      "statement": "A password-backed system MUST NOT store plaintext, reversibly encrypted passwords, or fast general-purpose hashes as password verifiers. It MUST use a maintained, purpose-built password-hashing scheme with a per-password unique salt and stored parameters.",
+      "description": "A password-backed system MUST NOT store plaintext, reversibly encrypted passwords, or fast general-purpose hashes as password verifiers. It MUST use a maintained, purpose-built password-hashing scheme with a per-password unique salt and stored parameters.",
+      "applicability": "Every password verifier, migration path, backup, reset/import flow, and authentication fallback in scope.",
+      "rationale": "Database disclosure otherwise permits fast offline guessing or direct credential recovery and reuse.",
+      "threat_model_related": [
+        "Credential database theft, offline cracking, credential stuffing, insider access, backup exposure; STRIDE information disclosure/elevation of privilege."
+      ],
+      "scope": "Every password verifier, migration path, backup, reset/import flow, and authentication fallback in scope.",
+      "verification": {
+        "methods": [
+          "Inspect persistence and authentication code/config",
+          "seed synthetic credentials",
+          "verify salts/parameters differ",
+          "test successful and failed verification and legacy rehash",
+          "inspect logs/errors for password material. Confirm chosen work factor under the service's latency/resource budget and concurrency limit."
+        ],
+        "evidence": [
+          "Sanitized verifier-format sample, dependency/version, configuration, migration test result, benchmark environment/result, and a storage/logging trace showing no plaintext."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V6.2 (select level by context)",
+        "OWASP Password Storage Cheat Sheet (living guidance",
+        "see sources below)",
+        "NIST SP 800-63B-4 where adopted",
+        "RFC 9106 for Argon2 algorithm details, not a universal policy mandate."
+      ],
+      "exception_conditions": "Plaintext/reversible storage and fast hashes are not eligible for ordinary exceptions. A legacy migration gap must be isolated, time-limited, non-default, owner-assigned, and accompanied by compensating controls and a migration deadline.",
+      "source_document": "references/authentication/identity-and-authentication.md"
+    },
+    {
+      "id": "ASR-AUTHZ-001",
+      "title": "Deny by default and mediate each protected operation",
+      "normative_level": "MUST NOT",
+      "statement": "Protected operations MUST have an explicit server-side authorization decision at the effective enforcement point. Unknown, missing, malformed, timed-out, or failed policy inputs MUST NOT grant access. Public operations MUST be explicitly identified as public.",
+      "description": "Protected operations MUST have an explicit server-side authorization decision at the effective enforcement point. Unknown, missing, malformed, timed-out, or failed policy inputs MUST NOT grant access. Public operations MUST be explicitly identified as public.",
+      "applicability": "Every protected operation including API handlers, nested/bulk actions, resolvers, workers, admin functions, and data export.",
+      "rationale": "Authentication, a global middleware check, gateway policy, and route obscurity do not establish permission for every action/resource.",
+      "threat_model_related": [
+        "Bypass, IDOR/BOLA, BFLA, confused deputy, policy-service outage, malformed/stale attributes; STRIDE elevation of privilege and tampering."
+      ],
+      "scope": "Every protected operation including API handlers, nested/bulk actions, resolvers, workers, admin functions, and data export.",
+      "verification": {
+        "methods": [
+          "Inventory reachable operations",
+          "trace each to PEP and decision source",
+          "test unauthenticated, authenticated-but-unprivileged, malformed/missing context, unavailable PDP, and success for an authorized principal."
+        ],
+        "evidence": [
+          "Operation-to-policy trace matrix, policy version/hash, negative and positive test output, and a failure-injection result for policy/identity outage."
+        ]
+      },
+      "normative_references": [
+        "RFC 2119/8174 language as adopted here",
+        "OWASP ASVS 5.0.0 V8.3.1 (select level by context)",
+        "OWASP Authorization Cheat Sheet."
+      ],
+      "exception_conditions": "An operation may be public only through explicit threat-model classification and evidence that its data/action is intended for public access. Any other deviation requires a scoped formal exception with compensating controls and expiry.",
+      "source_document": "references/authorization/access-control.md"
+    },
+    {
+      "id": "ASR-AUTHZ-002",
+      "title": "Authorize resource, function, and property access",
+      "normative_level": "MUST NOT",
+      "statement": "Each request MUST verify access to the specific function and each resource/object involved, and MUST constrain returned or mutable properties to the caller's permissions. Client-controlled identifiers or ownership claims MUST NOT be used as the sole authorization basis.",
+      "description": "Each request MUST verify access to the specific function and each resource/object involved, and MUST constrain returned or mutable properties to the caller's permissions. Client-controlled identifiers or ownership claims MUST NOT be used as the sole authorization basis.",
+      "applicability": "Identifier-based reads/writes, nested objects, list/search/export, batch APIs, field-level APIs, and delegated actions.",
+      "rationale": "Endpoint authentication and object-ID unpredictability do not prevent BOLA/IDOR, BFLA, or excessive data exposure/mass assignment.",
+      "threat_model_related": [
+        "Horizontal/vertical privilege escalation, object substitution, bulk access, property-level disclosure, mass assignment, confused deputy."
+      ],
+      "scope": "Identifier-based reads/writes, nested objects, list/search/export, batch APIs, field-level APIs, and delegated actions.",
+      "verification": {
+        "methods": [
+          "Substitute another user's and tenant's IDs, call privileged functions as a lower role, read/write every sensitive field, test batch partial failure, and compare serialized responses to role/property policy."
+        ],
+        "evidence": [
+          "Route/command and field matrix; sanitized source path from principal and resource load to policy decision and serializer; executable negative-test results."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V8.2.1–V8.2.3 (select level by context)",
+        "OWASP Authorization Cheat Sheet",
+        "OWASP API Security Top 10 (BOLA, BFLA, object-property authorization)."
+      ],
+      "exception_conditions": "No exception for cross-tenant access without an explicit, narrow sharing/delegation grant. Other deviations require a formal scoped exception, data minimization, owner, residual-risk rationale, and expiry.",
+      "source_document": "references/authorization/access-control.md"
+    },
+    {
+      "id": "ASR-AUTHZ-003",
+      "title": "Preserve tenant isolation",
+      "normative_level": "MUST",
+      "statement": "A tenant-scoped operation MUST derive tenant context from a trusted identity/policy source, constrain data access and side effects to that tenant, and reject cross-tenant access without an explicit authorized sharing grant.",
+      "description": "A tenant-scoped operation MUST derive tenant context from a trusted identity/policy source, constrain data access and side effects to that tenant, and reject cross-tenant access without an explicit authorized sharing grant.",
+      "applicability": "Every tenant-aware read/write, database connection, cache, message, object store, worker, export, support/admin path, and shared aggregation.",
+      "rationale": "Missing tenant predicates or stale tenant context can expose or mutate another tenant's data even when the requester is authenticated.",
+      "threat_model_related": [
+        "Cross-tenant data access, tenant confused deputy, cache key collision, connection-pool context leak, background-job scope loss, RLS bypass."
+      ],
+      "scope": "Every tenant-aware read/write, database connection, cache, message, object store, worker, export, support/admin path, and shared aggregation.",
+      "verification": {
+        "methods": [
+          "Run paired tenants with distinct synthetic sentinels",
+          "attempt ID substitution, query/filter manipulation, reused pooled connections, queued job replay, cache collisions, and admin/support paths",
+          "verify noninterference except documented shared outputs."
+        ],
+        "evidence": [
+          "Tenant-flow map, policy/query/RLS configuration, actual-role integration test results, sanitized cross-tenant deny evidence, and a list of intentional cross-tenant grants."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V8.2.2–V8.2.3 and V8.4.1 (select level by context)",
+        "OWASP API Security Top 10:2023 (risk taxonomy, not a full requirements set)",
+        "OWASP Multi-Tenant Application Security Cheat Sheet."
+      ],
+      "exception_conditions": "No blanket exception is valid. Each intentional cross-tenant flow needs an explicit grant model, named scope, affected data, owner, auditability, revocation method, and verification.",
+      "source_document": "references/authorization/access-control.md"
+    },
+    {
+      "id": "ASR-AUTHZ-004",
+      "title": "Bound cached and delegated decisions",
+      "normative_level": "MUST NOT",
+      "statement": "Cached or delegated authorization MUST preserve all decision-relevant scope and MUST have a documented freshness, revocation, and failure policy. A service acting for a caller MUST NOT exercise broader authority than the authorized delegation and its own permitted operation.",
+      "description": "Cached or delegated authorization MUST preserve all decision-relevant scope and MUST have a documented freshness, revocation, and failure policy. A service acting for a caller MUST NOT exercise broader authority than the authorized delegation and its own permitted operation.",
+      "applicability": "Authorization caches, policy replicas, access tokens/capabilities, service-to-service calls, long-running work, and revocation paths.",
+      "rationale": "Stale allow decisions and overbroad workload credentials turn revocation or delegation into privilege escalation.",
+      "threat_model_related": [
+        "Stale role/relationship, race with revocation, token replay, audience confusion, overprivileged service, confused deputy."
+      ],
+      "scope": "Authorization caches, policy replicas, access tokens/capabilities, service-to-service calls, long-running work, and revocation paths.",
+      "verification": {
+        "methods": [
+          "Race policy mutation/revocation with a protected operation",
+          "test wrong tenant/resource/audience/action, PDP partition, replica lag, stale cache, delegated token expiry/reuse, and downstream service behavior."
+        ],
+        "evidence": [
+          "Cache-key/freshness design, revocation SLO tied to risk, delegation schema, credential scopes, concurrency/partition test output, and current policy-version evidence."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V8.3.2–V8.3.3 and V10.4.5 for OAuth public-client refresh-token replay where applicable",
+        "RFC 9700 §§2.2 and 4.14",
+        "OWASP Authorization Cheat Sheet."
+      ],
+      "exception_conditions": "Only a documented bounded stale-allow interval for named low-impact actions may be excepted; include max duration, affected principals/resources, compensating detection, accountable owner, and expiry. Failure must still deny high-impact operations.",
+      "source_document": "references/authorization/access-control.md"
+    },
+    {
+      "id": "ASR-AZ-001",
+      "normative_level": "MUST",
+      "statement": "Authorization MUST be server-side and explicit for each protected action, object, function and sensitive property; identifiers or authentication alone MUST NOT imply access.",
+      "applicability": "All APIs, UI-backed operations, jobs and internal service calls that touch protected resources.",
+      "rationale": "Object/function/property checks at the operation boundary stop BOLA, BFLA, IDOR and mass-assignment escalation.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "information_disclosure",
+        "tampering"
+      ],
+      "scope": "Policy enforcement and decision points, resource ownership, output filtering and field mutation.",
+      "verification": {
+        "methods": [
+          "authorization_matrix_validation",
+          "negative_test_generation",
+          "policy_conflict_and_escalation_analysis"
+        ],
+        "evidence": [
+          "actor/action/resource/condition matrix",
+          "cross-user/tenant/property denials",
+          "policy decision trace"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "OWASP-API-2023",
+        "CWE-862",
+        "CWE-639"
+      ],
+      "exception_conditions": "Explicit public access or delegation requires documented scope, audience, expiry/revocation and audit behavior.",
+      "title": "Authorization MUST be server-side and explicit for each protected action, object, function and sensitive property; identifiers or authentication alone MUST NOT imply access",
+      "description": "Authorization MUST be server-side and explicit for each protected action, object, function and sensitive property; identifiers or authentication alone MUST NOT imply access.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-AZ-002",
+      "normative_level": "MUST",
+      "statement": "Tenant identity MUST be derived from authenticated server-side context and enforced in every tenant-bound query, cache key, object store operation, job and export.",
+      "applicability": "Multi-tenant systems and shared infrastructure containing tenant-owned state.",
+      "rationale": "Client-supplied tenant/owner fields and missing predicates create cross-tenant access.",
+      "threat_model_related": [
+        "information_disclosure",
+        "tampering",
+        "elevation_of_privilege"
+      ],
+      "scope": "Application and storage boundaries, RLS/session context, caches, events and background work.",
+      "verification": {
+        "methods": [
+          "tenant_matrix_tests",
+          "database_role_tests",
+          "static_policy_analysis"
+        ],
+        "evidence": [
+          "cross-tenant negative tests",
+          "storage policy under production-like role",
+          "async tenant context binding"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "OWASP-API-2023",
+        "CWE-639"
+      ],
+      "exception_conditions": "Sharing across tenants is allowed only by an explicit, revocable, auditable relationship; platform admin access uses separate privileged policy.",
+      "title": "Tenant identity MUST be derived from authenticated server-side context and enforced in every tenant-bound query, cache key, object store operation, job and export",
+      "description": "Tenant identity MUST be derived from authenticated server-side context and enforced in every tenant-bound query, cache key, object store operation, job and export.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-CRYPTO-001",
+      "normative_level": "MUST",
+      "statement": "Production cryptography MUST use maintained platform/library implementations and established protocols, with authenticated encryption when confidentiality and integrity are both required.",
+      "applicability": "Authentication, key establishment, storage protection, signatures and transport security.",
+      "rationale": "Homegrown primitives and incorrect composition create subtle, severe weaknesses.",
+      "threat_model_related": [
+        "tampering",
+        "information_disclosure",
+        "spoofing"
+      ],
+      "scope": "Algorithm selection, randomness, nonce lifecycle, comparison, key derivation, certificates and rotation.",
+      "verification": {
+        "methods": [
+          "configuration_validation",
+          "dependency_review",
+          "protocol_and_key_design_review"
+        ],
+        "evidence": [
+          "algorithm/library/version and applicable source",
+          "nonce/key lifecycle",
+          "TLS certificate validation enabled"
+        ]
+      },
+      "normative_references": [
+        "RFC-9846",
+        "RFC-9325",
+        "RFC-9106",
+        "NIST-800-57r5",
+        "RFC-10015"
+      ],
+      "exception_conditions": "Experimental implementations must be isolated and labeled non-production; a legacy exception includes scope, controls, owner and migration deadline.",
+      "title": "Production cryptography MUST use maintained platform/library implementations and established protocols, with authenticated encryption when confidentiality and integrity are both re",
+      "description": "Production cryptography MUST use maintained platform/library implementations and established protocols, with authenticated encryption when confidentiality and integrity are both required.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-CRYPTO-002",
+      "title": "Preserve integrity and nonce/key-use invariants",
+      "normative_level": "MUST NOT",
+      "statement": "When a system requires integrity or origin authentication, it MUST use an authenticated construction or a correctly composed standardized MAC/signature. AEAD nonce/IV requirements and key-use limits MUST be enforced across all processes and regions sharing a key. Authentication failure MUST NOT release or act on unauthenticated plaintext.",
+      "description": "When a system requires integrity or origin authentication, it MUST use an authenticated construction or a correctly composed standardized MAC/signature. AEAD nonce/IV requirements and key-use limits MUST be enforced across all processes and regions sharing a key. Authentication failure MUST NOT release or act on unauthenticated plaintext.",
+      "applicability": "Stored and transmitted encrypted data, signed assertions, encrypted tokens, message queues, replicated writers, and cryptographic error paths.",
+      "rationale": "Nonce reuse or omitted integrity can allow undetected modification, key recovery, or cross-context ciphertext substitution.",
+      "threat_model_related": [
+        "Tampering, nonce collision/reuse, chosen-ciphertext attack, cross-tenant ciphertext swap, replay, parser differential."
+      ],
+      "scope": "Stored and transmitted encrypted data, signed assertions, encrypted tokens, message queues, replicated writers, and cryptographic error paths.",
+      "verification": {
+        "methods": [
+          "Review construction and key/nonce scope",
+          "test tampered ciphertext/tag/AAD, key and nonce reuse detection, tenant/record substitution, replay, and no partial plaintext side effect",
+          "inject concurrency/restart conditions into nonce allocation."
+        ],
+        "evidence": [
+          "Algorithm and format documentation, nonce/key usage accounting, distributed uniqueness strategy, tamper/replay test output, and audited failure behavior."
+        ]
+      },
+      "normative_references": [
+        "RFC 5116 AEAD interface",
+        "NIST SP 800-38D for GCM (publication under revision",
+        "check latest status)",
+        "OWASP Cryptographic Storage Cheat Sheet",
+        "OWASP ASVS 5.0.0 V11."
+      ],
+      "exception_conditions": "No exception for known nonce reuse or action on unauthenticated plaintext. For unavailable integrity on legacy records, formally scope read-only migration and prevent the legacy form from being treated as trusted input for privileged actions.",
+      "source_document": "references/cryptography/cryptographic-controls.md"
+    },
+    {
+      "id": "ASR-CRYPTO-003",
+      "title": "Manage keys through a tested lifecycle",
+      "normative_level": "MUST",
+      "statement": "Keys that protect production data or authority MUST have an identified owner, purpose, access scope, protection boundary, lifecycle, backup/recovery and compromise procedure. Key rotation or revocation MUST be supported where the security objective requires it.",
+      "description": "Keys that protect production data or authority MUST have an identified owner, purpose, access scope, protection boundary, lifecycle, backup/recovery and compromise procedure. Key rotation or revocation MUST be supported where the security objective requires it.",
+      "applicability": "Encryption/signing/MAC keys, peppers, TLS private keys, token signing keys, recovery/lookup secrets, and KMS/HSM permissions.",
+      "rationale": "Correct algorithms fail operationally when keys are leaked, shared across purposes, irrecoverable, unrotatable, or retained after compromise.",
+      "threat_model_related": [
+        "Key theft, insider misuse, environment crossover, service outage, lost key, stale credential, long-term ciphertext exposure."
+      ],
+      "scope": "Encryption/signing/MAC keys, peppers, TLS private keys, token signing keys, recovery/lookup secrets, and KMS/HSM permissions.",
+      "verification": {
+        "methods": [
+          "Review inventory and IAM policy",
+          "exercise routine rotation, revocation, backup/restore, KMS outage, key overlap, and compromise runbook using synthetic data",
+          "confirm new writes use active key and historical decrypt/verify access is restricted."
+        ],
+        "evidence": [
+          "Dated key inventory, owner and purpose, access policy, rotation run, restore result, compromise scenario evidence, and records of key retirement."
+        ]
+      },
+      "normative_references": [
+        "NIST SP 800-57 Part 1 Rev. 5",
+        "NIST SP 800-131A Rev. 2 and revision status",
+        "OWASP Key Management and Cryptographic Storage Cheat Sheets",
+        "OWASP ASVS 5.0.0 V11."
+      ],
+      "exception_conditions": "A legacy key with no automated rotation may be excepted only if bounded to a named dataset/service, access is restricted, residual risk and recovery impact are accepted by an accountable owner, compensating monitoring is active, and a dated migration/review is recorded.",
+      "source_document": "references/cryptography/cryptographic-controls.md"
+    },
+    {
+      "id": "ASR-CRYPTO-004",
+      "title": "Use maintained cryptographic implementations",
+      "normative_level": "MUST NOT",
+      "statement": "Production code MUST use maintained, reviewed library/platform implementations of standardized cryptographic constructions and protocols. It MUST NOT implement proprietary primitives or enable obsolete/weak algorithms for new confidentiality, integrity, authentication, or key establishment.",
+      "description": "Production code MUST use maintained, reviewed library/platform implementations of standardized cryptographic constructions and protocols. It MUST NOT implement proprietary primitives or enable obsolete/weak algorithms for new confidentiality, integrity, authentication, or key establishment.",
+      "applicability": "Application code, configuration, data formats, TLS clients/servers, token validators, build artifacts, and cryptographic dependencies.",
+      "rationale": "Design or implementation mistakes in custom primitives and deprecated choices can invalidate security guarantees while appearing cryptographic.",
+      "threat_model_related": [
+        "Offline recovery, forgery, downgrade, side-channel exposure, invalid certificate, algorithm confusion, long-term confidentiality loss."
+      ],
+      "scope": "Application code, configuration, data formats, TLS clients/servers, token validators, build artifacts, and cryptographic dependencies.",
+      "verification": {
+        "methods": [
+          "Inventory call sites, dependencies, algorithms and protocol profiles",
+          "inspect runtime configuration and library advisories",
+          "test negative verification, downgrade rejection, certificate hostname/chain errors, and algorithm allowlist behavior."
+        ],
+        "evidence": [
+          "Cryptographic inventory, library/version/configuration, source-to-sink mapping, negative test output, current official policy baseline, and any deprecation migration record."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V11",
+        "NIST SP 800-131A Rev. 2 (with its revision status checked)",
+        "current relevant IETF/NIST cryptographic standard for the construction."
+      ],
+      "exception_conditions": "No exception for custom production primitives or disabled certificate verification. Legacy compatibility requires a formal, isolated, time-bounded exception that prevents new protection under the legacy mode and includes a migration deadline.",
+      "source_document": "references/cryptography/cryptographic-controls.md"
+    },
+    {
+      "id": "ASR-DATA-001",
+      "normative_level": "MUST",
+      "statement": "Sensitive data MUST have classification, purpose, access, retention, deletion, export and protection requirements across its lifecycle.",
+      "applicability": "Personal, confidential, regulated, tenant-owned or security-sensitive information.",
+      "rationale": "Unclassified copies, logs and backups bypass the primary datastore's access controls.",
+      "threat_model_related": [
+        "information_disclosure",
+        "tampering",
+        "repudiation"
+      ],
+      "scope": "Collection, use, storage, transit, logs, backup, derived content and deletion.",
+      "verification": {
+        "methods": [
+          "data_inventory_review",
+          "access_and_retention_tests"
+        ],
+        "evidence": [
+          "data classification/flow mapping",
+          "encryption/access config",
+          "deletion and log redaction result"
+        ]
+      },
+      "normative_references": [
+        "LGPD-13709",
+        "GDPR-2016-679",
+        "ASVS-5.0.0"
+      ],
+      "exception_conditions": "Legal retention may override deletion only with documented basis and narrow access; this is technical guidance, not a legal determination.",
+      "title": "Sensitive data MUST have classification, purpose, access, retention, deletion, export and protection requirements across its lifecycle",
+      "description": "Sensitive data MUST have classification, purpose, access, retention, deletion, export and protection requirements across its lifecycle.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-DATA-002",
+      "normative_level": "MUST",
+      "statement": "Tenant identity and authorization context MUST be carried and verified across every data access and derived operation; cache keys and exports MUST include effective tenant scope.",
+      "applicability": "Shared multi-tenant storage, caches, search indexes, queues or exports.",
+      "rationale": "Secondary paths frequently omit the primary request's ownership filter.",
+      "threat_model_related": [
+        "information_disclosure",
+        "tampering",
+        "elevation_of_privilege"
+      ],
+      "scope": "Persistence and all copies/derived data, including replicas and background workers.",
+      "verification": {
+        "methods": [
+          "non_interference_tests",
+          "cache_key_review",
+          "queue_context_tests"
+        ],
+        "evidence": [
+          "tenant substitution denied in each path",
+          "cache isolation test",
+          "tenant-bound worker input"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "OWASP-API-2023",
+        "CWE-639"
+      ],
+      "exception_conditions": "Shared aggregate output requires explicit aggregation policy and demonstrated non-disclosure of tenant-level records.",
+      "title": "Tenant identity and authorization context MUST be carried and verified across every data access and derived operation; cache keys and exports MUST include effective tenant scope",
+      "description": "Tenant identity and authorization context MUST be carried and verified across every data access and derived operation; cache keys and exports MUST include effective tenant scope.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-DATA-003",
+      "title": "Data use and retention are explicit and minimized",
+      "normative_level": "MUST",
+      "statement": "Data handling MUST be tied to declared purpose, classification, recipients, retention and deletion behavior. The design SHOULD minimize sensitive fields, copies and precision, and MUST preserve a way to prove which systems and downstream copies are in scope.",
+      "description": "Data handling MUST be tied to declared purpose, classification, recipients, retention and deletion behavior. The design SHOULD minimize sensitive fields, copies and precision, and MUST preserve a way to prove which systems and downstream copies are in scope.",
+      "applicability": "Personal, sensitive, tenant, credential, payment, health, business-confidential and model-training/inference data.",
+      "rationale": "Unnecessary collection and replication expand the attack surface and make authorization, breach response and deletion less reliable.",
+      "threat_model_related": [
+        "Information disclosure",
+        "privacy harm",
+        "retention drift",
+        "excessive data collection",
+        "uncontrolled export."
+      ],
+      "scope": "Personal, sensitive, tenant, credential, payment, health, business-confidential and model-training/inference data.",
+      "verification": {
+        "methods": [
+          "Trace representative fields through code, schemas, event stores, logs, caches, backups and exports",
+          "test retention/deletion",
+          "inspect masking and access permissions",
+          "identify unobserved provider copies."
+        ],
+        "evidence": [
+          "Data inventory/classification, purpose and retention owner, sanitized schema/flow references, deletion test and limitations."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "NIST CSF 2.0",
+        "LGPD (Law 13.709/2018)",
+        "GDPR (Regulation (EU) 2016/679), where applicable."
+      ],
+      "exception_conditions": "Retention needed for legal or operational purposes requires accountable legal/privacy review, exact fields and systems, basis, access and expiry/review. This technical requirement is not a legal determination.",
+      "source_document": "references/data-security/data-lifecycle-and-isolation.md"
+    },
+    {
+      "id": "ASR-DATA-004",
+      "title": "Tenant context is preserved across all data operations",
+      "normative_level": "MUST NOT",
+      "statement": "A multi-tenant system MUST enforce tenant authorization on every read, write, cache, search, queue, export, backup-restore and administrative path that can select tenant data. Tenant context MUST be bound to verified authority and MUST NOT be accepted as an unchecked caller assertion.",
+      "description": "A multi-tenant system MUST enforce tenant authorization on every read, write, cache, search, queue, export, backup-restore and administrative path that can select tenant data. Tenant context MUST be bound to verified authority and MUST NOT be accepted as an unchecked caller assertion.",
+      "applicability": "Any shared data store or service handling more than one tenant, including analytics and support tooling.",
+      "rationale": "A single omitted query or asynchronous path can expose or corrupt another customer's data.",
+      "threat_model_related": [
+        "Cross-tenant IDOR/BOLA",
+        "confused deputy",
+        "stale cache key",
+        "background-job context loss",
+        "overprivileged database account."
+      ],
+      "scope": "Any shared data store or service handling more than one tenant, including analytics and support tooling.",
+      "verification": {
+        "methods": [
+          "Create two synthetic tenants",
+          "test object substitution, omitted tenant filters, pagination, joins, caches, async retries, exports and admin/service paths",
+          "test every connection-pool reuse path if database context is session-bound."
+        ],
+        "evidence": [
+          "Tenant-aware permission matrix, test fixture/results, query/policy evidence, database roles, bypass paths and scope limitations."
+        ]
+      },
+      "normative_references": [
+        "OWASP API Security Top 10 2023 API1/API3",
+        "OWASP ASVS 5.0.0",
+        "CWE-639",
+        "OWASP multi-tenant guidance where applicable."
+      ],
+      "exception_conditions": "Cross-tenant processing is permitted only for a named, authorized operation with explicit principal/purpose, minimum data, audit, separation-of-duty and test evidence. No exception legitimizes incidental cross-tenant access.",
+      "source_document": "references/data-security/data-lifecycle-and-isolation.md"
+    },
+    {
+      "id": "ASR-DIST-001",
+      "normative_level": "MUST",
+      "statement": "Service-to-service calls and security-sensitive messages MUST authenticate the workload, authorize the action and define behavior for timeout, stale state, replay and partial failure.",
+      "applicability": "Distributed services, queues, events, caches and multi-region systems.",
+      "rationale": "Network location and successful upstream delivery do not identify or authorize a workload.",
+      "threat_model_related": [
+        "spoofing",
+        "tampering",
+        "replay",
+        "denial_of_service",
+        "elevation_of_privilege"
+      ],
+      "scope": "Identity propagation, mTLS or equivalent, broker ACLs, retries, circuits, caches, revocation and regional replication.",
+      "verification": {
+        "methods": [
+          "message_auth_tests",
+          "fault_injection",
+          "revocation_consistency_tests"
+        ],
+        "evidence": [
+          "workload identity binding",
+          "unauthorized producer/consumer denial",
+          "stale policy and outage behavior"
+        ]
+      },
+      "normative_references": [
+        "NIST-CSF-2.0",
+        "RFC-9325",
+        "RFC-9421",
+        "ASVS-5.0.0"
+      ],
+      "exception_conditions": "Network segmentation alone is insufficient authority. A lower-assurance internal channel requires a documented threat assessment and independent controls.",
+      "title": "Service-to-service calls and security-sensitive messages MUST authenticate the workload, authorize the action and define behavior for timeout, stale state, replay and partial failu",
+      "description": "Service-to-service calls and security-sensitive messages MUST authenticate the workload, authorize the action and define behavior for timeout, stale state, replay and partial failure.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-DIST-002",
+      "normative_level": "MUST",
+      "statement": "Authenticated messages MUST bind integrity protection to the intended sender, recipient, operation, freshness window and replay/idempotency identifier where applicable.",
+      "applicability": "Webhooks, signed events, commands, inter-service messages and retried state-changing requests.",
+      "rationale": "Valid signatures can still be replayed or redirected when context and freshness are not bound.",
+      "threat_model_related": [
+        "spoofing",
+        "tampering",
+        "replay"
+      ],
+      "scope": "Signing inputs, key selection, timestamp/nonce validation, deduplication and side effects.",
+      "verification": {
+        "methods": [
+          "tampered_message_tests",
+          "replay_tests",
+          "key_rotation_tests"
+        ],
+        "evidence": [
+          "signature context documented",
+          "duplicate/reordered request outcome",
+          "old key and timestamp handling"
+        ]
+      },
+      "normative_references": [
+        "RFC-9421",
+        "RFC-9700",
+        "RFC-9846"
+      ],
+      "exception_conditions": "Idempotent public operations may not need signed requests when there is no authority or integrity risk; document the risk and rate/resource bounds.",
+      "title": "Authenticated messages MUST bind integrity protection to the intended sender, recipient, operation, freshness window and replay/idempotency identifier where applicable",
+      "description": "Authenticated messages MUST bind integrity protection to the intended sender, recipient, operation, freshness window and replay/idempotency identifier where applicable.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-DIST-003",
+      "title": "Distributed calls preserve identity, authority and message integrity",
+      "normative_level": "MUST",
+      "statement": "A protected service operation or queued action MUST authenticate its calling workload, validate the delegated or service principal, authorize the specific action/resource and verify integrity/replay semantics applicable to its channel.",
+      "description": "A protected service operation or queued action MUST authenticate its calling workload, validate the delegated or service principal, authorize the specific action/resource and verify integrity/replay semantics applicable to its channel.",
+      "applicability": "Service-to-service APIs, internal/admin services, queues, event buses, webhooks, scheduled jobs, multi-region replication and service mesh identities.",
+      "rationale": "Trust can be lost or confused when a request crosses gateways, queues, proxies, retries or asynchronous execution.",
+      "threat_model_related": [
+        "Spoofed workload",
+        "confused deputy",
+        "forged event",
+        "replay",
+        "message tampering",
+        "tenant-context substitution",
+        "overprivileged service account."
+      ],
+      "scope": "Service-to-service APIs, internal/admin services, queues, event buses, webhooks, scheduled jobs, multi-region replication and service mesh identities.",
+      "verification": {
+        "methods": [
+          "Test wrong workload/audience, altered and duplicate messages, missing tenant/resource context, revoked caller and direct resource-owner invocation",
+          "inspect real identity trust configuration and broker ACLs."
+        ],
+        "evidence": [
+          "Identity issuer/audience, workload mapping, authorization policy, message contract, signature/MAC or broker integrity properties, negative tests and deployment facts not visible from source."
+        ]
+      },
+      "normative_references": [
+        "NIST SP 800-207",
+        "OWASP ASVS 5.0.0",
+        "RFC 8705 where mutual TLS OAuth client authentication is used",
+        "protocol-specific broker documentation."
+      ],
+      "exception_conditions": "Anonymous internal calls are not a default exception. A truly public action needs explicit public authorization semantics, abuse controls and narrow resource scope.",
+      "source_document": "references/distributed-security/service-and-message-boundaries.md"
+    },
+    {
+      "id": "ASR-DIST-004",
+      "title": "Revocation and partial failure have bounded security effects",
+      "normative_level": "MUST NOT",
+      "statement": "Security-relevant caches, leases, tokens, replica decisions and failure fallbacks MUST have a declared staleness/revocation bound; protected actions MUST NOT use unavailable or stale authorization as an implicit allow.",
+      "description": "Security-relevant caches, leases, tokens, replica decisions and failure fallbacks MUST have a declared staleness/revocation bound; protected actions MUST NOT use unavailable or stale authorization as an implicit allow.",
+      "applicability": "Distributed authorization, identity, session, key, rate-limit and entitlement state; multi-region or cached systems.",
+      "rationale": "Outages and stale replicated state can preserve authority after revocation or bypass policy services.",
+      "threat_model_related": [
+        "Fail-open decision",
+        "stale privilege",
+        "race with revocation",
+        "cross-region inconsistency",
+        "duplicate side effect."
+      ],
+      "scope": "Distributed authorization, identity, session, key, rate-limit and entitlement state; multi-region or cached systems.",
+      "verification": {
+        "methods": [
+          "Race revocation against operation, inject policy service timeout, create stale cache/replica state, reorder retries, skew clocks and restart one instance",
+          "assert a bounded result and no unauthorized effect."
+        ],
+        "evidence": [
+          "Staleness objective, cache/invalidation design, fault-injection tests, replica topology, side-effect result, measured clock assumptions and remaining modes."
+        ]
+      },
+      "normative_references": [
+        "NIST SP 800-207",
+        "OWASP ASVS 5.0.0",
+        "RFC 7009 where OAuth token revocation is used."
+      ],
+      "exception_conditions": "A bounded stale-read mode MAY be accepted only for explicitly classified read-only data/actions, with precise maximum staleness, tenant scope, owner, compensating controls, expiry/review and residual risk. It cannot apply to privilege elevation, financial mutation or prohibited cross-tenant access.",
+      "source_document": "references/distributed-security/service-and-message-boundaries.md"
+    },
+    {
+      "id": "ASR-EXC-001",
+      "normative_level": "MUST",
+      "statement": "A security exception MUST identify the exact requirement, scope, owner, rationale, residual risk, controls, approver, evidence and review/expiry date.",
+      "applicability": "Any accepted deviation from a SHOULD or an otherwise-exception-eligible MUST requirement.",
+      "rationale": "Explicit exception metadata makes risk acceptance reviewable and prevents permanent silent bypass.",
+      "threat_model_related": [
+        "tampering",
+        "repudiation",
+        "elevation_of_privilege"
+      ],
+      "scope": "Exception storage, gate linkage, applicability, validity and remediation/removal.",
+      "verification": {
+        "methods": [
+          "schema_validation",
+          "date_and_scope_checks",
+          "owner_authorization_review"
+        ],
+        "evidence": [
+          "current approved exception",
+          "finding remains visible",
+          "expired or mismatched exception rejected"
+        ]
+      },
+      "normative_references": [
+        "RFC-2119",
+        "RFC-8174",
+        "NIST-SSDF-1.1"
+      ],
+      "exception_conditions": "This requirement cannot itself be excepted. An exception never permits hiding a known finding or claiming a control is verified.",
+      "title": "A security exception MUST identify the exact requirement, scope, owner, rationale, residual risk, controls, approver, evidence and review/expiry date",
+      "description": "A security exception MUST identify the exact requirement, scope, owner, rationale, residual risk, controls, approver, evidence and review/expiry date.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-FILE-001",
+      "normative_level": "MUST",
+      "statement": "Untrusted files MUST be processed under explicit type, size, path, time and resource limits in an isolated context; client-declared filename or MIME type MUST NOT alone authorize processing.",
+      "applicability": "Uploads, archives, media, documents, imports, previews and object storage.",
+      "rationale": "Parser exploits, path traversal and decompression/resource bombs cross file and process boundaries.",
+      "threat_model_related": [
+        "tampering",
+        "information_disclosure",
+        "denial_of_service",
+        "elevation_of_privilege"
+      ],
+      "scope": "Reception, temporary storage, scan/transform, archive extraction, delivery and cleanup.",
+      "verification": {
+        "methods": [
+          "malformed_file_tests",
+          "resource_budget_tests",
+          "path_boundary_tests"
+        ],
+        "evidence": [
+          "content signature/type checks",
+          "bounded isolated processor config",
+          "path traversal and oversize rejection"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "CWE-434",
+        "WSTG-4.2"
+      ],
+      "exception_conditions": "Inline processing is acceptable only where the parser is bounded and isolated to the same threat standard; record actual sandbox guarantees.",
+      "title": "Untrusted files MUST be processed under explicit type, size, path, time and resource limits in an isolated context; client-declared filename or MIME type MUST NOT alone authorize p",
+      "description": "Untrusted files MUST be processed under explicit type, size, path, time and resource limits in an isolated context; client-declared filename or MIME type MUST NOT alone authorize processing.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-FILE-002",
+      "title": "File identity and retrieval authority are independent of filenames",
+      "normative_level": "MUST NOT",
+      "statement": "The application MUST map opaque server-managed object identity to authorized owner/tenant and operation on every store, transform, export and retrieval path. Untrusted names or signed URLs MUST NOT become durable authorization.",
+      "description": "The application MUST map opaque server-managed object identity to authorized owner/tenant and operation on every store, transform, export and retrieval path. Untrusted names or signed URLs MUST NOT become durable authorization.",
+      "applicability": "Local filesystems, object storage, temporary files, CDN/origin delivery, multipart uploads and background conversions.",
+      "rationale": "Path traversal, predictable ownership assumptions and long-lived bearer URLs can expose objects across users or tenants.",
+      "threat_model_related": [
+        "IDOR/BOLA",
+        "path traversal",
+        "cache leakage",
+        "signed-URL replay",
+        "public object-storage misconfiguration."
+      ],
+      "scope": "Local filesystems, object storage, temporary files, CDN/origin delivery, multipart uploads and background conversions.",
+      "verification": {
+        "methods": [
+          "Attempt path traversal and object substitution across synthetic tenants",
+          "inspect effective bucket/object ACLs",
+          "test URL scope, expiry and cache behavior",
+          "verify cleanup and revocation expectations."
+        ],
+        "evidence": [
+          "Authorization decision, object key mapping, ACL/policy snapshot, tests and limits on provider-side visibility."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "OWASP API Security Top 10 2023 API1",
+        "CWE-22 and CWE-639."
+      ],
+      "exception_conditions": "Public file access is valid only when publication is an explicit product state with owner consent or policy, declared lifecycle and cache/derivative handling; public-by-default storage is not an exception.",
+      "source_document": "references/file-security/untrusted-content-processing.md"
+    },
+    {
+      "id": "ASR-FILE-003",
+      "title": "Untrusted files are processed under explicit format and resource bounds",
+      "normative_level": "MUST NOT",
+      "statement": "A file-processing path MUST enforce server-side size, count, parser and expansion limits and MUST validate content using controls appropriate to the intended format and effect. Client-supplied extension and MIME values alone MUST NOT determine trust or execution/rendering behavior.",
+      "description": "A file-processing path MUST enforce server-side size, count, parser and expansion limits and MUST validate content using controls appropriate to the intended format and effect. Client-supplied extension and MIME values alone MUST NOT determine trust or execution/rendering behavior.",
+      "applicability": "Upload, import, archive extraction, document/image/media processing, preview generation, OCR, download and external object-store ingestion.",
+      "rationale": "Decompression bombs, parser exploits, polyglots and oversized content can bypass superficial checks or exhaust service resources.",
+      "threat_model_related": [
+        "Malicious upload",
+        "parser RCE",
+        "path traversal",
+        "archive bomb",
+        "resource exhaustion",
+        "cross-tenant object substitution."
+      ],
+      "scope": "Upload, import, archive extraction, document/image/media processing, preview generation, OCR, download and external object-store ingestion.",
+      "verification": {
+        "methods": [
+          "Use synthetic malformed and boundary fixtures",
+          "assert rejection before unbounded work",
+          "test MIME mismatch, path escapes, nested archive quotas and tenant substitution. Do not use real malware or public targets in routine tests."
+        ],
+        "evidence": [
+          "Format/limit policy, fixture hashes and test outputs, worker isolation settings, storage ACLs and excluded parsers/providers."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "OWASP File Upload Cheat Sheet",
+        "CWE-22, CWE-409, CWE-434."
+      ],
+      "exception_conditions": "A format not inspectable by current tooling MUST remain quarantined or receive a documented restricted processing path with an owner and residual risk (`ASR-FILE-003`). Scanner outage is not automatic approval.",
+      "source_document": "references/file-security/untrusted-content-processing.md"
+    },
+    {
+      "id": "ASR-IN-001",
+      "normative_level": "MUST",
+      "statement": "Untrusted inputs MUST be parsed with bounded, context-specific validation and safe APIs; untrusted data MUST NOT be concatenated into executable query or command syntax.",
+      "applicability": "User, tenant, file, service, model, webhook and third-party inputs.",
+      "rationale": "Injection and parser confusion occur when data crosses into a different interpreter or resource domain.",
+      "threat_model_related": [
+        "tampering",
+        "elevation_of_privilege",
+        "denial_of_service"
+      ],
+      "scope": "SQL/NoSQL/LDAP/OS/template/HTML/URL parsers, serialization, redirects and input size/complexity.",
+      "verification": {
+        "methods": [
+          "negative_parser_tests",
+          "fuzzing",
+          "query_construction_review"
+        ],
+        "evidence": [
+          "parameterized/context-safe sink",
+          "malformed and oversized input rejection",
+          "resource bounds"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "CWE-89",
+        "WSTG-4.2",
+        "OWASP-Cheat-Sheets"
+      ],
+      "exception_conditions": "Intentional expression languages require a constrained grammar, resource budget, explicit purpose and sandbox boundary.",
+      "title": "Untrusted inputs MUST be parsed with bounded, context-specific validation and safe APIs; untrusted data MUST NOT be concatenated into executable query or command syntax",
+      "description": "Untrusted inputs MUST be parsed with bounded, context-specific validation and safe APIs; untrusted data MUST NOT be concatenated into executable query or command syntax.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-IN-002",
+      "title": "Preserve data/instruction separation through parsing and sinks",
+      "normative_level": "MUST",
+      "statement": "Values crossing an untrusted-input boundary MUST be parsed under an explicit, bounded grammar and MUST remain data at executable sinks unless an explicitly reviewed interpreter, authorization rule and isolation boundary permit execution.",
+      "description": "Values crossing an untrusted-input boundary MUST be parsed under an explicit, bounded grammar and MUST remain data at executable sinks unless an explicitly reviewed interpreter, authorization rule and isolation boundary permit execution.",
+      "applicability": "All external, persisted, imported, generated or model/tool-sourced input and every parse/execute/render/query/network/filesystem sink.",
+      "rationale": "Injection and parser differential flaws arise when one layer treats data as a different language or authority than the previous layer.",
+      "threat_model_related": [
+        "SQL/command/template/LDAP injection",
+        "XSS",
+        "SSRF",
+        "request smuggling",
+        "unsafe deserialization",
+        "path traversal",
+        "ReDoS",
+        "prompt/tool injection and resource exhaustion."
+      ],
+      "scope": "All external, persisted, imported, generated or model/tool-sourced input and every parse/execute/render/query/network/filesystem sink.",
+      "verification": {
+        "methods": [
+          "Trace source-to-sink paths",
+          "test metacharacters, malformed encodings, duplicate fields, canonicalization variants, oversized/nested input, and proxy/backend disagreement",
+          "verify parameterized or typed sink APIs and no forbidden side effects."
+        ],
+        "evidence": [
+          "Data-flow/source map",
+          "parser and sink configuration",
+          "representative negative vectors",
+          "resource limits",
+          "sandbox/egress policy where execution is intentional",
+          "sanitized regression results and uncovered paths."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "OWASP WSTG 4.2",
+        "CWE-20, CWE-74, CWE-78, CWE-79, CWE-89, CWE-918",
+        "relevant protocol/parser documentation for the actual stack."
+      ],
+      "exception_conditions": "An application expression feature requires an explicit grammar, purpose, principal/resource authorization, bounded execution, isolation and owner review. No exception permits untrusted code execution with ambient production authority.",
+      "source_document": "references/input-security/input-and-interpreter-boundaries.md"
+    },
+    {
+      "id": "ASR-INV-001",
+      "normative_level": "MUST",
+      "statement": "Protected actions MUST be denied unless an explicit applicable policy grants access.",
+      "applicability": "Any operation over protected data, behavior, identity or privilege.",
+      "rationale": "Unknown states and newly added paths must not inherit authority.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "spoofing"
+      ],
+      "scope": "Enforcement point and every alternate path, including jobs and administrative interfaces.",
+      "verification": {
+        "methods": [
+          "negative_policy_tests",
+          "failure_injection"
+        ],
+        "evidence": [
+          "unknown/absent policy denies",
+          "authorization dependency outage denies protected operation"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "OWASP-API-2023",
+        "NIST-SSDF-1.1"
+      ],
+      "exception_conditions": "Only explicitly public, non-mutating, non-sensitive operations proven by threat analysis may be excluded; record owner and review date.",
+      "title": "Protected actions MUST be denied unless an explicit applicable policy grants access",
+      "description": "Protected actions MUST be denied unless an explicit applicable policy grants access.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-002",
+      "normative_level": "MUST",
+      "statement": "Identities MUST receive only task-scoped permissions and credentials, and privilege elevation MUST have an accountable lifecycle.",
+      "applicability": "Human, workload, tenant, build, support and administrative identities.",
+      "rationale": "Excess privileges amplify compromise, abuse and operator error.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "spoofing"
+      ],
+      "scope": "Policies, credentials, delegation, token scopes, key use and service accounts.",
+      "verification": {
+        "methods": [
+          "permission_matrix_analysis",
+          "credential_lifecycle_review"
+        ],
+        "evidence": [
+          "principal-action-resource matrix",
+          "expired/revoked credential denial tests"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "NIST-800-63-4",
+        "NIST-CSF-2.0"
+      ],
+      "exception_conditions": "Temporary elevation requires purpose, approver, narrow scope, expiry, audit and revocation evidence.",
+      "title": "Identities MUST receive only task-scoped permissions and credentials, and privilege elevation MUST have an accountable lifecycle",
+      "description": "Identities MUST receive only task-scoped permissions and credentials, and privilege elevation MUST have an accountable lifecycle.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-003",
+      "normative_level": "MUST",
+      "statement": "Every protected access MUST be authorized at the effective operation/resource boundary using current applicable authority.",
+      "applicability": "Reads, writes, exports, batch work, async jobs, APIs and administrative operations.",
+      "rationale": "Front-end, gateway or earlier checks do not guarantee permission for a specific object, function or field.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "tampering"
+      ],
+      "scope": "Object-, function-, property-, field- and tenant-level decisions, including cached decisions.",
+      "verification": {
+        "methods": [
+          "entrypoint_mapping",
+          "cross_object_tests",
+          "revocation_cache_tests"
+        ],
+        "evidence": [
+          "operation-to-policy trace",
+          "owner/tenant substitution denied",
+          "revocation freshness results"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "OWASP-API-2023",
+        "WSTG-4.2"
+      ],
+      "exception_conditions": "Only explicitly public resources with no protected mutation or sensitive field may have no per-resource authorization.",
+      "title": "Every protected access MUST be authorized at the effective operation/resource boundary using current applicable authority",
+      "description": "Every protected access MUST be authorized at the effective operation/resource boundary using current applicable authority.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-004",
+      "normative_level": "MUST",
+      "statement": "Security control failures, invalid states and partial failures MUST NOT grant protected access or leave security-sensitive mutations inconsistent.",
+      "applicability": "Identity, authorization, parsing, storage, cryptography, queues, caches and upstream dependencies.",
+      "rationale": "Fail-open paths and partial transactions create bypasses and state confusion.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "tampering",
+        "denial_of_service"
+      ],
+      "scope": "Timeouts, errors, retries, outages, stale state and rollback behavior.",
+      "verification": {
+        "methods": [
+          "fault_injection",
+          "state_machine_tests",
+          "transaction_tests"
+        ],
+        "evidence": [
+          "denial during identity/policy outage",
+          "atomic rollback/idempotency observations"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "NIST-SSDF-1.1",
+        "OWASP-Top10-2025"
+      ],
+      "exception_conditions": "No exception permits fail-open protected access; read-only fallback is possible only if the asset is proven public and unaffected by integrity risk.",
+      "title": "Security control failures, invalid states and partial failures MUST NOT grant protected access or leave security-sensitive mutations inconsistent",
+      "description": "Security control failures, invalid states and partial failures MUST NOT grant protected access or leave security-sensitive mutations inconsistent.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-005",
+      "normative_level": "MUST",
+      "statement": "Application and deployment defaults MUST keep protected behavior closed and security controls enabled until safe configuration is present.",
+      "applicability": "Fresh installs, sample config, new APIs, storage, administrative paths and deployment defaults.",
+      "rationale": "Unsafe defaults turn omissions and setup mistakes into exploitable exposure.",
+      "threat_model_related": [
+        "information_disclosure",
+        "elevation_of_privilege",
+        "tampering"
+      ],
+      "scope": "Configuration, feature flags, bootstrapping and operator surfaces.",
+      "verification": {
+        "methods": [
+          "clean_install_test",
+          "configuration_analysis"
+        ],
+        "evidence": [
+          "effective default configuration",
+          "pre-setup denial and bootstrap closure test"
+        ]
+      },
+      "normative_references": [
+        "CISA-SBD",
+        "ASVS-5.0.0",
+        "NIST-CSF-2.0"
+      ],
+      "exception_conditions": "A bootstrap endpoint may be reachable only with documented isolation, restricted function and automatic shutdown/closure conditions.",
+      "title": "Application and deployment defaults MUST keep protected behavior closed and security controls enabled until safe configuration is present",
+      "description": "Application and deployment defaults MUST keep protected behavior closed and security controls enabled until safe configuration is present.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-006",
+      "normative_level": "MUST",
+      "statement": "High-impact security objectives MUST have independent layered controls or a documented risk decision explaining the single-control dependency.",
+      "applicability": "High-impact data, admin operations, recovery, keys and production release.",
+      "rationale": "Independent controls reduce the chance that one mistake defeats the entire objective.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "information_disclosure",
+        "tampering"
+      ],
+      "scope": "Control dependencies and common failure domains.",
+      "verification": {
+        "methods": [
+          "control_dependency_review",
+          "failure_mode_tests"
+        ],
+        "evidence": [
+          "independence rationale",
+          "single-control failure scenario and residual risk"
+        ]
+      },
+      "normative_references": [
+        "NIST-CSF-2.0",
+        "NIST-SSDF-1.1",
+        "ASVS-5.0.0"
+      ],
+      "exception_conditions": "A single control may be accepted only with risk owner, blast radius and compensating detection/recovery documented; avoid redundant controls without threat benefit.",
+      "title": "High-impact security objectives MUST have independent layered controls or a documented risk decision explaining the single-control dependency",
+      "description": "High-impact security objectives MUST have independent layered controls or a documented risk decision explaining the single-control dependency.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-007",
+      "normative_level": "SHOULD",
+      "statement": "Incompatible high-impact duties SHOULD be separated when unilateral action, collusion or error is in the threat model.",
+      "applicability": "Privileged grants, financial actions, production release and key administration where relevant.",
+      "rationale": "Independent initiation and approval reduce fraud and irreversible error.",
+      "threat_model_related": [
+        "tampering",
+        "repudiation",
+        "elevation_of_privilege"
+      ],
+      "scope": "Role design, approvals, deployment and audit attribution.",
+      "verification": {
+        "methods": [
+          "role_conflict_analysis",
+          "workflow_tests"
+        ],
+        "evidence": [
+          "duty matrix",
+          "conflicting-role denial or retrospective review record"
+        ]
+      },
+      "normative_references": [
+        "NIST-CSF-2.0",
+        "NIST-SSDF-1.1"
+      ],
+      "exception_conditions": "A small-team or emergency exception records duration, reason, independent review, evidence and an end date.",
+      "title": "Incompatible high-impact duties SHOULD be separated when unilateral action, collusion or error is in the threat model",
+      "description": "Incompatible high-impact duties SHOULD be separated when unilateral action, collusion or error is in the threat model.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-008",
+      "normative_level": "MUST",
+      "statement": "A client MUST NOT be the sole authority for server-owned authorization, identity state, protected data, or business invariants.",
+      "applicability": "Web/mobile clients, APIs and agent-controlled actions over server-owned resources.",
+      "rationale": "Callers can alter local state, requests, identifiers and UI behavior.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "tampering"
+      ],
+      "scope": "Backend enforcement, response filtering, client code and client-distributed configuration.",
+      "verification": {
+        "methods": [
+          "direct_api_tests",
+          "client_state_tampering",
+          "artifact_secret_review"
+        ],
+        "evidence": [
+          "backend decision path",
+          "forged client ownership rejected",
+          "no embedded credentials"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "OWASP-API-2023",
+        "MASVS-2.1.0"
+      ],
+      "exception_conditions": "A strictly local application may scope authority to the device/user threat model; state this limitation and do not claim remote authorization.",
+      "title": "A client MUST NOT be the sole authority for server-owned authorization, identity state, protected data, or business invariants",
+      "description": "A client MUST NOT be the sole authority for server-owned authorization, identity state, protected data, or business invariants.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-009",
+      "normative_level": "MUST",
+      "statement": "Security-relevant trust boundaries MUST be named and each crossing MUST define validation, identity, authorization and failure behavior.",
+      "applicability": "Systems with data/control crossings between components, users, tools, tenants or external systems.",
+      "rationale": "Implicit trust is easily confused with authenticated and authorized trust.",
+      "threat_model_related": [
+        "spoofing",
+        "tampering",
+        "information_disclosure",
+        "elevation_of_privilege"
+      ],
+      "scope": "All security-relevant entry points, flows and integrations.",
+      "verification": {
+        "methods": [
+          "threat_model_validation",
+          "boundary_walkthrough"
+        ],
+        "evidence": [
+          "component/flow/boundary references",
+          "controls and assumptions per crossing"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "NIST-SSDF-1.1",
+        "CAPEC-3.9"
+      ],
+      "exception_conditions": "A subsystem may declare no external boundary only with explicit scope and justification; omissions are not exceptions.",
+      "title": "Security-relevant trust boundaries MUST be named and each crossing MUST define validation, identity, authorization and failure behavior",
+      "description": "Security-relevant trust boundaries MUST be named and each crossing MUST define validation, identity, authorization and failure behavior.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-010",
+      "normative_level": "MUST",
+      "statement": "Tenant-bound operations MUST preserve tenant isolation across all synchronous and asynchronous access paths.",
+      "applicability": "Any multi-tenant data, cache, search, storage, export, job or side effect.",
+      "rationale": "Cross-tenant access exposes or modifies data beyond the intended customer boundary.",
+      "threat_model_related": [
+        "information_disclosure",
+        "tampering",
+        "elevation_of_privilege"
+      ],
+      "scope": "Database predicates, RLS, caches, object stores, jobs, exports and sharing.",
+      "verification": {
+        "methods": [
+          "cross_tenant_property_tests",
+          "effective_database_role_tests",
+          "async_and_cache_tests"
+        ],
+        "evidence": [
+          "tenant A/B non-interference cases",
+          "database enforcement under application role"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "OWASP-API-2023",
+        "CWE-639"
+      ],
+      "exception_conditions": "Explicit sharing requires scoped, revocable policy and audit evidence. No implicit global tenant bypass is allowed.",
+      "title": "Tenant-bound operations MUST preserve tenant isolation across all synchronous and asynchronous access paths",
+      "description": "Tenant-bound operations MUST preserve tenant isolation across all synchronous and asynchronous access paths.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-011",
+      "normative_level": "MUST",
+      "statement": "Credentials MUST NOT be disclosed in logs, client artifacts, source, diagnostics, fixtures or unauthorized storage.",
+      "applicability": "Passwords, tokens, keys, recovery codes, private identifiers and equivalent authenticators.",
+      "rationale": "Credential exposure can defeat otherwise effective access controls.",
+      "threat_model_related": [
+        "spoofing",
+        "information_disclosure",
+        "elevation_of_privilege"
+      ],
+      "scope": "Credential lifecycle, persistence, transfer, debugging, backups and incidents.",
+      "verification": {
+        "methods": [
+          "secret_scan",
+          "log_review",
+          "storage_review"
+        ],
+        "evidence": [
+          "redacted scanner output",
+          "password hash/key lifecycle config",
+          "client artifact and log results"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "NIST-800-63-4",
+        "CWE-532"
+      ],
+      "exception_conditions": "No exception permits production secrets in logs/client code or plaintext password storage; fixtures must be synthetic and non-usable.",
+      "title": "Credentials MUST NOT be disclosed in logs, client artifacts, source, diagnostics, fixtures or unauthorized storage",
+      "description": "Credentials MUST NOT be disclosed in logs, client artifacts, source, diagnostics, fixtures or unauthorized storage.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-012",
+      "normative_level": "MUST",
+      "statement": "Integrity-sensitive messages and data MUST be authenticated with vetted algorithms, correct keys and safe nonce/randomness handling before affecting security decisions.",
+      "applicability": "Tokens, signed requests, encrypted sensitive data, events, build artifacts and authorization state.",
+      "rationale": "Unauthenticated encryption, weak keys, nonce reuse and algorithm confusion enable undetected modification.",
+      "threat_model_related": [
+        "tampering",
+        "spoofing",
+        "elevation_of_privilege"
+      ],
+      "scope": "Crypto APIs, protocols, key custody and verification paths.",
+      "verification": {
+        "methods": [
+          "design_review",
+          "tamper_tests",
+          "key_nonce_lifecycle_review"
+        ],
+        "evidence": [
+          "library/protocol configuration",
+          "modified data rejected",
+          "key and nonce lifecycle evidence"
+        ]
+      },
+      "normative_references": [
+        "RFC-9846",
+        "RFC-8725",
+        "RFC-9106",
+        "NIST-800-57r5"
+      ],
+      "exception_conditions": "Legacy compatibility requires isolated scope, mitigation, owner and migration plan; never introduce it for new sensitive data.",
+      "title": "Integrity-sensitive messages and data MUST be authenticated with vetted algorithms, correct keys and safe nonce/randomness handling before affecting security decisions",
+      "description": "Integrity-sensitive messages and data MUST be authenticated with vetted algorithms, correct keys and safe nonce/randomness handling before affecting security decisions.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-013",
+      "normative_level": "MUST",
+      "statement": "Data collection, retention, copying, logging and disclosure MUST be limited to a defined purpose and documented lifecycle.",
+      "applicability": "Personal, confidential, security-sensitive and tenant-owned data, including logs, backups and model context.",
+      "rationale": "Data minimization reduces breach scope and uncontrolled secondary use.",
+      "threat_model_related": [
+        "information_disclosure",
+        "repudiation"
+      ],
+      "scope": "Data paths from collection through deletion, including derived and replicated forms.",
+      "verification": {
+        "methods": [
+          "data_flow_review",
+          "classification_review",
+          "retention_tests"
+        ],
+        "evidence": [
+          "purpose/classification inventory",
+          "field allowlist",
+          "retention/deletion and redaction behavior"
+        ]
+      },
+      "normative_references": [
+        "LGPD-13709",
+        "GDPR-2016-679",
+        "ASVS-5.0.0"
+      ],
+      "exception_conditions": "Extended retention needs purpose/basis review, duration, access controls, deletion behavior and accountable owner; legal interpretation is outside this technical requirement.",
+      "title": "Data collection, retention, copying, logging and disclosure MUST be limited to a defined purpose and documented lifecycle",
+      "description": "Data collection, retention, copying, logging and disclosure MUST be limited to a defined purpose and documented lifecycle.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-014",
+      "normative_level": "MUST",
+      "statement": "Security claims MUST identify reproducible evidence, scope, method, timestamp, result and limitations; missing essential evidence MUST remain incomplete.",
+      "applicability": "Reviews, tests, scanner results, release gates, attestations and status claims.",
+      "rationale": "A lack of findings or passing one tool is not evidence that untested risks are absent.",
+      "threat_model_related": [
+        "repudiation",
+        "elevation_of_privilege",
+        "information_disclosure"
+      ],
+      "scope": "Evidence collection and interpretation for each requirement and finding.",
+      "verification": {
+        "methods": [
+          "record_validation",
+          "independent_reproduction",
+          "freshness_review"
+        ],
+        "evidence": [
+          "sanitized artifact/source pointer",
+          "test oracle and scope",
+          "known blind spots"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "WSTG-4.2",
+        "NIST-SSDF-1.1"
+      ],
+      "exception_conditions": "A gate may report INCOMPLETE or EXCEPTION but MUST NOT assert PASS without essential evidence.",
+      "title": "Security claims MUST identify reproducible evidence, scope, method, timestamp, result and limitations; missing essential evidence MUST remain incomplete",
+      "description": "Security claims MUST identify reproducible evidence, scope, method, timestamp, result and limitations; missing essential evidence MUST remain incomplete.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-INV-015",
+      "normative_level": "MUST",
+      "statement": "A security control bypass, disablement, downgrade or override MUST be visible, scoped, authorized and time-bounded.",
+      "applicability": "Source, configuration, feature flags, tests, CI, deployment and operator actions.",
+      "rationale": "Hidden bypasses evade review and may persist beyond the intended emergency or test.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "tampering",
+        "repudiation"
+      ],
+      "scope": "All paths that weaken or skip security enforcement.",
+      "verification": {
+        "methods": [
+          "configuration_diff",
+          "expiry_audit",
+          "negative_regression_test"
+        ],
+        "evidence": [
+          "exception/override record",
+          "before/after behavior",
+          "automatic expiry/removal"
+        ]
+      },
+      "normative_references": [
+        "NIST-SSDF-1.1",
+        "ASVS-5.0.0",
+        "OWASP-Top10-2025"
+      ],
+      "exception_conditions": "Emergency use requires owner, scope, residual risk, controls, authorization, expiry and follow-up. No finding may be silently hidden.",
+      "title": "A security control bypass, disablement, downgrade or override MUST be visible, scoped, authorized and time-bounded",
+      "description": "A security control bypass, disablement, downgrade or override MUST be visible, scoped, authorized and time-bounded.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-IR-001",
+      "normative_level": "SHOULD",
+      "statement": "Security-relevant events SHOULD support timely detection, attribution, containment and recovery while minimizing sensitive data collection.",
+      "applicability": "Systems with credentials, protected data, privileged operations or material security-impacting failure.",
+      "rationale": "A control failure that cannot be detected or contained can expand impact and frustrate investigation.",
+      "threat_model_related": [
+        "repudiation",
+        "information_disclosure",
+        "elevation_of_privilege",
+        "denial_of_service"
+      ],
+      "scope": "Security events, alert ownership, credential revocation, containment and recovery procedures.",
+      "verification": {
+        "methods": [
+          "event_flow_test",
+          "tabletop_or_local_drill",
+          "redaction_review"
+        ],
+        "evidence": [
+          "event-to-alert and owner mapping",
+          "revocation/containment exercise",
+          "sanitized log sample"
+        ]
+      },
+      "normative_references": [
+        "OWASP-Top10-2025",
+        "NIST-CSF-2.0",
+        "LGPD-13709"
+      ],
+      "exception_conditions": "Monitoring depth may be proportionate to risk, but credential confidentiality and applicable notification obligations cannot be waived by this skill.",
+      "title": "Security-relevant events SHOULD support timely detection, attribution, containment and recovery while minimizing sensitive data collection",
+      "description": "Security-relevant events SHOULD support timely detection, attribution, containment and recovery while minimizing sensitive data collection.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-IR-002",
+      "title": "High-impact security incidents have an exercised containment and recovery path",
+      "normative_level": "MUST NOT",
+      "statement": "Systems whose compromise can expose sensitive data, credentials, tenant boundaries or critical operations SHOULD have an owner-approved, tested path to contain affected authority and restore from verified state. Recovery MUST NOT rely on reusing credentials or artifacts known to be compromised.",
+      "description": "Systems whose compromise can expose sensitive data, credentials, tenant boundaries or critical operations SHOULD have an owner-approved, tested path to contain affected authority and restore from verified state. Recovery MUST NOT rely on reusing credentials or artifacts known to be compromised.",
+      "applicability": "Production services and release paths with material data, identity, financial, safety or availability impact.",
+      "rationale": "Incident response fails when high-impact permissions and recovery dependencies are unknown or untested.",
+      "threat_model_related": [
+        "Credential compromise",
+        "tenant data exposure",
+        "malicious release",
+        "destructive access",
+        "prolonged outage",
+        "unsafe rollback."
+      ],
+      "scope": "Production services and release paths with material data, identity, financial, safety or availability impact.",
+      "verification": {
+        "methods": [
+          "Tabletop or isolated exercise: revoke identity",
+          "invalidate sessions/tokens",
+          "disable a connector",
+          "rotate keys",
+          "contain queued work",
+          "restore synthetic data/artifact",
+          "verify authorization and logging post-recovery."
+        ],
+        "evidence": [
+          "Named owner, runbook revision, exercise date/scope/outcomes, time to contain/recover, unresolved assumptions and corrective actions."
+        ]
+      },
+      "normative_references": [
+        "NIST CSF 2.0",
+        "NIST SSDF SP 800-218",
+        "applicable regulator and contractual incident procedures."
+      ],
+      "exception_conditions": "A recovery gap requires explicit risk owner, impact scope, compensating controls, expiry, review and remediation plan. Legal reporting deadlines are not waived by technical exceptions.",
+      "source_document": "references/incident-response/application-security-response.md"
+    },
+    {
+      "id": "ASR-IR-003",
+      "title": "Legal notification decisions remain with accountable legal/privacy owners",
+      "normative_level": "MUST NOT",
+      "statement": "Security analysis MUST distinguish technical facts and evidence from legal conclusions about applicability, notification thresholds, recipients and deadlines. An agent MUST NOT declare legal compliance or substitute for the designated legal/privacy decision owner.",
+      "description": "Security analysis MUST distinguish technical facts and evidence from legal conclusions about applicability, notification thresholds, recipients and deadlines. An agent MUST NOT declare legal compliance or substitute for the designated legal/privacy decision owner.",
+      "applicability": "Incident reports, privacy/security assessments and response plans when personal data, contractual reporting or jurisdiction-specific duties may apply.",
+      "rationale": "Jurisdiction, controller/processor roles, data types, risk to people, contracts and current regulator rules affect notification decisions.",
+      "threat_model_related": [
+        "Misclassification or delay may compound harm",
+        "breach legal duties or mislead affected people and regulators."
+      ],
+      "scope": "Incident reports, privacy/security assessments and response plans when personal data, contractual reporting or jurisdiction-specific duties may apply.",
+      "verification": {
+        "methods": [
+          "Review report language for legal conclusions",
+          "confirm a named legal/privacy owner has received facts and made the determination",
+          "verify consulted law/guidance date and jurisdiction."
+        ],
+        "evidence": [
+          "Sanitized factual incident timeline, affected data/subjects scope if known, source versions and access dates, named owner decision and unresolved facts."
+        ]
+      },
+      "normative_references": [
+        "LGPD (Law 13.709/2018)",
+        "ANPD Resolution CD/ANPD No. 15/2024 and current guidance",
+        "GDPR (Regulation (EU) 2016/679) when applicable."
+      ],
+      "exception_conditions": "No exception authorizes an agent to make the legal determination. If an accountable decision is unavailable, the assessment remains `INCOMPLETE` and escalates the unresolved deadline question.",
+      "source_document": "references/incident-response/application-security-response.md"
+    },
+    {
+      "id": "ASR-IR-004",
+      "title": "Security events enable investigation without credential leakage",
+      "normative_level": "MUST",
+      "statement": "Security-sensitive workflows MUST emit enough protected, structured evidence to identify actor/workload, action, target class, decision, time, outcome and correlation without recording credential values or unnecessary sensitive payloads.",
+      "description": "Security-sensitive workflows MUST emit enough protected, structured evidence to identify actor/workload, action, target class, decision, time, outcome and correlation without recording credential values or unnecessary sensitive payloads.",
+      "applicability": "Authentication and recovery, authorization, tenant boundary, secret/key changes, privileged operations, data access/export/deletion, release and security policy changes.",
+      "rationale": "Missing or unsafe telemetry prevents containment and can create a second credential-exposure incident.",
+      "threat_model_related": [
+        "Detection evasion",
+        "credential theft via logs",
+        "repudiation",
+        "overcollection",
+        "incomplete incident scope."
+      ],
+      "scope": "Authentication and recovery, authorization, tenant boundary, secret/key changes, privileged operations, data access/export/deletion, release and security policy changes.",
+      "verification": {
+        "methods": [
+          "Inject synthetic secret canaries",
+          "test redaction through application, queue, exception, tracing and sink pipelines",
+          "verify event access controls, integrity and delivery under failure."
+        ],
+        "evidence": [
+          "Event contract, test results, sink policy/retention, access review and documented blind spots",
+          "sanitize any logs before attachment (`ASR-IR-004`)."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "NIST CSF 2.0",
+        "NIST SSDF SP 800-218."
+      ],
+      "exception_conditions": "A known visibility gap requires accountable owner, compensating signal, residual risk and review date. Credential values are never accepted as a logged field.",
+      "source_document": "references/incident-response/application-security-response.md"
+    },
+    {
+      "id": "ASR-MOBILE-001",
+      "title": "Treat mobile client state and inputs as caller-controlled",
+      "normative_level": "MUST NOT",
+      "statement": "A mobile client MUST NOT be the sole authority for authentication, authorization, resource ownership or business invariants, and MUST protect locally persisted authenticators and sensitive data according to the declared device, backup and recovery threat model.",
+      "description": "A mobile client MUST NOT be the sole authority for authentication, authorization, resource ownership or business invariants, and MUST protect locally persisted authenticators and sensitive data according to the declared device, backup and recovery threat model.",
+      "applicability": "Android/iOS applications, extensions, SDKs, embedded web content, local storage, transport, app links and client-server protocols.",
+      "rationale": "Users and malware can inspect or modify client state, replay requests, invoke exported components and restore data outside the original application flow.",
+      "threat_model_related": [
+        "Client tampering",
+        "credential extraction",
+        "intent/deep-link hijack",
+        "WebView bridge abuse",
+        "insecure backup",
+        "local disclosure",
+        "modified API request and supply-chain compromise."
+      ],
+      "scope": "Android/iOS applications, extensions, SDKs, embedded web content, local storage, transport, app links and client-server protocols.",
+      "verification": {
+        "methods": [
+          "Inspect signed release artifacts and effective platform manifests/entitlements",
+          "test storage/backup/logout behavior",
+          "invoke exported/deep-link paths from an untrusted app",
+          "replay altered requests against a local authorized test backend",
+          "map controls to the selected MASVS/MASTG version."
+        ],
+        "evidence": [
+          "Build signature/digest",
+          "manifest and entitlement review",
+          "platform/OS matrix",
+          "sanitized device test output",
+          "backend authorization result",
+          "storage/backup lifecycle evidence",
+          "MASVS coverage and limitations."
+        ]
+      },
+      "normative_references": [
+        "OWASP MASVS v2.1.0 and MASTG matching release",
+        "OWASP ASVS 5.0.0 for backend APIs",
+        "NIST SP 800-63-4 where its assurance scope applies",
+        "platform official security documentation."
+      ],
+      "exception_conditions": "Platform-specific controls MAY vary by supported OS and distribution channel when the exact scope, user impact, compensating control, owner and review date are recorded. Client-side-only authorization or embedded production credentials are not exceptable.",
+      "source_document": "references/mobile-security/mobile-client-boundaries.md"
+    },
+    {
+      "id": "ASR-REMED-001",
+      "normative_level": "MUST",
+      "statement": "A security remediation MUST address the root cause and add a regression test or an explicit alternative verification when automated testing is infeasible.",
+      "applicability": "Confirmed vulnerabilities, mandatory requirement violations and recurring high-risk weaknesses.",
+      "rationale": "A local symptom patch can leave equivalent paths vulnerable and allow recurrence.",
+      "threat_model_related": [
+        "tampering",
+        "elevation_of_privilege",
+        "information_disclosure"
+      ],
+      "scope": "Code, policy, architecture, dependencies, operational configuration and release verification.",
+      "verification": {
+        "methods": [
+          "variant_search",
+          "regression_test",
+          "post_fix_evidence_review"
+        ],
+        "evidence": [
+          "root cause/fix mapping",
+          "test that fails before and passes after",
+          "affected-path review and residual-risk record"
+        ]
+      },
+      "normative_references": [
+        "NIST-SSDF-1.1",
+        "CWE-5.0",
+        "ASVS-5.0.0"
+      ],
+      "exception_conditions": "If a regression test cannot be automated, record independent repeatable manual test, reason, owner and future automation review.",
+      "title": "A security remediation MUST address the root cause and add a regression test or an explicit alternative verification when automated testing is infeasible",
+      "description": "A security remediation MUST address the root cause and add a regression test or an explicit alternative verification when automated testing is infeasible.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-REMED-002",
+      "title": "Fix the root cause and preserve a regression oracle",
+      "normative_level": "MUST",
+      "statement": "A remediation for a confirmed vulnerability or mandatory security violation MUST address the root cause, search for equivalent variants, and provide a regression oracle that fails on the prior behavior or an explicit repeatable alternative verification.",
+      "description": "A remediation for a confirmed vulnerability or mandatory security violation MUST address the root cause, search for equivalent variants, and provide a regression oracle that fails on the prior behavior or an explicit repeatable alternative verification.",
+      "applicability": "Application code, identity/policy rules, schemas, dependencies, build/release artifacts, operational configuration, data migrations and incident fixes.",
+      "rationale": "Local symptom changes and alert suppression leave alternate paths vulnerable and permit the defect to return.",
+      "threat_model_related": [
+        "Recurrence",
+        "variant vulnerability",
+        "partial fix",
+        "regression",
+        "unsafe migration",
+        "silent finding suppression and gate manipulation."
+      ],
+      "scope": "Application code, identity/policy rules, schemas, dependencies, build/release artifacts, operational configuration, data migrations and incident fixes.",
+      "verification": {
+        "methods": [
+          "Re-run original reproduction",
+          "search related sinks/entry points",
+          "exercise negative and failure cases",
+          "inspect fixed artifact/configuration",
+          "verify tests would fail if the control were removed or mutated where practical."
+        ],
+        "evidence": [
+          "Root-cause statement",
+          "commit/artifact digest",
+          "variant-search scope",
+          "before/after test command and result",
+          "deployment confirmation if in scope",
+          "residual risk or exception link."
+        ]
+      },
+      "normative_references": [
+        "NIST SSDF SP 800-218 v1.1",
+        "OWASP ASVS 5.0.0",
+        "CWE root-cause mapping",
+        "OWASP WSTG 4.2 regression method."
+      ],
+      "exception_conditions": "If an automated regression test is infeasible, record a repeatable manual oracle, reason, independent reviewer, owner and automation review date. No exception permits suppression without technical evidence.",
+      "source_document": "references/remediation/remediation.md"
+    },
+    {
+      "id": "ASR-RUNTIME-001",
+      "normative_level": "MUST",
+      "statement": "Runtime configuration MUST preserve secure defaults, least-privileged identity, protected data paths, safe errors and security-event observability without recording credentials.",
+      "applicability": "Production and pre-production application runtimes and administrative interfaces.",
+      "rationale": "Deployment and runtime controls determine effective security beyond source code.",
+      "threat_model_related": [
+        "information_disclosure",
+        "elevation_of_privilege",
+        "repudiation",
+        "denial_of_service"
+      ],
+      "scope": "Debug mode, admin exposure, TLS, headers, logging, secrets, permissions and resource limits.",
+      "verification": {
+        "methods": [
+          "effective_config_review",
+          "runtime_smoke_tests",
+          "log_redaction_tests"
+        ],
+        "evidence": [
+          "rendered config and platform facts",
+          "admin denial and secure error behavior",
+          "sanitized security event sample"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "CISA-SBD",
+        "NIST-CSF-2.0"
+      ],
+      "exception_conditions": "Environment-specific differences require explicit named profiles, owner and evidence; test-only relaxation must not reach release artifacts.",
+      "title": "Runtime configuration MUST preserve secure defaults, least-privileged identity, protected data paths, safe errors and security-event observability without recording credentials",
+      "description": "Runtime configuration MUST preserve secure defaults, least-privileged identity, protected data paths, safe errors and security-event observability without recording credentials.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-RUNTIME-002",
+      "title": "Security telemetry supports response without disclosing secrets",
+      "normative_level": "MUST NOT",
+      "statement": "Security-relevant decisions and incidents SHOULD be auditable and actionable; logs MUST NOT contain passwords, session IDs, access/refresh tokens, private keys or secret values. The required event and retention coverage MUST be tied to threat model and legal/contractual scope.",
+      "description": "Security-relevant decisions and incidents SHOULD be auditable and actionable; logs MUST NOT contain passwords, session IDs, access/refresh tokens, private keys or secret values. The required event and retention coverage MUST be tied to threat model and legal/contractual scope.",
+      "applicability": "Authentication, authorization, credential and key lifecycle, administrative actions, policy changes, data exports/deletion, security exceptions, deployment and incident handling.",
+      "rationale": "Detection and forensics need reliable context, but logs are often broadly accessible and long lived.",
+      "threat_model_related": [
+        "Detection evasion",
+        "repudiation",
+        "insider misuse",
+        "secret theft from logs",
+        "privacy harm."
+      ],
+      "scope": "Authentication, authorization, credential and key lifecycle, administrative actions, policy changes, data exports/deletion, security exceptions, deployment and incident handling.",
+      "verification": {
+        "methods": [
+          "Search structured logging paths with synthetic canary credentials",
+          "verify redaction and access",
+          "prove representative events reach an authorized sink",
+          "test loss/duplication handling."
+        ],
+        "evidence": [
+          "Event schema, synthetic test output, sink/access policy, retention config and blind spots",
+          "do not attach live log payloads with personal data."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "NIST CSF 2.0",
+        "NIST SSDF SP 800-218."
+      ],
+      "exception_conditions": "Logging gaps may be risk-accepted only with a narrow reason, owner, compensating detection, residual risk, expiry and review. Credential logging is not an acceptable exception.",
+      "source_document": "references/runtime-security/runtime-controls.md"
+    },
+    {
+      "id": "ASR-RUNTIME-003",
+      "title": "Runtime configuration is bounded and fail-secure",
+      "normative_level": "MUST NOT",
+      "statement": "A service MUST reject invalid or unknown security-sensitive configuration and MUST NOT enable permissive debug, identity, authorization, certificate-validation or network behavior as an automatic fallback.",
+      "description": "A service MUST reject invalid or unknown security-sensitive configuration and MUST NOT enable permissive debug, identity, authorization, certificate-validation or network behavior as an automatic fallback.",
+      "applicability": "Production and production-like service configuration, deployment manifests, startup flags, feature flags and recovery modes.",
+      "rationale": "Runtime misconfiguration can invalidate source-level guarantees without changing application code.",
+      "threat_model_related": [
+        "Security misconfiguration",
+        "fail-open authorization",
+        "credential exposure",
+        "tampering with privileged operations."
+      ],
+      "scope": "Production and production-like service configuration, deployment manifests, startup flags, feature flags and recovery modes.",
+      "verification": {
+        "methods": [
+          "Inspect parsed/effective configuration",
+          "exercise invalid values and missing identity/policy dependencies",
+          "test startup and degraded behavior",
+          "compare intended config to deployed evidence."
+        ],
+        "evidence": [
+          "Config schema and version, sanitized effective settings, deployment revision, negative test result, and any provider-side settings still unverified."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "NIST SSDF SP 800-218",
+        "CISA Secure by Design."
+      ],
+      "exception_conditions": "A temporary operational override MUST use an explicit `appsec.exception/v1` record, limited scope, owner, residual risk, compensating controls, expiry and review. It cannot turn off invariant controls silently.",
+      "source_document": "references/runtime-security/runtime-controls.md"
+    },
+    {
+      "id": "ASR-SC-001",
+      "normative_level": "MUST",
+      "statement": "Released software MUST have a reviewable dependency and build integrity basis appropriate to risk, and known vulnerability status MUST be triaged with reachability and evidence rather than scanner silence.",
+      "applicability": "Applications with third-party dependencies, generated artifacts or automated build/release paths.",
+      "rationale": "Compromised or vulnerable dependencies and builds can bypass source-level controls.",
+      "threat_model_related": [
+        "tampering",
+        "elevation_of_privilege",
+        "information_disclosure"
+      ],
+      "scope": "Lockfiles, transitive dependencies, package integrity, SBOM, build identity, provenance, signatures and updates.",
+      "verification": {
+        "methods": [
+          "lockfile_inventory",
+          "advisory_triage",
+          "provenance_verification"
+        ],
+        "evidence": [
+          "versioned dependency inventory",
+          "finding disposition with reachability analysis",
+          "artifact digest/signature/provenance result"
+        ]
+      },
+      "normative_references": [
+        "NIST-SSDF-1.1",
+        "SLSA-1.2",
+        "OpenSSF-Scorecard",
+        "OWASP-Top10-2025"
+      ],
+      "exception_conditions": "A vulnerable dependency may be accepted only with affected version/path, reachability, exploitability uncertainty, mitigation, owner, deadline and review date recorded.",
+      "title": "Released software MUST have a reviewable dependency and build integrity basis appropriate to risk, and known vulnerability status MUST be triaged with reachability and evidence rat",
+      "description": "Released software MUST have a reviewable dependency and build integrity basis appropriate to risk, and known vulnerability status MUST be triaged with reachability and evidence rather than scanner silence.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-SECR-001",
+      "normative_level": "MUST",
+      "statement": "Secrets MUST have an owner, scoped consumers, protected storage/transport, rotation or expiry plan, and safe redaction; long-lived shared administrative credentials MUST NOT be used.",
+      "applicability": "Application secrets, signing/encryption keys, CI/CD credentials and workload identities.",
+      "rationale": "Untracked credentials persist after compromise and spread access across trust boundaries.",
+      "threat_model_related": [
+        "spoofing",
+        "information_disclosure",
+        "elevation_of_privilege"
+      ],
+      "scope": "Issuance through revocation, logs, deployments, client packages, backups and incident response.",
+      "verification": {
+        "methods": [
+          "secret_scan",
+          "consumer_inventory_review",
+          "rotation_test"
+        ],
+        "evidence": [
+          "secret inventory metadata without values",
+          "least privilege consumer mapping",
+          "revocation/rotation exercise"
+        ]
+      },
+      "normative_references": [
+        "ASVS-5.0.0",
+        "NIST-SSDF-1.1",
+        "CISA-SBD"
+      ],
+      "exception_conditions": "Emergency static credentials require explicit owner, isolation, access limitation, expiry and rotation event; no value appears in repo, client or findings.",
+      "title": "Secrets MUST have an owner, scoped consumers, protected storage/transport, rotation or expiry plan, and safe redaction; long-lived shared administrative credentials MUST NOT be use",
+      "description": "Secrets MUST have an owner, scoped consumers, protected storage/transport, rotation or expiry plan, and safe redaction; long-lived shared administrative credentials MUST NOT be used.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-SECRET-001",
+      "title": "Keep credentials confidential and out of clients/logs",
+      "normative_level": "MUST NOT",
+      "statement": "Production credentials MUST NOT be embedded in source, distributed client code, fixtures, or logs. Secret processing MUST redact values from tool output, errors, reports, telemetry, and support artifacts.",
+      "description": "Production credentials MUST NOT be embedded in source, distributed client code, fixtures, or logs. Secret processing MUST redact values from tool output, errors, reports, telemetry, and support artifacts.",
+      "applicability": "All production credentials and cryptographic secrets, all client-distributed artifacts, logs/errors/observability, code review, test data, and local security tooling.",
+      "rationale": "Credential disclosure turns code, release, log, or support-data access into direct account/service compromise and can make an otherwise contained incident persistent.",
+      "threat_model_related": [
+        "Repository leak, client extraction, CI/build log exposure, telemetry exposure, compromised support system, secret scanner output leak."
+      ],
+      "scope": "All production credentials and cryptographic secrets, all client-distributed artifacts, logs/errors/observability, code review, test data, and local security tooling.",
+      "verification": {
+        "methods": [
+          "Scan tracked and built artifacts using safe redacted output",
+          "inspect logging/error call paths",
+          "run synthetic canary-secret tests and ensure no full/partial match is emitted",
+          "review client source/maps/bundles."
+        ],
+        "evidence": [
+          "Scanner name/version/config and redacted result; sanitized source/artifact inspection; synthetic test output; log pipeline and access/retention configuration; proof of revocation if exposure occurred."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V13.3 secret-management controls",
+        "OWASP Secrets Management Cheat Sheet",
+        "OWASP Logging Cheat Sheet",
+        "platform documentation for the chosen delivery mechanism."
+      ],
+      "exception_conditions": "No exception for a real production credential in public/client-distributed code or raw logs. A local-only synthetic secret may be permitted if clearly marked, nonfunctional outside the lab, and unable to reach real systems.",
+      "source_document": "references/secrets/secret-lifecycle.md"
+    },
+    {
+      "id": "ASR-SECRET-002",
+      "title": "Bound secret access and lifecycle to workload need",
+      "normative_level": "MUST",
+      "statement": "A workload MUST receive only credentials required for its declared function, environment, and lifetime. Each production secret MUST have an owner, purpose, consumer scope, and tested creation/rotation/revocation procedure; a suspected exposure MUST trigger revocation or an explicitly documented containment action.",
+      "description": "A workload MUST receive only credentials required for its declared function, environment, and lifetime. Each production secret MUST have an owner, purpose, consumer scope, and tested creation/rotation/revocation procedure; a suspected exposure MUST trigger revocation or an explicitly documented containment action.",
+      "applicability": "Human and service credentials, tokens, certificates, keys, workload identity policies, secret manager access, backups, and environment configuration.",
+      "rationale": "Broad and long-lived credentials increase blast radius, conceal the source of misuse, and prolong access after compromise.",
+      "threat_model_related": [
+        "Stolen static credentials, lateral movement, environment crossover, orphaned credential, shared admin identity, rotation outage, compromised workload."
+      ],
+      "scope": "Human and service credentials, tokens, certificates, keys, workload identity policies, secret manager access, backups, and environment configuration.",
+      "verification": {
+        "methods": [
+          "Compare runtime identity policy to the least-authority operation inventory",
+          "test credential isolation across environments",
+          "execute routine rotation and compromise revocation drills",
+          "inspect orphan/age/usage inventory."
+        ],
+        "evidence": [
+          "Sanitized secret inventory and ownership; IAM/policy output; workload-identity binding and audience; rotation/revocation exercise with time-to-revoke; audit event for access."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V13.3",
+        "NIST SP 800-57 Part 1 Rev. 5 for cryptographic keying material",
+        "OWASP Secrets and Key Management Cheat Sheets",
+        "vendor/platform identity documentation when applicable."
+      ],
+      "exception_conditions": "A static or shared credential requires a formal exception naming exact consumers, maximum scope, owner, residual risk, compensating monitoring, replacement milestone, and review/expiry date. No broad “shared secret” exception may cover unrelated workloads or environments.",
+      "source_document": "references/secrets/secret-lifecycle.md"
+    },
+    {
+      "id": "ASR-SESS-001",
+      "normative_level": "MUST",
+      "statement": "Session and token lifecycle MUST define issuance binding, storage, audience, expiry, rotation, replay, revocation, logout and concurrent-use semantics appropriate to the design.",
+      "applicability": "Cookie sessions, bearer tokens, JWTs, refresh tokens, API credentials and delegated tokens.",
+      "rationale": "Valid authentication can outlive its trust or be replayed after revocation, logout or account change.",
+      "threat_model_related": [
+        "spoofing",
+        "elevation_of_privilege",
+        "information_disclosure"
+      ],
+      "scope": "All instances and caches that accept the credential, including browser and native clients.",
+      "verification": {
+        "methods": [
+          "expiration_tests",
+          "revocation_tests",
+          "replay_and_race_tests"
+        ],
+        "evidence": [
+          "effective cookie/token config",
+          "stale/revoked/reused token denial",
+          "cross-instance consistency result"
+        ]
+      },
+      "normative_references": [
+        "RFC-6265",
+        "RFC-8725",
+        "RFC-9700",
+        "NIST-800-63-4"
+      ],
+      "exception_conditions": "Stateless tokens may defer immediate revocation only with documented bounded exposure, compensating limits and owner approval.",
+      "title": "Session and token lifecycle MUST define issuance binding, storage, audience, expiry, rotation, replay, revocation, logout and concurrent-use semantics appropriate to the design",
+      "description": "Session and token lifecycle MUST define issuance binding, storage, audience, expiry, rotation, replay, revocation, logout and concurrent-use semantics appropriate to the design.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-SESSION-001",
+      "title": "Rotate and revoke bearer sessions safely",
+      "normative_level": "MUST NOT",
+      "statement": "An application MUST issue fresh session credentials after authentication or reauthentication. It MUST invalidate or rotate credentials when required to prevent a session from retaining weaker assurance or stale session-bound authority, and MUST provide a defined termination path for logout and security events appropriate to the selected session design. A revoked credential MUST NOT remain accepted beyond the documented and approved residual window.",
+      "description": "An application MUST issue fresh session credentials after authentication or reauthentication. It MUST invalidate or rotate credentials when required to prevent a session from retaining weaker assurance or stale session-bound authority, and MUST provide a defined termination path for logout and security events appropriate to the selected session design. A revoked credential MUST NOT remain accepted beyond the documented and approved residual window.",
+      "applicability": "Browser sessions, refresh families, personal access credentials, logout, account recovery, role/tenant changes, and admin revocation.",
+      "rationale": "Fixation, stolen tokens, stale privileges, and recovery events otherwise leave long-lived authority usable.",
+      "threat_model_related": [
+        "Session fixation/hijack, replay, token theft, stale roles, race with logout/revocation, replica inconsistency."
+      ],
+      "scope": "Browser sessions, refresh families, personal access credentials, logout, account recovery, role/tenant changes, and admin revocation.",
+      "verification": {
+        "methods": [
+          "Test pre/post-login identifier change",
+          "step-up, recovery, and stale session-bound claim handling",
+          "revoked/expired token use",
+          "concurrent revocation and protected mutation",
+          "replica/cache consistency",
+          "refresh replay/rotation",
+          "document idle/absolute lifetime."
+        ],
+        "evidence": [
+          "Session lifecycle/state diagram, configuration and store semantics, negative/concurrency test results, measured or contractually bounded revocation propagation, sanitized event evidence."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V7.2.4, V7.3, and V7.4 (select level by context)",
+        "OWASP Session Management Cheat Sheet",
+        "RFC 9700 §§2.2 and 4.14 for OAuth access/refresh token replay controls when applicable."
+      ],
+      "exception_conditions": "An explicitly bounded residual acceptance period may be excepted only for named low-impact actions and session types, with risk owner, compensating controls, expiry, monitoring, and measured worst-case propagation. A protected high-impact operation must not rely on an expired/revoked credential.",
+      "source_document": "references/sessions/session-and-token-lifecycle.md"
+    },
+    {
+      "id": "ASR-SESSION-002",
+      "title": "Prevent ambient-cookie request forgery",
+      "normative_level": "MUST NOT",
+      "statement": "State-changing browser operations authenticated by ambient cookies MUST be protected against cross-site request forgery using controls appropriate to the flow; safe HTTP methods MUST NOT cause state changes. Cookie attributes MUST be selected and verified for the actual deployment.",
+      "description": "State-changing browser operations authenticated by ambient cookies MUST be protected against cross-site request forgery using controls appropriate to the flow; safe HTTP methods MUST NOT cause state changes. Cookie attributes MUST be selected and verified for the actual deployment.",
+      "applicability": "Browser session cookies and any endpoint that accepts them, including login, account/security changes, and state-changing APIs.",
+      "rationale": "Browsers attach cookies without a same-origin script needing to read them; a victim can therefore be induced to submit an authenticated action.",
+      "threat_model_related": [
+        "CSRF, cross-site form submission, sibling-subdomain compromise, login CSRF, state-changing GET, cookie scope leakage."
+      ],
+      "scope": "Browser session cookies and any endpoint that accepts them, including login, account/security changes, and state-changing APIs.",
+      "verification": {
+        "methods": [
+          "Cross-site form/fetch tests, missing/invalid token tests, Origin validation cases, SameSite behavior in supported browsers, safe-method behavior, and cookie/header inspection through the deployed proxy path."
+        ],
+        "evidence": [
+          "Cookie configuration, CSRF token/origin strategy, browser test trace, state-changing route inventory, and deployment-observed header values."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V3.3.1–V3.3.4 (cookie attributes) and V3.5.1–V3.5.3 (browser-origin/CSRF controls)",
+        "OWASP CSRF Prevention and Session Management Cheat Sheets. RFC 6265bis is draft-only at the date last checked",
+        "verify the current IETF datatracker status before relying on draft-only behavior."
+      ],
+      "exception_conditions": "Exempt only endpoints whose authentication is non-ambient or whose operation is provably read-only/idempotent with no sensitive side effects; document the proof and exact route. Do not blanket-exempt APIs solely because they return JSON.",
+      "source_document": "references/sessions/session-and-token-lifecycle.md"
+    },
+    {
+      "id": "ASR-SESSION-003",
+      "title": "Validate tokens for intended protocol, issuer, and recipient",
+      "normative_level": "MUST NOT",
+      "statement": "A resource or relying party MUST validate a token using the intended protocol profile before treating its claims as authenticated. For JWTs, validation MUST enforce a configured algorithm/key/issuer/audience/type policy plus required time and transaction claims; decoding alone MUST NOT establish trust.",
+      "description": "A resource or relying party MUST validate a token using the intended protocol profile before treating its claims as authenticated. For JWTs, validation MUST enforce a configured algorithm/key/issuer/audience/type policy plus required time and transaction claims; decoding alone MUST NOT establish trust.",
+      "applicability": "JWT/JWS/JWE and opaque tokens used for browser sessions, APIs, service identity, OAuth/OIDC, and delegated actions.",
+      "rationale": "Valid syntax or a trusted-looking claim can be attacker-controlled; cross-protocol substitution, algorithm confusion, and wrong-audience acceptance can turn another token into authority.",
+      "threat_model_related": [
+        "Token substitution, key/issuer confusion, forged JWT, ID/access token confusion, replay, remote key-fetch SSRF, claim tampering."
+      ],
+      "scope": "JWT/JWS/JWE and opaque tokens used for browser sessions, APIs, service identity, OAuth/OIDC, and delegated actions.",
+      "verification": {
+        "methods": [
+          "Negative token matrix covering wrong signature/key/algorithm/issuer/audience/type/expiry/not-before/nonce, malformed JOSE headers, unknown key, remote-key URL, replay, and proper key rollover",
+          "inspect separate validators per token purpose."
+        ],
+        "evidence": [
+          "Protocol profile, issuer/audience and algorithm allowlists, trusted key-source configuration, sanitized validation test output, key-rotation behavior, and token-redacted telemetry review."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0 V9.1.1–V9.1.3 and V9.2.1–V9.2.4 for self-contained tokens",
+        "RFC 8725 (JWT Best Current Practices)",
+        "RFC 7515 (JWS)",
+        "RFC 7516 (JWE) if used",
+        "RFC 7519 (JWT)",
+        "RFC 9700 for OAuth",
+        "OpenID Connect Core 1.0 for ID Tokens."
+      ],
+      "exception_conditions": "No exception permits accepting an unvalidated token. A non-JWT opaque-token path is valid when its own trusted authentication/introspection and scope validation is evidenced.",
+      "source_document": "references/sessions/session-and-token-lifecycle.md"
+    },
+    {
+      "id": "ASR-SUPPLY-001",
+      "title": "Shipped software has traceable component inventory",
+      "normative_level": "MUST",
+      "statement": "A release process SHOULD produce an inventory of shipped software components and MUST retain sufficient resolution/build evidence to identify the exact source and versions that contributed to an artifact. Unresolved dynamic or opaque inputs remain visible as inventory gaps.",
+      "description": "A release process SHOULD produce an inventory of shipped software components and MUST retain sufficient resolution/build evidence to identify the exact source and versions that contributed to an artifact. Unresolved dynamic or opaque inputs remain visible as inventory gaps.",
+      "applicability": "Application releases, containers, mobile bundles, serverless artifacts, plugins, build tooling and AI model/runtime assets where used.",
+      "rationale": "Without an artifact-specific inventory, teams cannot assess exposure, prioritize remediation or prove what was deployed.",
+      "threat_model_related": [
+        "Vulnerable dependency",
+        "dependency confusion",
+        "typosquatting",
+        "compromised maintainer/registry",
+        "transitive malware",
+        "unknown runtime component."
+      ],
+      "scope": "Application releases, containers, mobile bundles, serverless artifacts, plugins, build tooling and AI model/runtime assets where used.",
+      "verification": {
+        "methods": [
+          "Rebuild or inspect release artifacts",
+          "compare generated SBOM to lockfiles and image contents",
+          "test update workflow",
+          "review unresolved package sources and license metadata."
+        ],
+        "evidence": [
+          "Artifact digest, SBOM and format, scanner/tool version, manifests/lockfiles, source revision, discrepancies, scope and known blind spots."
+        ]
+      },
+      "normative_references": [
+        "NIST SSDF SP 800-218",
+        "SLSA v1.2",
+        "OpenSSF Scorecard",
+        "OWASP Top 10:2025 A03 Software Supply Chain Failures."
+      ],
+      "exception_conditions": "Unsupported ecosystems require a bounded manual inventory, accountable owner, migration/visibility plan and review date. A scanner with no findings is not inventory evidence.",
+      "source_document": "references/supply-chain/software-supply-chain.md"
+    },
+    {
+      "id": "ASR-SUPPLY-002",
+      "title": "Vulnerability triage uses context and preserves uncertainty",
+      "normative_level": "MUST NOT",
+      "statement": "Reported dependency vulnerabilities MUST be triaged against artifact/version, code path, reachable conditions, exploit preconditions, impact, available mitigations and source provenance. A vulnerability MUST NOT be dismissed solely because no exploit is known or a scanner says unreachable without reproducible basis.",
+      "description": "Reported dependency vulnerabilities MUST be triaged against artifact/version, code path, reachable conditions, exploit preconditions, impact, available mitigations and source provenance. A vulnerability MUST NOT be dismissed solely because no exploit is known or a scanner says unreachable without reproducible basis.",
+      "applicability": "Direct/transitive dependencies, OS packages, container layers, compiler/runtime/tooling, CI actions/plugins, model artifacts and firmware/library inputs.",
+      "rationale": "Both indiscriminate severity copying and unsupported dismissals produce unsafe prioritization.",
+      "threat_model_related": [
+        "Known vulnerable component",
+        "false negative in dependency analysis",
+        "stale exposure judgment",
+        "compromised build artifact."
+      ],
+      "scope": "Direct/transitive dependencies, OS packages, container layers, compiler/runtime/tooling, CI actions/plugins, model artifacts and firmware/library inputs.",
+      "verification": {
+        "methods": [
+          "Reproduce resolution and artifact inclusion",
+          "inspect code/data flow or feature flags supporting reachability claim",
+          "compare vendor/NVD/OSV/CISA KEV records and timestamped EPSS",
+          "confirm patch/rebuild/deployment state."
+        ],
+        "evidence": [
+          "Advisory/CVE references, versions and dates, inclusion/reachability proof, attacker preconditions, CVSS vector, EPSS timestamp, mitigation and correction evidence. Severity and confidence remain separate."
+        ]
+      },
+      "normative_references": [
+        "FIRST CVSS and EPSS specifications",
+        "CISA KEV Catalog",
+        "MITRE CWE/CVE",
+        "NIST SSDF SP 800-218",
+        "OSV schema/database."
+      ],
+      "exception_conditions": "A temporary risk acceptance MUST meet `appsec.exception/v1` (`ASR-SUPPLY-002`); it cannot hide a vulnerability or change its classification. Expiry, residual risk and retest are mandatory.",
+      "source_document": "references/supply-chain/software-supply-chain.md"
+    },
+    {
+      "id": "ASR-TEST-001",
+      "normative_level": "MUST",
+      "statement": "Security tests MUST exercise forbidden outcomes and failure/state transitions for applicable protected operations; authorized success cases alone are insufficient.",
+      "applicability": "Security controls, requirements, policies, parsers, credentials and release gates.",
+      "rationale": "Positive-path tests cannot show that unauthorized principals or malformed states are denied.",
+      "threat_model_related": [
+        "elevation_of_privilege",
+        "information_disclosure",
+        "tampering",
+        "denial_of_service"
+      ],
+      "scope": "Authentication, authorization, tenant isolation, expiry, replay, concurrency, partial failure and regression.",
+      "verification": {
+        "methods": [
+          "test_matrix_review",
+          "mutation_oracle_review",
+          "local_reproducibility_check"
+        ],
+        "evidence": [
+          "negative case and independent oracle",
+          "isolated fixture/data setup",
+          "specific test command and observed result"
+        ]
+      },
+      "normative_references": [
+        "WSTG-4.2",
+        "ASVS-5.0.0",
+        "NIST-SSDF-1.1"
+      ],
+      "exception_conditions": "A specific test may be omitted only when its precondition is inapplicable and the model/evidence supports that conclusion; record remaining uncertainty.",
+      "title": "Security tests MUST exercise forbidden outcomes and failure/state transitions for applicable protected operations; authorized success cases alone are insufficient",
+      "description": "Security tests MUST exercise forbidden outcomes and failure/state transitions for applicable protected operations; authorized success cases alone are insufficient.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-TEST-002",
+      "title": "Verify protected operations with negative and failure cases",
+      "normative_level": "MUST NOT",
+      "statement": "Applicable protected operations MUST have reproducible tests for unauthorized principals, invalid or stale state, security dependency failure and forbidden side effects; a successful authorized path alone MUST NOT establish control effectiveness.",
+      "description": "Applicable protected operations MUST have reproducible tests for unauthorized principals, invalid or stale state, security dependency failure and forbidden side effects; a successful authorized path alone MUST NOT establish control effectiveness.",
+      "applicability": "Authentication, authorization, sessions, data access, file processing, distributed decisions, financial/business state transitions and release gates.",
+      "rationale": "Positive tests do not detect missing authorization, tenant filters, expiry handling, fail-open behavior or transaction races.",
+      "threat_model_related": [
+        "BOLA/IDOR",
+        "privilege escalation",
+        "cross-tenant disclosure",
+        "replay",
+        "race/TOCTOU",
+        "fail-open authorization",
+        "parser abuse and regression."
+      ],
+      "scope": "Authentication, authorization, sessions, data access, file processing, distributed decisions, financial/business state transitions and release gates.",
+      "verification": {
+        "methods": [
+          "Review the threat-to-test matrix",
+          "run negative, concurrency, revocation, expiration, replay and fault-injection cases where applicable",
+          "mutate a control and confirm its oracle fails",
+          "reproduce in an isolated environment."
+        ],
+        "evidence": [
+          "Test source and command",
+          "pinned fixture/build",
+          "principal/resource matrix",
+          "assertion oracle and side-effect check",
+          "timestamp",
+          "sanitized result",
+          "limitations, nondeterminism and untested dimensions."
+        ]
+      },
+      "normative_references": [
+        "OWASP WSTG 4.2",
+        "OWASP ASVS 5.0.0",
+        "NIST SSDF SP 800-218 v1.1",
+        "CWE-362 and applicable weakness entries."
+      ],
+      "exception_conditions": "A case may be omitted only when its precondition is demonstrably inapplicable; record the threat-model reason, alternate evidence, owner and remaining uncertainty. No exception permits disabling a control to make a test pass.",
+      "source_document": "references/security-testing/security-testing.md"
+    },
+    {
+      "id": "ASR-TM-001",
+      "normative_level": "MUST",
+      "statement": "A material change to trust boundaries, sensitive data flow, privileged behavior or external dependency MUST update a scoped threat model and its residual risks.",
+      "applicability": "New system/API/tenant boundary, identity flow, privileged operation, data class or integration.",
+      "rationale": "Threats arise from interactions and assumptions not visible in component-only review.",
+      "threat_model_related": [
+        "spoofing",
+        "tampering",
+        "repudiation",
+        "information_disclosure",
+        "denial_of_service",
+        "elevation_of_privilege"
+      ],
+      "scope": "Assets, entry points, actors, identities, flows, boundaries, threats, controls and assumptions in the changed scope.",
+      "verification": {
+        "methods": [
+          "schema_validation",
+          "completeness_review",
+          "traceability_generation"
+        ],
+        "evidence": [
+          "valid versioned model",
+          "identified assumptions and residual risk",
+          "requirements-to-control mapping"
+        ]
+      },
+      "normative_references": [
+        "NIST-SSDF-1.1",
+        "ASVS-5.0.0",
+        "CAPEC-3.9"
+      ],
+      "exception_conditions": "For low-risk changes with no material boundary/asset/control change, record why the existing model remains current.",
+      "title": "A material change to trust boundaries, sensitive data flow, privileged behavior or external dependency MUST update a scoped threat model and its residual risks",
+      "description": "A material change to trust boundaries, sensitive data flow, privileged behavior or external dependency MUST update a scoped threat model and its residual risks.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-WEB-001",
+      "normative_level": "SHOULD",
+      "statement": "Browser-facing security policies SHOULD be configured for actual origins, content, cookies and embedding needs, with compatibility and bypass behavior verified.",
+      "applicability": "Web clients and browser-delivered authentication/session flows.",
+      "rationale": "Misapplied CORS, CSP, cookie and header rules can fail to protect or break legitimate flows.",
+      "threat_model_related": [
+        "spoofing",
+        "information_disclosure",
+        "tampering"
+      ],
+      "scope": "SOP, CORS, CSP, HSTS, cookies, SRI, Trusted Types, storage, DOM, iframes and service workers.",
+      "verification": {
+        "methods": [
+          "effective_header_review",
+          "browser_negative_tests",
+          "origin_matrix"
+        ],
+        "evidence": [
+          "rendered response headers",
+          "unauthorized origin/frame tests",
+          "no client-side secret finding"
+        ]
+      },
+      "normative_references": [
+        "RFC-6265",
+        "ASVS-5.0.0",
+        "WSTG-4.2",
+        "OWASP-Cheat-Sheets"
+      ],
+      "exception_conditions": "Policy exclusions or legacy browser support require exact scope, rationale, mitigation and review date; CORS MUST NOT be treated as authorization.",
+      "title": "Browser-facing security policies SHOULD be configured for actual origins, content, cookies and embedding needs, with compatibility and bypass behavior verified",
+      "description": "Browser-facing security policies SHOULD be configured for actual origins, content, cookies and embedding needs, with compatibility and bypass behavior verified.",
+      "source_document": "assets/requirements/requirements.json"
+    },
+    {
+      "id": "ASR-WEB-002",
+      "title": "Ambient browser credentials are protected against cross-site action",
+      "normative_level": "MUST",
+      "statement": "When browser-managed credentials authorize state changes, the application MUST bind sensitive requests to the intended user interaction or an equivalent architecture-specific anti-CSRF control, and MUST use cookie scope/flags consistent with its identity flow.",
+      "description": "When browser-managed credentials authorize state changes, the application MUST bind sensitive requests to the intended user interaction or an equivalent architecture-specific anti-CSRF control, and MUST use cookie scope/flags consistent with its identity flow.",
+      "applicability": "Cookie-authenticated browser applications and flows involving redirects, embedded origins or cross-site identity providers.",
+      "rationale": "Browsers can attach credentials to requests initiated by hostile origins.",
+      "threat_model_related": [
+        "CSRF",
+        "login CSRF",
+        "clickjacking",
+        "session theft and cross-origin confusion."
+      ],
+      "scope": "Cookie-authenticated browser applications and flows involving redirects, embedded origins or cross-site identity providers.",
+      "verification": {
+        "methods": [
+          "Test cross-origin form/navigation/fetch scenarios, login and logout CSRF, SameSite edge cases and authorization after cookie changes",
+          "inspect CORS separately from authz."
+        ],
+        "evidence": [
+          "Browser test cases, cookie and CSRF configuration, origin allowlist, protected operation outcomes and excluded browser contexts."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "OWASP CSRF Prevention Cheat Sheet",
+        "RFC 6265 and current browser cookie behavior."
+      ],
+      "exception_conditions": "If the application proves that the credential is not automatically sent by the browser or uses an alternative request-binding design, record the evidence and applicable flows; do not assume bearer token placement is safe without analyzing XSS and storage.",
+      "source_document": "references/web-security/browser-boundaries.md"
+    },
+    {
+      "id": "ASR-WEB-003",
+      "title": "Untrusted browser data is safe at each execution sink",
+      "normative_level": "MUST",
+      "statement": "The application MUST prevent attacker-controlled values from being interpreted as executable markup, script, style, navigation or code in the selected browser context. It MUST use context-appropriate encoding or a vetted sanitization/DOM API at the final sink; validation alone does not replace output handling.",
+      "description": "The application MUST prevent attacker-controlled values from being interpreted as executable markup, script, style, navigation or code in the selected browser context. It MUST use context-appropriate encoding or a vetted sanitization/DOM API at the final sink; validation alone does not replace output handling.",
+      "applicability": "Server-rendered and client-rendered web surfaces, embedded frames, message handlers, markdown/rich text and third-party widgets.",
+      "rationale": "Injection occurs when data crosses from inert representation into an executable parser context.",
+      "threat_model_related": [
+        "Stored/reflected/DOM XSS",
+        "script injection",
+        "clickjacking-assisted action",
+        "unsafe URL navigation."
+      ],
+      "scope": "Server-rendered and client-rendered web surfaces, embedded frames, message handlers, markdown/rich text and third-party widgets.",
+      "verification": {
+        "methods": [
+          "Trace source-to-sink flows",
+          "test harmless synthetic payloads in each context",
+          "inspect CSP and sanitizer behavior",
+          "verify no script execution or unsafe navigation and check browser-specific compatibility."
+        ],
+        "evidence": [
+          "Route/component and sink location, fixture, browser/version, test oracle, enforced CSP where relevant, and sanitizer/tool limitations."
+        ]
+      },
+      "normative_references": [
+        "OWASP ASVS 5.0.0",
+        "OWASP WSTG 4.2 client-side testing",
+        "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "CSP Level 3."
+      ],
+      "exception_conditions": "A legitimate rich-content feature requires an allowlisted content model, sanitizer provenance, explicitly permitted elements/attributes/protocols, safe rendering and regression tests. Arbitrary executable content has no exception in a shared user context.",
+      "source_document": "references/web-security/browser-boundaries.md"
+    }
+  ]
+}

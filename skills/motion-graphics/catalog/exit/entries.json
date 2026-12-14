@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 4,
+  "entries": [
+    {
+      "id": "exit.accelerating-exit",
+      "name": "Accelerating Exit",
+      "category": "exit",
+      "description": "Increase directional speed toward a cut, release, or offscreen destination",
+      "tags": [
+        "exit",
+        "anticipation"
+      ],
+      "intent": "Create anticipation or transfer momentum to a following shot",
+      "parameters": {
+        "ease": "easing.anticipate-exit-in",
+        "destination": "declared"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0.35,
+        "max": 1.2
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "A shot handoff or state change benefits from clear momentum."
+        ],
+        "avoid_when": [
+          "Continuous spatial visibility or accessibility controls require a gentler change."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect the last outgoing frame, first incoming frame, and cadence across the boundary."
+      ],
+      "examples": [
+        {
+          "description": "Use accelerating exit when create anticipation or transfer momentum to a following shot.",
+          "parameters": {
+            "ease": "easing.anticipate-exit-in",
+            "destination": "declared"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "exit.settled-dissolve",
+      "name": "Settled Dissolve",
+      "category": "exit",
+      "description": "Blend two images while both retain stable geometry or a deliberate match",
+      "tags": [
+        "dissolve",
+        "continuity"
+      ],
+      "intent": "Suggest memory, continuity, or gradual temporal change",
+      "parameters": {
+        "opacity": "linear-light preferred where supported",
+        "registration": "check"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0.35,
+        "max": 1.2
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "A shot handoff or state change benefits from clear momentum."
+        ],
+        "avoid_when": [
+          "Continuous spatial visibility or accessibility controls require a gentler change."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect the last outgoing frame, first incoming frame, and cadence across the boundary."
+      ],
+      "examples": [
+        {
+          "description": "Use settled dissolve when suggest memory, continuity, or gradual temporal change.",
+          "parameters": {
+            "opacity": "linear-light preferred where supported",
+            "registration": "check"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "exit.follow-through-release",
+      "name": "Follow-through Release",
+      "category": "exit",
+      "description": "Let secondary parts continue after the primary body stops",
+      "tags": [
+        "follow-through",
+        "overlap"
+      ],
+      "intent": "Preserve inertia and clarify material flexibility",
+      "parameters": {
+        "secondary_lag_frames": "measured from mass and scale"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0.35,
+        "max": 1.2
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "A shot handoff or state change benefits from clear momentum."
+        ],
+        "avoid_when": [
+          "Continuous spatial visibility or accessibility controls require a gentler change."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect the last outgoing frame, first incoming frame, and cadence across the boundary."
+      ],
+      "examples": [
+        {
+          "description": "Use follow-through release when preserve inertia and clarify material flexibility.",
+          "parameters": {
+            "secondary_lag_frames": "measured from mass and scale"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "exit.hard-beat-cut",
+      "name": "Hard Beat Cut",
+      "category": "exit",
+      "description": "Replace the image on one frame with no interpolation",
+      "tags": [
+        "cut",
+        "rhythm"
+      ],
+      "intent": "Deliver a sharp editorial or musical accent",
+      "parameters": {
+        "frame_exact": true
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0,
+        "typical": 0.35,
+        "max": 1.2
+      },
+      "requirements": [],
+      "suitability": {
+        "good_for": [
+          "A shot handoff or state change benefits from clear momentum."
+        ],
+        "avoid_when": [
+          "Continuous spatial visibility or accessibility controls require a gentler change."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect the last outgoing frame, first incoming frame, and cadence across the boundary."
+      ],
+      "examples": [
+        {
+          "description": "Use hard beat cut when deliver a sharp editorial or musical accent.",
+          "parameters": {
+            "frame_exact": true
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics skill",
+        "license": "MIT"
+      }
+    }
+  ]
+}

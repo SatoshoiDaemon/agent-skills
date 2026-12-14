@@ -10,6 +10,7 @@ As skills deste repositório têm origens e termos documentados. Estas têm prov
 - **`security-audit`** foi criada pela [Cloudflare](https://github.com/cloudflare/security-audit-skill). Consulte o repositório original para os créditos e termos correspondentes.
 - **`vector-design`** combina conteúdo original com código adaptado de [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) e preserva um acervo local de estudo com 1.432 logos. Os SVGs não estão sob MIT; veja [`vector-design/SOURCES.md`](vector-design/SOURCES.md) e o aviso upstream na própria skill.
 - **`iconography-design`** é uma skill independente para semântica, sistemas de ícones, símbolos de jogos e emojis. Inclui acervos locais com licenças individuais, ferramentas adaptadas de `vector-design` e três famílias originais. Consulte [`iconography-design/SOURCES.md`](iconography-design/SOURCES.md) antes de reutilizar materiais de referência.
+- **`motion-graphics`** é uma competência independente para fundamentos, produção audiovisual, perfis de movimento, render determinístico, ferramentas locais e QA em três gates. Preserva/adapta conhecimento de [`99phx/documentary-collage-motion`](https://github.com/99phx/documentary-collage-motion), sob MIT, sem tornar sua estética ou stack uma regra universal. Consulte [`motion-graphics/NOTICE.md`](skills/motion-graphics/NOTICE.md) e [`motion-graphics/SOURCES.md`](skills/motion-graphics/SOURCES.md).
 
 ## Skills incluídas
 
@@ -17,6 +18,7 @@ As skills deste repositório têm origens e termos documentados. Estas têm prov
 | --- | --- |
 | [ci-cd-engineering](skills/ci-cd-engineering/SKILL.md) | Engenharia de CI/CD com análise local, segurança, otimização e gate rígido de 2.000 minutos mensais. |
 | [api-security-practices](api-security-practices/SKILL.md) | Práticas de segurança, versionamento e contratos para APIs. |
+| [application-security](skills/application-security/SKILL.md) | Engenharia de segurança de aplicações com requisitos rastreáveis, threat modeling, ferramentas locais e gates baseados em evidências. |
 | [best-practices-rls](best-practices-rls/SKILL.md) | Políticas de Row-Level Security no PostgreSQL e isolamento de dados. |
 | [database-performance](database-performance/SKILL.md) | Projeto, diagnóstico e otimização de bancos SQL, especialmente PostgreSQL. |
 | [distributed-systems](distributed-systems/SKILL.md) | Projeto, diagnóstico e validação de sistemas distribuídos, com fundamentos, ferramentas locais e avaliação de falhas. |
@@ -25,6 +27,8 @@ As skills deste repositório têm origens e termos documentados. Estas têm prov
 | [iconography-design](iconography-design/SKILL.md) | Criar sistemas iconográficos, símbolos para jogos, ícones e emojis com foco em semântica e reconhecimento. |
 | [modern-web-development](modern-web-development/SKILL.md) | Desenvolvimento, revisão e modernização de aplicações web. |
 | [modular-and-scalable-infrastructure](modular-and-scalable-infrastructure/SKILL.md) | Orientação para arquitetura modular e infraestrutura simples de evoluir. |
+| [motion-design](skills/motion-design/SKILL.md) | Design visual e engenharia de movimento para interfaces, marcas, jogos, audiovisual e composição procedural, com ferramentas locais e avaliação contextual. |
+| [motion-graphics](skills/motion-graphics/SKILL.md) | Produção, análise, renderização e QA de motion graphics e peças audiovisuais, com perfis especializados e ferramentas locais. |
 | [naming-conventions](naming-conventions/SKILL.md) | Consistência na nomenclatura de código, arquivos, APIs e conceitos. |
 | [pragmatic-engineering](pragmatic-engineering/SKILL.md) | Decisões de engenharia guiadas por evidências e requisitos reais. |
 | [prisma-best-practices](prisma-best-practices/SKILL.md) | Projeto, auditoria e manutenção segura de bancos com Prisma e PostgreSQL. |

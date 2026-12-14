@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appsec.csp-config/v1",
+  "title": "Content Security Policy input for static inspection",
+  "type": "object",
+  "required": ["schema_id", "policy", "report_only"],
+  "properties": {"schema_id": {"const": "appsec.csp-config/v1"}, "policy": {"type": "string", "minLength": 1}, "report_only": {"type": "boolean"}, "context": {"type": "object"}},
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema_id": "appsec.security-headers/v1",
+  "profile": "browser",
+  "context": {"https": true, "embedded": false, "cross_origin_isolation": false, "client_types": ["modern browsers"]},
+  "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "x-content-type-options": "nosniff",
+    "content-security-policy": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; script-src 'self'",
+    "referrer-policy": "strict-origin-when-cross-origin"
+  }
+}

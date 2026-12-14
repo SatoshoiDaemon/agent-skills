@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "family": "Orbit product signature",
+  "members": [
+    {"id": "onboarding-reveal", "purpose": "identity", "duration_ms": 960, "easing": "ease-out", "intensity": "medium"},
+    {"id": "end-card", "purpose": "identity", "duration_ms": 1250, "easing": "ease-out", "intensity": "medium"},
+    {"id": "navigation-feedback", "purpose": "feedback", "duration_ms": 180, "easing": "ease-out", "intensity": "low"},
+    {"id": "success-confirmation", "purpose": "feedback", "duration_ms": 240, "easing": "ease-out", "intensity": "low"}
+  ]
+}

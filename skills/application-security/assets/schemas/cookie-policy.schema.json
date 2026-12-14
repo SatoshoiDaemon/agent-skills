@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appsec.cookie-policy/v1",
+  "title": "Declared browser cookie policy",
+  "type": "object",
+  "required": ["schema_id", "context", "cookies"],
+  "properties": {
+    "schema_id": {"const": "appsec.cookie-policy/v1"},
+    "context": {"type": "object", "required": ["browser"], "properties": {"browser": {"type": "boolean"}, "https": {"type": "boolean"}, "embedded": {"type": "boolean"}}, "additionalProperties": false},
+    "cookies": {"type": "array", "items": {"$ref": "#/$defs/cookie"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "cookie": {"type": "object", "required": ["name", "purpose", "session", "secure", "http_only", "same_site"], "properties": {
+      "name": {"type": "string", "minLength": 1}, "purpose": {"type": "string", "minLength": 1}, "session": {"type": "boolean"},
+      "secure": {"type": "boolean"}, "http_only": {"type": "boolean"}, "same_site": {"enum": ["Strict", "Lax", "None", "strict", "lax", "none"]},
+      "domain": {"type": ["string", "null"]}, "path": {"type": "string"}, "host_only": {"type": "boolean"},
+      "client_readable": {"type": "boolean"}, "client_readable_reason": {"type": "string"},
+      "absolute_lifetime_seconds": {"type": "integer", "minimum": 1}, "max_age_seconds": {"type": "integer", "minimum": 1}
+    }, "additionalProperties": false}
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills.local/motion-design/motion-scene-1.0.schema.json",
+  "title": "Motion Scene 1.0",
+  "description": "A small, implementation-neutral intermediate representation for inspectable motion compositions.",
+  "type": "object",
+  "required": ["schema_version", "scene", "elements", "timeline"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "scene": {
+      "type": "object",
+      "required": ["id", "width", "height", "frame_rate", "duration_ms"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "title": {"type": "string"},
+        "context": {"type": "string"},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "frame_rate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+        "duration_ms": {"type": "number", "exclusiveMinimum": 0},
+        "color_space": {"type": "string", "default": "sRGB"},
+        "background": {"type": "string"},
+        "loop": {"$ref": "#/$defs/loop"}
+      },
+      "additionalProperties": false
+    },
+    "elements": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/element"}
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["duration_ms", "tracks"],
+      "properties": {
+        "duration_ms": {"type": "number", "exclusiveMinimum": 0},
+        "tracks": {"type": "array", "items": {"$ref": "#/$defs/track"}},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+        "dependencies": {"type": "array", "items": {"$ref": "#/$defs/dependency"}}
+      },
+      "additionalProperties": false
+    },
+    "markers": {"type": "array", "items": {"$ref": "#/$defs/marker"}},
+    "motion_variants": {
+      "type": "object",
+      "properties": {
+        "reduced": {"$ref": "#/$defs/reducedVariant"}
+      },
+      "additionalProperties": {"$ref": "#/$defs/reducedVariant"}
+    },
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "numberOrVector": {
+      "oneOf": [
+        {"type": "number"},
+        {"type": "string"},
+        {"type": "array", "items": {"type": "number"}, "minItems": 1, "maxItems": 16},
+        {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["number", "string", "boolean"]}}
+      ]
+    },
+    "transform": {
+      "type": "object",
+      "properties": {
+        "translate": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3},
+        "rotate_deg": {"type": "array", "items": {"type": "number"}, "minItems": 1, "maxItems": 3},
+        "scale": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3},
+        "origin": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3},
+        "matrix": {"type": "array", "items": {"type": "number"}, "minItems": 6, "maxItems": 16}
+      },
+      "additionalProperties": false
+    },
+    "element": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "layer": {"type": "string"},
+        "kind": {"enum": ["shape", "text", "image", "video", "group", "camera", "particle-system", "custom"]},
+        "source": {"type": "string"},
+        "transform": {"$ref": "#/$defs/transform"},
+        "properties": {"type": "object"},
+        "bounds": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "mask": {"type": ["string", "object"]}
+      },
+      "additionalProperties": false
+    },
+    "easing": {
+      "oneOf": [
+        {"enum": ["linear", "hold", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]},
+        {"type": "object", "required": ["type", "control_points"], "properties": {
+          "type": {"const": "cubic-bezier"},
+          "control_points": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}
+        }, "additionalProperties": false}
+      ]
+    },
+    "keyframe": {
+      "type": "object",
+      "required": ["time_ms", "value"],
+      "properties": {
+        "time_ms": {"type": "number", "minimum": 0},
+        "value": {"$ref": "#/$defs/numberOrVector"},
+        "easing": {"$ref": "#/$defs/easing"},
+        "interpolation": {"enum": ["linear", "hold"]},
+        "label": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "loop": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["repeat", "ping-pong"]},
+        "count": {"type": ["integer", "null"], "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "track": {
+      "type": "object",
+      "required": ["id", "target", "property", "keyframes"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1},
+        "property": {"type": "string", "minLength": 1},
+        "unit": {"type": "string"},
+        "keyframes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/keyframe"}},
+        "loop": {"$ref": "#/$defs/loop"},
+        "role": {"enum": ["essential", "decorative", "feedback", "identity"]}
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": ["id", "time_ms", "type"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "time_ms": {"type": "number", "minimum": 0},
+        "type": {"type": "string", "minLength": 1},
+        "payload": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "dependency": {
+      "type": "object",
+      "required": ["after", "target"],
+      "properties": {
+        "after": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1},
+        "offset_ms": {"type": "number", "default": 0}
+      },
+      "additionalProperties": false
+    },
+    "marker": {
+      "type": "object",
+      "required": ["id", "time_ms"],
+      "properties": {"id": {"type": "string"}, "time_ms": {"type": "number", "minimum": 0}, "label": {"type": "string"}},
+      "additionalProperties": false
+    },
+    "reducedVariant": {
+      "type": "object",
+      "properties": {
+        "strategy": {"enum": ["static", "shortened", "dissolve", "alternative", "none"]},
+        "description": {"type": "string"},
+        "timeline": {"$ref": "#/properties/timeline"},
+        "static_values": {"type": "object"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

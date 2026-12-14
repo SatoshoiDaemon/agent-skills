@@ -1,0 +1,485 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 9,
+  "entries": [
+    {
+      "id": "sound.whoosh",
+      "name": "Whoosh",
+      "category": "sound-effect",
+      "description": "Noise or filtered transient shaped by a controlled amplitude and spectral envelope.",
+      "tags": [
+        "transition",
+        "noise"
+      ],
+      "intent": "Audibly connect fast displacement",
+      "parameters": {
+        "duration_ms": [
+          120,
+          700
+        ],
+        "seeded": true
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use whoosh when audibly connect fast displacement.",
+          "parameters": {
+            "duration_ms": [
+              120,
+              700
+            ],
+            "seeded": true
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.thud",
+      "name": "Thud",
+      "category": "sound-effect",
+      "description": "Low-frequency transient with a short noisy attack and damped body.",
+      "tags": [
+        "impact",
+        "low-frequency"
+      ],
+      "intent": "Give contact or weight a low-frequency cue",
+      "parameters": {
+        "duration_ms": [
+          80,
+          500
+        ],
+        "mass": "match perceived object"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use thud when give contact or weight a low-frequency cue.",
+          "parameters": {
+            "duration_ms": [
+              80,
+              500
+            ],
+            "mass": "match perceived object"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.paper-rip",
+      "name": "Paper Rip",
+      "category": "sound-effect",
+      "description": "Broadband friction noise with irregular transient envelope.",
+      "tags": [
+        "paper",
+        "friction"
+      ],
+      "intent": "Suggest tearing or material separation",
+      "parameters": {
+        "duration_ms": [
+          150,
+          800
+        ],
+        "stereo": "optional"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use paper rip when suggest tearing or material separation.",
+          "parameters": {
+            "duration_ms": [
+              150,
+              800
+            ],
+            "stereo": "optional"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.brass-clank",
+      "name": "Brass Clank",
+      "category": "sound-effect",
+      "description": "Metallic partials with a decaying inharmonic tail.",
+      "tags": [
+        "metal",
+        "resonance"
+      ],
+      "intent": "Signal a resonant metal contact",
+      "parameters": {
+        "partial_frequencies_hz": "material-specific",
+        "decay": "damped"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use brass clank when signal a resonant metal contact.",
+          "parameters": {
+            "partial_frequencies_hz": "material-specific",
+            "decay": "damped"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.pop",
+      "name": "Pop",
+      "category": "sound-effect",
+      "description": "Short pitch sweep with a compact envelope.",
+      "tags": [
+        "ui",
+        "impact"
+      ],
+      "intent": "Mark a small state or item arrival",
+      "parameters": {
+        "duration_ms": [
+          40,
+          180
+        ],
+        "pitch_hz": "configurable"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use pop when mark a small state or item arrival.",
+          "parameters": {
+            "duration_ms": [
+              40,
+              180
+            ],
+            "pitch_hz": "configurable"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.pen-scratch",
+      "name": "Pen Scratch",
+      "category": "sound-effect",
+      "description": "Filtered friction noise with motion-linked modulation.",
+      "tags": [
+        "writing",
+        "friction"
+      ],
+      "intent": "Pair a visible line with surface contact",
+      "parameters": {
+        "path_duration": "match stroke"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use pen scratch when pair a visible line with surface contact.",
+          "parameters": {
+            "path_duration": "match stroke"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.paper-crinkle",
+      "name": "Paper Crinkle",
+      "category": "sound-effect",
+      "description": "Several irregular high-frequency bursts at varying density.",
+      "tags": [
+        "paper",
+        "texture"
+      ],
+      "intent": "Suggest handling thin paper",
+      "parameters": {
+        "density": "low to high",
+        "seeded": true
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use paper crinkle when suggest handling thin paper.",
+          "parameters": {
+            "density": "low to high",
+            "seeded": true
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.shutter",
+      "name": "Shutter",
+      "category": "sound-effect",
+      "description": "Brief click plus optional mechanical tail.",
+      "tags": [
+        "camera",
+        "click"
+      ],
+      "intent": "Accent a capture, montage, or freeze",
+      "parameters": {
+        "duration_ms": [
+          20,
+          220
+        ],
+        "avoid_repetition": true
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use shutter when accent a capture, montage, or freeze.",
+          "parameters": {
+            "duration_ms": [
+              20,
+              220
+            ],
+            "avoid_repetition": true
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sound.stamp-slam",
+      "name": "Stamp Slam",
+      "category": "sound-effect",
+      "description": "Layer a low impact, mid click, and short surface resonance.",
+      "tags": [
+        "impact",
+        "paper"
+      ],
+      "intent": "Emphasize a stamp or decisive mark",
+      "parameters": {
+        "attack_ms": "short",
+        "tail": "damped"
+      },
+      "duration_seconds": {
+        "basis": "starting range; retime to content, frame rate, and delivery context",
+        "min": 0.04,
+        "typical": 0.3,
+        "max": 1
+      },
+      "requirements": [
+        "Python standard library for synthesis"
+      ],
+      "suitability": {
+        "good_for": [
+          "Sound reinforces a visible event and remains clear in the mix."
+        ],
+        "avoid_when": [
+          "Repetition becomes fatiguing or the cue masks speech."
+        ]
+      },
+      "compatibility": [],
+      "validation": [
+        "Inspect peak and true peak where available; synchronize onset to rendered contact, not a nominal keyframe."
+      ],
+      "examples": [
+        {
+          "description": "Use stamp slam when emphasize a stamp or decisive mark.",
+          "parameters": {
+            "attack_ms": "short",
+            "tail": "damped"
+          }
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "source": "motion-graphics procedural Foley recipes; see scripts/audio_tool.py",
+        "license": "MIT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motion-graphics:timeline-v1",
+  "title": "Frame-addressed motion timeline v1",
+  "type": "object",
+  "required": ["schema", "fps", "duration_frames", "tracks"],
+  "properties": {
+    "schema": {"const": "motion-graphics.timeline.v1"},
+    "fps": {"oneOf": [{"type": "number", "exclusiveMinimum": 0, "maximum": 240}, {"type": "object", "required": ["num", "den"], "properties": {"num": {"type": "integer", "minimum": 1}, "den": {"type": "integer", "minimum": 1}}, "additionalProperties": false}]},
+    "duration_frames": {"type": "integer", "minimum": 1},
+    "duration_seconds": {"type": "number", "minimum": 0},
+    "tracks": {"type": "array", "items": {"$ref": "#/$defs/track"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "metadata": {"type": "object"}
+  },
+  "$defs": {
+    "track": {"type": "object", "required": ["id", "keyframes"], "properties": {"id": {"type": "string", "minLength": 1}, "property": {"type": "string"}, "keyframes": {"type": "array", "items": {"$ref": "#/$defs/keyframe"}}}, "additionalProperties": false},
+    "keyframe": {"type": "object", "required": ["frame", "value"], "properties": {"frame": {"type": "integer", "minimum": 0}, "value": {}, "ease": {"type": "string"}}, "additionalProperties": false},
+    "event": {"type": "object", "required": ["id", "frame", "type"], "properties": {"id": {"type": "string", "minLength": 1}, "frame": {"type": "integer", "minimum": 0}, "type": {"type": "string"}, "data": {"type": "object"}}, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

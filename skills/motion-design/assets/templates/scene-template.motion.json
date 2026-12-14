@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "scene": {
+    "id": "replace-with-stable-id",
+    "title": "Untitled motion study",
+    "context": "Describe the medium, audience and output",
+    "width": 1280,
+    "height": 720,
+    "frame_rate": 30,
+    "duration_ms": 1200,
+    "color_space": "sRGB",
+    "background": "#111820"
+  },
+  "elements": [],
+  "timeline": {"duration_ms": 1200, "tracks": [], "events": [], "dependencies": []},
+  "markers": [],
+  "motion_variants": {"reduced": {"strategy": "static", "description": "Describe an equivalent state preserving the essential information.", "static_values": {}}},
+  "metadata": {"authoring_tool": "", "version": "", "seed": null}
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-skills.local/application-security/schemas/threat-model.v1.schema.json",
+  "title": "Application Security Threat Model v1",
+  "description": "Normalized interchange model for systems, components, assets, identities, flows, trust boundaries, threats, controls, assumptions, and residual risks. Structural validity is not proof of completeness or security.",
+  "x-schema-id": "appsec.threat-model/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "metadata", "systems", "components", "assets", "identities", "threat_actors", "flows", "trust_boundaries", "threats", "controls", "assumptions", "residual_risks", "coverage"],
+  "properties": {
+    "schema_id": {"const": "appsec.threat-model/v1"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "title", "revision", "created_at", "owner", "system_context", "scope_in", "scope_out", "tenant_model"],
+      "properties": {
+        "model_id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "minLength": 1},
+        "created_at": {"type": "string", "format": "date"},
+        "owner": {"type": "string", "minLength": 1},
+        "system_context": {"type": "string", "minLength": 1},
+        "scope_in": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "scope_out": {"type": "array", "items": {"type": "string", "minLength": 1}}, "tenant_model": {"enum": ["single", "multi", "unknown"]},
+        "extensions": {"type": "object"}
+      }
+    },
+    "systems": {"type": "array", "items": {"$ref": "#/$defs/system"}},
+    "components": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "identities": {"type": "array", "items": {"$ref": "#/$defs/identity"}},
+    "threat_actors": {"type": "array", "items": {"$ref": "#/$defs/actor"}},
+    "flows": {"type": "array", "items": {"$ref": "#/$defs/flow"}},
+    "trust_boundaries": {"type": "array", "items": {"$ref": "#/$defs/boundary"}},
+    "threats": {"type": "array", "items": {"$ref": "#/$defs/threat"}},
+    "controls": {"type": "array", "items": {"$ref": "#/$defs/control"}},
+    "assumptions": {"type": "array", "items": {"$ref": "#/$defs/assumption"}},
+    "residual_risks": {"type": "array", "items": {"$ref": "#/$defs/residualRisk"}},
+    "coverage": {"$ref": "#/$defs/coverage"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "nonEmpty": {"type": "string", "minLength": 1},
+    "system": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "purpose", "external"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/nonEmpty"}, "purpose": {"$ref": "#/$defs/nonEmpty"}, "external": {"type": "boolean"}, "extensions": {"type": "object"}}
+    },
+    "component": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "system_id", "name", "component_type", "trust_zone", "exposure", "entry_points", "privileged_operations", "external_dependency"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "system_id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/nonEmpty"},
+        "component_type": {"enum": ["client", "web", "api", "service", "worker", "database", "queue", "storage", "identity_provider", "external_service", "other"]},
+        "trust_zone": {"$ref": "#/$defs/nonEmpty"}, "exposure": {"enum": ["public", "internet", "private", "internal", "restricted", "unknown"]},
+        "entry_points": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "privileged_operations": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "external_dependency": {"type": "boolean"}, "extensions": {"type": "object"}
+      }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "description", "owner_component_ids", "sensitivity"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/nonEmpty"}, "description": {"$ref": "#/$defs/nonEmpty"}, "owner_component_ids": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}}, "sensitivity": {"enum": ["public", "internal", "confidential", "restricted", "unknown"]}, "extensions": {"type": "object"}}
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "trust_level", "authority", "lifecycle"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["human", "service", "workload", "device", "anonymous", "external", "other"]}, "trust_level": {"$ref": "#/$defs/nonEmpty"}, "authentication_method": {"type": "string"}, "authority": {"$ref": "#/$defs/nonEmpty"}, "lifecycle": {"$ref": "#/$defs/nonEmpty"}, "extensions": {"type": "object"}}
+    },
+    "actor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "description", "capabilities", "motivation"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "description": {"$ref": "#/$defs/nonEmpty"}, "capabilities": {"type": "array", "items": {"type": "string"}}, "motivation": {"type": "string"}, "extensions": {"type": "object"}}
+    },
+    "flow": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "source_component_id", "target_component_id", "data_classes", "protocol", "trust_boundary_ids", "privileged"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "source_component_id": {"$ref": "#/$defs/id"}, "target_component_id": {"$ref": "#/$defs/id"}, "identity_id": {"$ref": "#/$defs/id"}, "data_classes": {"type": "array", "items": {"type": "string"}}, "protocol": {"$ref": "#/$defs/nonEmpty"}, "trust_boundary_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "tenant_scope": {"enum": ["same_tenant", "cross_tenant", "tenant_switch", "global", "unknown"]}, "privileged": {"type": "boolean"}, "operation": {"type": "string"}, "replay_sensitive": {"type": "boolean"}, "extensions": {"type": "object"}}
+    },
+    "boundary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "from_trust_zone", "to_trust_zone", "enforcement_points", "assumptions"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/nonEmpty"}, "from_trust_zone": {"$ref": "#/$defs/nonEmpty"}, "to_trust_zone": {"$ref": "#/$defs/nonEmpty"}, "boundary_type": {"enum": ["trust_zone", "tenant_partition", "identity", "execution", "data", "external", "other"]}, "from_partition": {"type": "string", "minLength": 1}, "to_partition": {"type": "string", "minLength": 1}, "enforcement_points": {"type": "array", "items": {"type": "string"}}, "assumptions": {"type": "array", "items": {"type": "string"}}, "extensions": {"type": "object"}}
+    },
+    "threat": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "stride", "actor_ids", "asset_ids", "flow_ids", "scenario", "preconditions", "impact", "priority", "control_disposition", "control_disposition_rationale", "control_ids", "residual_risk_ids"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/nonEmpty"}, "stride": {"enum": ["spoofing", "tampering", "repudiation", "information_disclosure", "denial_of_service", "elevation_of_privilege", "other"]}, "actor_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "asset_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "flow_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "scenario": {"$ref": "#/$defs/nonEmpty"}, "preconditions": {"type": "array", "items": {"type": "string"}}, "impact": {"$ref": "#/$defs/nonEmpty"}, "priority": {"enum": ["critical", "high", "medium", "low", "undetermined"]}, "control_disposition": {"enum": ["implemented", "planned", "accepted", "unmitigated", "not_applicable"]}, "control_disposition_rationale": {"$ref": "#/$defs/nonEmpty"}, "control_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "residual_risk_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "evidence_refs": {"type": "array", "items": {"type": "string"}}, "extensions": {"type": "object"}}
+    },
+    "control": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "description", "status", "requirement_ids", "verification"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/nonEmpty"}, "description": {"$ref": "#/$defs/nonEmpty"}, "status": {"enum": ["implemented", "planned", "absent", "unknown"]}, "owner": {"type": "string"}, "requirement_ids": {"type": "array", "items": {"type": "string", "pattern": "^ASR-[A-Z]+-[0-9]{3}$"}}, "verification": {"$ref": "#/$defs/verification"}, "extensions": {"type": "object"}}
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "evidence"],
+      "properties": {"state": {"enum": ["verified", "not_verified", "blocked", "not_applicable"]}, "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}, "limitations": {"type": "array", "items": {"type": "string"}}}
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "method", "observed_at", "scope", "result", "limitations"],
+      "properties": {"source": {"$ref": "#/$defs/nonEmpty"}, "method": {"$ref": "#/$defs/nonEmpty"}, "observed_at": {"type": "string", "format": "date-time"}, "scope": {"$ref": "#/$defs/nonEmpty"}, "result": {"$ref": "#/$defs/nonEmpty"}, "limitations": {"type": "array", "items": {"type": "string"}}, "sanitized": {"type": "boolean", "default": true}}
+    },
+    "assumption": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "statement", "owner", "validation_plan", "status", "evidence_refs"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "statement": {"$ref": "#/$defs/nonEmpty"}, "owner": {"$ref": "#/$defs/nonEmpty"}, "validation_plan": {"$ref": "#/$defs/nonEmpty"}, "status": {"enum": ["unvalidated", "validated", "rejected"]}, "evidence_refs": {"type": "array", "items": {"type": "string"}}, "extensions": {"type": "object"}}
+    },
+    "residualRisk": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "description", "affected_asset_ids", "impact", "rationale", "owner", "review_date"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "description": {"$ref": "#/$defs/nonEmpty"}, "affected_asset_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "impact": {"$ref": "#/$defs/nonEmpty"}, "rationale": {"$ref": "#/$defs/nonEmpty"}, "owner": {"$ref": "#/$defs/nonEmpty"}, "review_date": {"type": "string", "format": "date"}, "extensions": {"type": "object"}}
+    },
+    "coverageItem": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "rationale", "evidence_refs"],
+      "properties": {"status": {"enum": ["complete", "incomplete", "not_applicable", "unknown"]}, "rationale": {"$ref": "#/$defs/nonEmpty"}, "evidence_refs": {"type": "array", "items": {"type": "string"}}}
+    },
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["assets", "entry_points", "identities", "data_flows", "trust_boundaries", "tenant_isolation", "threat_analysis", "controls", "residual_risks"],
+      "properties": {"assets": {"$ref": "#/$defs/coverageItem"}, "entry_points": {"$ref": "#/$defs/coverageItem"}, "identities": {"$ref": "#/$defs/coverageItem"}, "data_flows": {"$ref": "#/$defs/coverageItem"}, "trust_boundaries": {"$ref": "#/$defs/coverageItem"}, "tenant_isolation": {"$ref": "#/$defs/coverageItem"}, "threat_analysis": {"$ref": "#/$defs/coverageItem"}, "controls": {"$ref": "#/$defs/coverageItem"}, "residual_risks": {"$ref": "#/$defs/coverageItem"}}
+    }
+  }
+}

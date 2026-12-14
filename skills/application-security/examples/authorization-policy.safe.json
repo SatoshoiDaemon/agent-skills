@@ -1,0 +1,22 @@
+{
+  "schema_id": "appsec.authorization-policy/v1",
+  "policy_id": "synthetic-tenant-documents-v1",
+  "tenant_model": "multi",
+  "roles": [
+    {"id": "tenant-reader", "inherits": [], "privileged": false, "grants": [{"effect": "allow", "action": "read", "resource_type": "document", "tenant_scope": "same", "properties": ["id", "body"]}]}
+  ],
+  "principals": [
+    {"id": "user-a", "principal_type": "human", "tenant_id": "tenant-a", "role_ids": ["tenant-reader"]},
+    {"id": "user-b", "principal_type": "human", "tenant_id": "tenant-b", "role_ids": ["tenant-reader"]}
+  ],
+  "resources": [
+    {"id": "document-a", "type": "document", "tenant_id": "tenant-a", "owner_id": "user-a", "public": false, "properties": ["id", "body", "admin_note"]},
+    {"id": "document-b", "type": "document", "tenant_id": "tenant-b", "owner_id": "user-b", "public": false, "properties": ["id", "body", "admin_note"]}
+  ],
+  "evaluations": [
+    {"id": "owner-read", "principal_id": "user-a", "resource_id": "document-a", "action": "read", "property": "body", "expected": true},
+    {"id": "cross-tenant-read", "principal_id": "user-a", "resource_id": "document-b", "action": "read", "expected": false},
+    {"id": "protected-field-read", "principal_id": "user-a", "resource_id": "document-a", "action": "read", "property": "admin_note", "expected": false},
+    {"id": "wrong-action", "principal_id": "user-a", "resource_id": "document-a", "action": "delete", "expected": false}
+  ]
+}

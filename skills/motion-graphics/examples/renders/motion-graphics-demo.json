@@ -1,0 +1,59 @@
+{
+  "output": "/home/cyberbot/Projects/skills/skills/motion-graphics/examples/renders/motion-graphics-demo.mp4",
+  "contact_sheet": "/home/cyberbot/Projects/skills/skills/motion-graphics/examples/renders/motion-graphics-demo-contact.png",
+  "media": {
+    "file": "/home/cyberbot/Projects/skills/skills/motion-graphics/examples/renders/motion-graphics-demo.mp4",
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_seconds": 4.0,
+    "size_bytes": 66047,
+    "bit_rate": 132094,
+    "streams": [
+      {
+        "index": 0,
+        "type": "video",
+        "codec": "h264",
+        "profile": "High",
+        "width": 640,
+        "height": 360,
+        "pixel_format": "yuv420p",
+        "avg_frame_rate": "24/1",
+        "avg_frame_rate_decimal": 24.0,
+        "time_base": "1/12288",
+        "duration_seconds": 4.0,
+        "frames": "96",
+        "sample_rate": null,
+        "channels": null,
+        "channel_layout": null,
+        "sample_format": null
+      },
+      {
+        "index": 1,
+        "type": "audio",
+        "codec": "aac",
+        "profile": "LC",
+        "width": null,
+        "height": null,
+        "pixel_format": null,
+        "avg_frame_rate": "0/0",
+        "avg_frame_rate_decimal": null,
+        "time_base": "1/48000",
+        "duration_seconds": 4.0,
+        "frames": "189",
+        "sample_rate": "48000",
+        "channels": 1,
+        "channel_layout": "mono",
+        "sample_format": "fltp"
+      }
+    ],
+    "video_streams": 1,
+    "audio_streams": 1
+  },
+  "source": "procedurally authored SVG frames and seeded synthetic audio; no external images or fonts embedded",
+  "timeline": {
+    "fps": 24,
+    "frames": 96,
+    "duration_seconds": 4.0,
+    "easing": "EXPO_OUT_SNAP",
+    "motion_model": "function of frame index"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "schema": "../../schemas/catalog-entry-v1.schema.json",
+  "entry_count": 1,
+  "entries": [
+    {
+      "id": "composition.anchor-safe-area",
+      "name": "Anchor and Safe-Area Composition",
+      "category": "composition",
+      "description": "Reserve a stable anchor for the subject or message, then test moving layers against crop and delivery-safe areas.",
+      "tags": ["hierarchy", "anchor", "safe-area", "responsive"],
+      "intent": "Keep the primary message legible as the scene moves or adapts to another frame shape.",
+      "parameters": {"anchor": "subject or message point", "safe_area": "target-platform specification", "overscan": "maximum transform bounds"},
+      "duration_seconds": {"min": 0, "typical": 0, "max": 0, "basis": "static layout technique; timing is defined by attached motion"},
+      "requirements": ["Target dimensions and crop rules"],
+      "suitability": {"good_for": ["Animated layouts, camera moves, multi-format output"], "avoid_when": ["Safe-area values are unknown; request the target spec or report the assumption"]},
+      "compatibility": ["camera-motion", "transition", "typography"],
+      "validation": ["Check the extreme bounds and every crop at full output size; do not review only the center frame."],
+      "examples": [{"description": "Keep a face anchor stable while a vertical-safe title moves through a 16:9-to-9:16 adaptation."}],
+      "provenance": {"kind": "original", "source": "motion-graphics skill", "license": "MIT"}
+    }
+  ]
+}

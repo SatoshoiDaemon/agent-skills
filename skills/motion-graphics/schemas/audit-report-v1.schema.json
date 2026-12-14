@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motion-graphics:audit-report-v1",
+  "title": "Motion Graphics QA audit report v1",
+  "type": "object",
+  "required": ["schema", "brief", "gates", "findings", "limitations"],
+  "properties": {
+    "schema": {"const": "motion-graphics.audit-report.v1"},
+    "project": {"type": ["string", "null"]},
+    "render": {"type": ["string", "null"]},
+    "brief": {"type": "string"},
+    "created_at": {"type": "string"},
+    "tools": {"type": "array", "items": {"type": "object"}},
+    "gates": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/gate"}},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "gate": {"type": "object", "required": ["id", "name", "status", "evidence"], "properties": {"id": {"enum": ["assets", "composition", "final"]}, "name": {"type": "string"}, "status": {"enum": ["not-reviewed", "in-progress", "passed", "blocked"]}, "evidence": {"type": "array", "items": {"type": "string"}}, "reviewed_by": {"type": ["string", "null"]}, "automated_checks": {"type": "array", "items": {"type": "string"}}, "human_checks": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "finding": {"type": "object", "required": ["id", "gate", "severity", "analysis_kind", "evidence", "cause_likely", "recommendation", "status"], "properties": {"id": {"type": "string"}, "gate": {"enum": ["assets", "composition", "final"]}, "severity": {"enum": ["blocker", "major", "minor", "note"]}, "analysis_kind": {"enum": ["deterministic", "measured", "heuristic", "visual-judgment", "interpretation"]}, "timestamp_seconds": {"type": ["number", "null"], "minimum": 0}, "frame": {"type": ["integer", "null"], "minimum": 0}, "asset": {"type": ["string", "null"]}, "evidence": {"type": "string", "minLength": 1}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "cause_likely": {"type": "string"}, "recommendation": {"type": "string"}, "status": {"enum": ["open", "accepted", "fixed", "retested"]}}, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

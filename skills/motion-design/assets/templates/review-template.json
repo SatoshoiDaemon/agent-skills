@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "replace-with-review-id",
+  "brief_version": "",
+  "environment": {"renderer": "", "version": "", "device": "", "resolution": "", "frame_rate": null},
+  "evidence": [
+    {"kind": "measured", "dimension": "performance", "timestamp_ms": null, "method": "", "observation": "", "limitations": []},
+    {"kind": "heuristic", "dimension": "accessibility", "timestamp_ms": null, "method": "", "observation": "", "limitations": []},
+    {"kind": "human-review", "dimension": "art-direction", "timestamp_ms": null, "method": "Playback review in destination context", "observation": "", "limitations": []}
+  ],
+  "iteration": {"change": "", "expected_effect": "", "recheck": []},
+  "decision": "revise",
+  "open_questions": []
+}
